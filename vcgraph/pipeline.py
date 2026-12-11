@@ -154,6 +154,12 @@ class Run:
         return last is None or (dt.date.today() - dt.date.fromisoformat(last[:10])).days >= days
 
     def save(self) -> None:
+        # `accept` and `publish` may write while a run goes on: keep their newer records
+        disk = _load(STATE)
+        if disk.get("db_release", "") > self.state.get("db_release", ""):
+            self.state["db_release"] = disk["db_release"]
+        if (disk.get("published") or {}).get("at", "") > (self.state.get("published") or {}).get("at", ""):
+            self.state["published"] = disk["published"]
         STATE.write_text(json.dumps(self.state, indent=1, sort_keys=True))
 
 
