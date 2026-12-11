@@ -25,7 +25,7 @@ A nightly run, in order; a failing step is logged and the rest go on:
    investments or ranked firms, or whose dead share of checked websites moves
    more than five points, is held back at data/export_candidate.json for a
    person to look at; `python -m vcgraph accept` then publishes it. Otherwise
-   it replaces site/data/antivc.json.
+   it replaces site/data/vcindex.json.
 
 The archive worker looks up archived copies of firms' portfolio pages
 (Wayback Machine and Common Crawl) at the pace those services allow, which
@@ -64,7 +64,7 @@ STATUS = DATA / "status.json"
 ARCHIVE_STATUS = DATA / "archives_status.json"
 LOGS = DATA / "logs"
 BACKUP = DATA / "backup"
-SITE_DATA = ROOT / "site" / "data" / "antivc.json"
+SITE_DATA = ROOT / "site" / "data" / "vcindex.json"
 CANDIDATE = DATA / "export_candidate.json"
 
 # source: (days between fetches, download again (True) or only add what is new (False));
@@ -273,7 +273,7 @@ def gate(old: dict | None, new: dict) -> str | None:
 
 
 def _export(run: Run) -> str:
-    from antivc.export import build
+    from vcindex.export import build
     with held("graph", wait=True):
         build(out=CANDIDATE)
     new = summary(json.loads(CANDIDATE.read_text()))
@@ -417,10 +417,10 @@ def _archive_pass() -> int:
 # --- the schedule (macOS launchd) -------------------------------------------------
 
 AGENTS = {
-    "com.antivc.refresh": {"args": ["refresh"], "log": "refresh.log",
+    "com.vcindex.refresh": {"args": ["refresh"], "log": "refresh.log",
                            "when": "<key>StartCalendarInterval</key><dict><key>Hour</key><integer>2</integer>"
                                    "<key>Minute</key><integer>17</integer></dict>"},
-    "com.antivc.archives": {"args": ["archives"], "log": "archives.log",
+    "com.vcindex.archives": {"args": ["archives"], "log": "archives.log",
                             "when": "<key>RunAtLoad</key><true/><key>KeepAlive</key><true/>"
                                     "<key>ThrottleInterval</key><integer>1800</integer>"},
 }

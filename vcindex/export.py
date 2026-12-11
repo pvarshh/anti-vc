@@ -1,4 +1,4 @@
-"""Write site/data/antivc.json: the index plus enough of the graph to explain
+"""Write site/data/vcindex.json: the index plus enough of the graph to explain
 every number (which companies died, who else backed them, where each fact
 came from)."""
 
@@ -19,7 +19,7 @@ from vcgraph.records import ROOT
 from . import stats
 from .index import MODES, compute
 
-OUT = ROOT / "site" / "data" / "antivc.json"
+OUT = ROOT / "site" / "data" / "vcindex.json"
 
 NORTH_AMERICA = {"USA", "CAN"}
 EUROPE = {"GBR", "DEU", "FRA", "ESP", "ITA", "NLD", "SWE", "CHE", "IRL", "FIN", "DNK", "NOR", "BEL",

@@ -1,4 +1,4 @@
-"""The Anti-VC Index: which investors' portfolio companies died more often than
+"""The VC Index: which investors' portfolio companies died more often than
 their peers' did.
 
 Unit of analysis: a holding, one (firm, company) pair, dated by the firm's

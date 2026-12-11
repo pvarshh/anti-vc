@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from antivc import stats
+from vcindex import stats
 
 
 class GammaTests(unittest.TestCase):

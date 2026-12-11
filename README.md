@@ -1,20 +1,20 @@
-# anti-vc
+# VC Index
 
 Two things in one repo:
 
-- **vcgraph** — a "Plaid for VCs": one source-attributed graph of venture
+- **vcgraph** — the Plaid for VCs: one source-attributed graph of venture
   investors, the companies they backed, their funds, and how those companies
-  turned out. Each data source is a connector that emits typed records; a
+  turned out, behind one API that translates between everyone's identifiers. Each data source is a connector that emits typed records; a
   resolver merges them across sources into `data/vcgraph.sqlite`; a read-only
   JSON API serves it.
-- **antivc** — the Anti-VC Index, built on that graph: which investors'
-  portfolio companies died more often than their peers' did, adjusted for
-  stage, year and country, with the uncertainty shown. A static site
+- **vcindex** — the VC Index, built on that graph: how each investor's
+  portfolio companies fared against its peers' (closures and exits), adjusted
+  for stage, year and country, with the uncertainty shown. A static site
   (`site/`) presents it.
 
-**Live:** https://pvarshh.github.io/anti-vc/, rebuilt nightly.
+**Live:** https://pvarshh.github.io/vc-index/, rebuilt nightly.
 **Database:** the whole graph as one SQLite file, from the
-[data-latest release](https://github.com/pvarshh/anti-vc/releases/tag/data-latest)
+[data-latest release](https://github.com/pvarshh/vc-index/releases/tag/data-latest)
 (gunzip it, then `sqlite3 vcgraph.sqlite` or `python3 -m vcgraph.api`), replaced
 weekly. Non-commercial use; see [DATA-LICENSE.md](DATA-LICENSE.md) for each source's
 terms and the few sources the download leaves out.
@@ -120,7 +120,7 @@ Python 3.11+, standard library only.
 ```sh
 python3 -m vcgraph sources          # list connectors
 python3 -m vcgraph all              # fetch + parse every source, then resolve
-python3 -m antivc.export            # compute the index -> site/data/antivc.json
+python3 -m vcindex.export           # compute the index -> site/data/vcindex.json
 python3 -m http.server -d site 8765 # open http://127.0.0.1:8765
 python3 -m vcgraph.api              # JSON API on http://127.0.0.1:8710/v1/sources
 python3 -m unittest discover -s tests
@@ -144,7 +144,7 @@ python3 -m vcgraph status           # what the last runs did
 python3 -m vcgraph unschedule       # remove both agents
 ```
 
-`schedule` installs two macOS launchd agents (`~/Library/LaunchAgents/com.antivc.*`):
+`schedule` installs two macOS launchd agents (`~/Library/LaunchAgents/com.vcindex.*`):
 
 - **refresh**, nightly at 02:17 (`python3 -m vcgraph refresh`, see
   `vcgraph/pipeline.py`). Each source is fetched on its own cadence: firm
@@ -155,7 +155,7 @@ python3 -m vcgraph unschedule       # remove both agents
   days). The website check covers new domains nightly and rechecks verdicts
   older than 30 days, 15,000 a night, so every site is revisited monthly. SEC
   acquisitions are searched weekly. Then resolve, tests, and an export that is
-  published to `site/data/antivc.json` only if the tests pass and no headline
+  published to `site/data/vcindex.json` only if the tests pass and no headline
   number (firms, companies, investments, ranked firms) fell by more than 10% and
   the dead share of checked sites moved less than five points; otherwise it is
   held at `data/export_candidate.json`. `python3 -m vcgraph status` says why;
@@ -190,8 +190,8 @@ vcgraph/records.py               the record contract: firm, company, investment,
 vcgraph/resolve.py               cross-source matching + outcome reconciliation -> data/vcgraph.sqlite
 vcgraph/classify.py              investor type (VC, corporate VC, accelerator, lender, ...)
 vcgraph/api.py                   read-only JSON API
-antivc/index.py, stats.py        mortality ratios, empirical-Bayes shrinkage, funnel limits
-antivc/export.py                 site/data/antivc.json
+vcindex/index.py, stats.py       mortality ratios, empirical-Bayes shrinkage, funnel limits
+vcindex/export.py                site/data/vcindex.json
 data/curated/                    hand-maintained: sourced collapses, firm aliases, type overrides
 ```
 

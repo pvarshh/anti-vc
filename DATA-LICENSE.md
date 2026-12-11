@@ -7,8 +7,8 @@ about fifty sources, and every row in the database keeps the source it came from
 **The database as a whole may be used for non-commercial purposes only**, because it
 includes data under CC BY-NC 4.0 (Crunchbase's 2015 export, Fliar BI). Credit the
 sources you use. Our own measurements and compilations (the website and DNS checks,
-the portfolio-page readings, the SEC acquisition matches and the curated collapses)
-are released under CC BY 4.0: cite "Anti-VC Index".
+the portfolio-page readings, the SEC acquisition matches and the curated failures)
+are released under CC BY 4.0: cite "VC Index".
 
 **Left out of the download.** These sources' terms forbid passing their data on (no
 redistribution, personal use only, or permission first): `crunchbase2013`, `500global`, `ef`, `plugandplay`, `sequoia`, `accel`.
@@ -23,7 +23,7 @@ run one of these sources and want something corrected or removed, open an issue.
 | Source | Id | Terms |
 |---|---|---|
 | [Acquisitions found in SEC filings (EDGAR full-text search)](https://efts.sec.gov/LATEST/search-index) | `sec_acquisitions` | Public domain (U.S. government work); derived |
-| Anti-VC curated collapses | `curated` | Compiled from cited public reporting |
+| VC Index curated failures | `curated` | Compiled from cited public reporting |
 | Company website check (own measurement) | `websites` | Own measurement |
 | DNS liveness check of company domains | `dns_liveness` | Derived (own measurement) |
 | [Venture firm portfolio pages](https://web.archive.org/) | `portfolios` | Facts read from firms' public websites and Internet Archive copies |

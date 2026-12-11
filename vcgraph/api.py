@@ -10,7 +10,7 @@ GET /v1/firms/{id}/investments?status=&limit=&offset=
 GET /v1/companies?q=&domain=&limit=&offset=
 GET /v1/companies/{id}                   company, identifiers, investors, every outcome with its source
 GET /v1/index?type=venture&min=25&mode=reported&limit=
-                                         Anti-VC Index rows (from site/data/antivc.json);
+                                         VC Index rows (from site/data/vcindex.json);
                                          type is venture (default), all, or a comma list
 
 Every fact carries the source it came from. Responses are JSON; errors are
@@ -30,7 +30,7 @@ from urllib.parse import parse_qs, urlsplit
 from .records import ID_SCHEMES, ROOT
 from .resolve import DB_PATH
 
-INDEX_PATH = ROOT / "site" / "data" / "antivc.json"
+INDEX_PATH = ROOT / "site" / "data" / "vcindex.json"
 MAX_LIMIT = 500
 VENTURE_TYPES = {"vc", "corporate_vc", "private_equity", "sovereign", "family_office",
                  "hedge_fund", "asset_manager", "unknown"}
@@ -163,7 +163,7 @@ _index_cache: dict[str, Any] = {}
 
 def index(db, q):
     if not INDEX_PATH.exists():
-        raise ApiError(503, "index not built: run python3 -m antivc.export")
+        raise ApiError(503, "index not built: run python3 -m vcindex.export")
     mtime = INDEX_PATH.stat().st_mtime
     if _index_cache.get("mtime") != mtime:
         _index_cache.update(mtime=mtime, doc=json.loads(INDEX_PATH.read_text()))

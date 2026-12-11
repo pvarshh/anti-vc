@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anti-VC Index</title>
+<title>VC Index</title>
 <meta name="claude:search" content="An independent index of venture investors ranked by how often their portfolio companies die, against peers' deals of the same stage, year and country. Readers search any investor, compare firms in a benchmark-style column chart, a leaderboard and a funnel plot, open a case file per firm, and see what firms leave off their own websites. Laid out like an AI model leaderboard, in black, blue, orange and plum, with the open data graph and its API described at the end.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect width='18' height='18' rx='4'/%3E%3Cpath d='M3 5l4 4 3-3 5 6M11 12h4v-4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect width='18' height='18' rx='4'/%3E%3Cpath d='M4.5 14V9.5M9 14V4.5M13.5 14V7.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@ a{color:inherit}button,select,input{font:inherit;color:inherit}
 .results b{font-weight:600}.results small{display:block;color:var(--ink2);font-size:13px}
 .results .grp{font-size:13px;color:var(--ink2);padding:8px 10px 2px;cursor:default;background:none!important}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,580px);gap:24px 56px;align-items:end;padding:32px 0 24px}
-h1{font-size:clamp(32px,3.5vw,48px);line-height:1.06;letter-spacing:-.02em;margin:0 0 14px;max-width:21ch;text-wrap:balance}
+h1{font-size:clamp(32px,3.5vw,48px);line-height:1.06;letter-spacing:-.02em;margin:0 0 14px;max-width:26ch;text-wrap:balance}
 .lede{font-size:17px;max-width:60ch;margin:0}
 .stamp{font-size:13px;color:var(--ink2);margin:12px 0 0}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-top:1px solid var(--ink)}
@@ -176,8 +176,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--ink2);fo
 </head>
 <body>
 <header class="hdr"><div class="wrap">
-  <a class="logo" href="#top" aria-label="Anti-VC Index, top"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4l5 5 3-3 6 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13h4v-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Anti-VC Index</a>
-  <nav class="pills" aria-label="Sections"><a href="#index">Index</a><a href="#leaderboard">Leaderboard</a><a href="#funnel">Funnel</a><a href="#hide">What firms hide</a><a href="#graveyard">Graveyard</a><a href="#collapses">Collapses</a><a href="#data">Data</a><a href="#method">Method</a></nav>
+  <a class="logo" href="#top" aria-label="VC Index, top"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 15V9M9 15V3M14.5 15v-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>VC Index</a>
+  <nav class="pills" aria-label="Sections"><a href="#index">Index</a><a href="#rankings">Rankings</a><a href="#funnel">Funnel</a><a href="#pages">Portfolio pages</a><a href="#failures">Failures</a><a href="#since-2016">Since 2016</a><a href="#data">Data</a><a href="#method">Method</a></nav>
   <div class="find"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <input id="q" type="search" placeholder="Find any investor" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-list" aria-label="Find any investor"><ul class="results" id="q-list" role="listbox" hidden></ul></div>
 </div></header>
@@ -192,13 +192,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--ink2);fo
     <div class="seg" role="group" aria-label="Investor type" id="types">
       <button type="button" data-t="venture">Venture firms</button><button type="button" data-t="accelerator">Accelerators</button><button type="button" data-t="angel">Angel groups</button><button type="button" data-t="public">Government</button><button type="button" data-t="all">Everyone</button></div>
     <div class="opts"><label>Portfolio of at least <select id="f-min"><option>10</option><option selected>25</option><option>50</option><option>100</option><option>250</option></select></label>
-      <span>Who says it died</span><span class="toggle" role="group" aria-label="Who says it died" id="modes"><button type="button" data-m="b">Our website check</button><button type="button" data-m="r">Sources' reports only</button></span></div>
+      <span>Who says it closed</span><span class="toggle" role="group" aria-label="Who says it closed" id="modes"><button type="button" data-m="b">Our website check</button><button type="button" data-m="r">Sources' reports only</button></span></div>
   </div>
 
   <section class="sec" id="index">
-    <div class="card"><div class="tabs" role="group" aria-label="Measure" id="metric"><button type="button" data-k="ratio">Mortality Index</button><button type="button" data-k="excess">Excess deaths</button><button type="button" data-k="cap">Raised by the dead</button><button type="button" data-k="p">Chance worse</button><button type="button" data-k="exits">Exits against peers</button></div>
-      <div class="ch-top"><div><h3 class="serif" id="big-t">Mortality Index</h3><p class="card-s" id="big-s"></p><p class="card-s"><span class="chk"></span>Checkered: fewer than 50 companies, so the estimate is less certain.</p></div>
-        <div class="tools"><select id="big-set" aria-label="Firms shown"><option value="worst">Worst 30</option><option value="best">Best 30</option><option value="largest">Largest 30 portfolios</option></select>
+    <div class="card"><div class="tabs" role="group" aria-label="Measure" id="metric"><button type="button" data-k="ratio">Mortality ratio</button><button type="button" data-k="excess">Excess deaths</button><button type="button" data-k="cap">Raised by closed companies</button><button type="button" data-k="p">Chance worse</button><button type="button" data-k="exits">Exits against peers</button></div>
+      <div class="ch-top"><div><h3 class="serif" id="big-t">Mortality ratio</h3><p class="card-s" id="big-s"></p><p class="card-s"><span class="chk"></span>Checkered: fewer than 50 companies, so the estimate is less certain.</p></div>
+        <div class="tools"><select id="big-set" aria-label="Firms shown"><option value="worst">Highest 30</option><option value="best">Lowest 30</option><option value="largest">Largest 30 portfolios</option></select>
           <input type="search" id="pin" list="firmlist" placeholder="Add a firm" aria-label="Add a firm to the chart"><datalist id="firmlist"></datalist>
           <button class="iconbtn" type="button" id="big-tbl" aria-pressed="false" aria-label="Show as table"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="3" width="13" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 7h13M2.5 11h13M7 3v12" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
       <div class="chips" id="pins"></div>
@@ -206,12 +206,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--ink2);fo
       <div class="scroll"><div class="wide" id="big"></div></div>
       <div id="big-table" hidden class="scroll"></div></div></section>
 
-  <section class="sec" id="leaderboard"><div class="sec-h"><h2 class="serif"><span class="sq"></span>Leaderboard</h2></div>
-    <p class="point" id="lb-point">Every ranked firm, worst first. Select a row for its case file: each dead company, when the firm entered, what it raised, and how we know it died.</p>
-    <div class="card"><div class="filters"><input type="search" id="f-q" placeholder="Filter by name" aria-label="Filter the leaderboard by name" autocomplete="off">
+  <section class="sec" id="rankings"><div class="sec-h"><h2 class="serif"><span class="sq"></span>Rankings</h2></div>
+    <p class="point" id="lb-point">Every ranked firm, in the order you choose. Select a row for its case file: each company that closed, when the firm entered, what it raised, and how we know.</p>
+    <div class="card"><div class="filters"><input type="search" id="f-q" placeholder="Filter by name" aria-label="Filter the rankings by name" autocomplete="off">
         <select id="f-country" aria-label="Firm country"><option value="">Any country</option></select>
-        <select id="f-sort" aria-label="Sort by"><option value="ratio">Sort by mortality ratio</option><option value="excess">Sort by excess deaths</option><option value="cap">Sort by raised by the dead</option><option value="deaths">Sort by deaths</option><option value="p">Sort by chance worse</option><option value="exits">Sort by exits against peers</option><option value="n">Sort by portfolio size</option></select></div>
-      <div class="scroll"><table id="ledger"><thead><tr><th class="n">Rank</th><th>Firm</th><th class="n">Companies</th><th class="n">Died</th><th class="n">Expected</th><th>Mortality ratio, 90% interval</th><th class="n">Chance worse</th><th class="n">Exits against peers</th><th class="n">Raised by the dead</th></tr></thead><tbody></tbody></table></div>
+        <select id="f-sort" aria-label="Sort by"><option value="ratio">Sort by mortality ratio</option><option value="excess">Sort by excess deaths</option><option value="cap">Sort by raised by closed companies</option><option value="deaths">Sort by deaths</option><option value="p">Sort by chance worse</option><option value="exits">Sort by exits against peers</option><option value="n">Sort by portfolio size</option></select>
+        <select id="f-dir" aria-label="Order"><option value="desc">Highest first</option><option value="asc">Lowest first</option></select></div>
+      <div class="scroll"><table id="ledger"><thead><tr><th class="n">Rank</th><th>Firm</th><th class="n">Companies</th><th class="n">Died</th><th class="n">Expected</th><th>Mortality ratio, 90% interval</th><th class="n">Chance worse</th><th class="n">Exits against peers</th><th class="n">Raised by closed companies</th></tr></thead><tbody></tbody></table></div>
       <button class="more" id="more" type="button">Show more</button>
       <div id="also"></div></div></section>
 
@@ -222,33 +223,33 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--ink2);fo
       <aside class="card read"><h3 class="serif">How the firms fall</h3><ul class="tally" id="tally"></ul>
         <p class="sub">Even among firms exactly as good as their peers, about 1 in 40 lands above the 95% limit by luck, and 1 in 1,000 above the 99.8% limit. A firm above the outer curve is very unlikely to be there by chance.</p></aside></div></section>
 
-  <section class="sec" id="hide"><div class="sec-h"><h2 class="serif"><span class="sq"></span>What firms hide</h2></div>
-    <p class="point" id="hide-point">Firms' own portfolio pages are marketing. We read them on their websites today and in archived copies, and compare them with what we know died.</p>
-    <div class="card blk"><div class="blk-h"><h3 class="serif">Missing deaths among YC companies</h3><p class="card-s">YC publishes the status of every company it funded, so each batch's death rate is known. A firm listing YC companies should show about that share dead. Expected deaths also scale by how the firm's YC picks in public records have fared, so a good picker isn't counted against. Firms listing 10 or more YC companies.</p><p class="card-s" id="hid-note"></p></div>
-      <div class="scroll"><table class="stack" id="hid-table"><thead><tr><th>Firm</th><th class="n">YC companies listed</th><th class="n">Should be dead</th><th class="n">Shown dead</th><th class="n">Missing</th><th class="n">Odds of this by chance</th></tr></thead><tbody></tbody></table></div><button class="more" id="hid-more" type="button">Show more</button></div>
-    <div class="card blk"><div class="blk-h"><h3 class="serif">Dead but still listed</h3><p class="card-s" id="listed-s">Companies a firm still shows on its own page whose websites we found dead. A floor, since tidy firms hide their dead, and not adjusted for age.</p></div>
+  <section class="sec" id="pages"><div class="sec-h"><h2 class="serif"><span class="sq"></span>Portfolio pages against the record</h2></div>
+    <p class="point" id="hide-point">Firms curate their own portfolio pages. We read them on their websites today and in archived copies, and compare them with what we know closed.</p>
+    <div class="card blk"><div class="blk-h"><h3 class="serif">YC companies: closures shown against expected</h3><p class="card-s">YC publishes the status of every company it funded, so each batch's death rate is known. A firm listing YC companies should show about that share closed. Expected deaths also scale by how the firm's YC picks in public records have fared, so a good picker isn't counted against. Firms listing 10 or more YC companies.</p><p class="card-s" id="hid-note"></p></div>
+      <div class="scroll"><table class="stack" id="hid-table"><thead><tr><th>Firm</th><th class="n">YC companies listed</th><th class="n">Expected closed</th><th class="n">Shown closed</th><th class="n">Not shown</th><th class="n">Odds of this by chance</th></tr></thead><tbody></tbody></table></div><button class="more" id="hid-more" type="button">Show more</button></div>
+    <div class="card blk"><div class="blk-h"><h3 class="serif">Closed but still listed</h3><p class="card-s" id="listed-s">Companies a firm still shows on its own page whose websites we found dead. A floor, since firms that curate their pages show fewer, and not adjusted for age.</p></div>
       <div class="scroll"><table class="stack" id="listed-table"><thead><tr><th>Firm</th><th class="n">Listed</th><th class="n">Checked</th><th class="n">Dead</th><th>Share dead</th><th>For example</th></tr></thead><tbody></tbody></table></div>
       <button class="more" id="listed-more" type="button">Show more</button></div>
-    <div class="card blk" id="gone-card" hidden><div class="blk-h"><h3 class="serif">Taken down since an archived copy</h3><p class="card-s">Companies on an archived copy of a firm's page and missing from today's, against the companies it still shows. Firms with 10 or more removed companies we could check, most selective first.</p></div>
-      <div class="scroll"><table class="stack" id="gone-table"><thead><tr><th>Firm</th><th class="n">Taken down</th><th class="n">Checked</th><th class="n">Dead</th><th>Dead among removed</th><th class="n">Dead among still listed</th></tr></thead><tbody></tbody></table></div>
+    <div class="card blk" id="gone-card" hidden><div class="blk-h"><h3 class="serif">Removed since an archived copy</h3><p class="card-s">Companies on an archived copy of a firm's page and missing from today's, against the companies it still shows. Firms with 10 or more removed companies we could check, most selective first.</p></div>
+      <div class="scroll"><table class="stack" id="gone-table"><thead><tr><th>Firm</th><th class="n">Removed</th><th class="n">Checked</th><th class="n">Dead</th><th>Dead among removed</th><th class="n">Dead among still listed</th></tr></thead><tbody></tbody></table></div>
       <button class="more" id="gone-more" type="button">Show more</button></div></section>
 
-  <section class="sec" id="graveyard"><div class="sec-h"><h2 class="serif"><span class="sq"></span>Graveyard</h2></div>
+  <section class="sec" id="failures"><div class="sec-h"><h2 class="serif"><span class="sq"></span>Largest failures</h2></div>
     <p class="point" id="grave-point">The companies that raised the most before a source reported them closed, with every institution that backed them.</p>
-    <div class="card"><div class="ch-top"><div><h3 class="serif">Money raised by dead companies</h3><p class="card-s">Total funding before closure, all investors combined. Colored by the company's region.</p></div></div>
+    <div class="card"><div class="ch-top"><div><h3 class="serif">Money raised by companies that closed</h3><p class="card-s">Total funding before closure, all investors combined. Colored by the company's region.</p></div></div>
       <div class="scroll"><div class="wide" id="grave-chart"></div></div>
       <div class="scroll"><table class="stack" id="grave"><thead><tr><th>Company</th><th>Country</th><th>Sector</th><th class="n">Raised</th><th>Backers</th></tr></thead><tbody></tbody></table></div>
       <button class="more" id="grave-more" type="button">Show more</button></div></section>
 
-  <section class="sec" id="collapses"><div class="sec-h"><h2 class="serif"><span class="sq"></span>Collapses since 2016</h2></div>
-    <p class="point" id="blow-point">The statistical index rests mostly on records that end in 2015. These later collapses are compiled by hand, and every backer named links to a source that names it.</p>
-    <div class="card"><div class="scroll"><table class="stack" id="blow"><thead><tr><th>Company</th><th class="n">Collapsed</th><th>Outcome</th><th class="n">Raised</th><th>What happened</th><th>Backers</th></tr></thead><tbody></tbody></table></div>
+  <section class="sec" id="since-2016"><div class="sec-h"><h2 class="serif"><span class="sq"></span>Failures since 2016</h2></div>
+    <p class="point" id="blow-point">The statistical index rests mostly on records that end in 2015. These later failures are compiled by hand, and every backer named links to a source that names it.</p>
+    <div class="card"><div class="scroll"><table class="stack" id="blow"><thead><tr><th>Company</th><th class="n">Failed</th><th>Outcome</th><th class="n">Raised</th><th>What happened</th><th>Backers</th></tr></thead><tbody></tbody></table></div>
       <button class="more" id="blow-more" type="button">Show more</button></div></section>
 
-  <section class="sec" id="data"><div class="sec-h"><h2 class="serif"><span class="sq"></span>The data</h2></div>
-    <p class="point" id="data-point">The index sits on vcgraph: one graph of investors, companies, funds and outcomes, merged from open sources and our own checks, with the source and date of every fact kept.</p>
+  <section class="sec" id="data"><div class="sec-h"><h2 class="serif"><span class="sq"></span>vcgraph, the Plaid for VCs</h2></div>
+    <p class="point" id="data-point">The index sits on vcgraph. Plaid puts thousands of banks behind one API; vcgraph does that for venture data: one graph of investors, companies, funds and outcomes, merged from about 50 sources and our own checks, that translates between everyone's identifiers and keeps the source and date of every fact.</p>
     <div class="stations" id="stations"></div>
-    <div class="api"><div class="card"><h3 class="serif">Query it</h3><p class="card-s"><a href="https://github.com/pvarshh/anti-vc/releases/tag/data-latest" rel="noopener">Download the graph</a> as one SQLite file, or <a href="https://github.com/pvarshh/anti-vc" rel="noopener">get the code</a> and rebuild it. Run <code>python3 -m vcgraph.api</code> to query it: look up any outside identifier and get graph ids back. Non-commercial use; <a href="https://github.com/pvarshh/anti-vc/blob/main/DATA-LICENSE.md" rel="noopener">terms by source</a>.</p>
+    <div class="api"><div class="card"><h3 class="serif">Query it</h3><p class="card-s"><a href="https://github.com/pvarshh/vc-index/releases/tag/data-latest" rel="noopener">Download the graph</a> as one SQLite file, or <a href="https://github.com/pvarshh/vc-index" rel="noopener">get the code</a> and rebuild it. Run <code>python3 -m vcgraph.api</code> to query it: look up any outside identifier and get graph ids back. Non-commercial use; <a href="https://github.com/pvarshh/vc-index/blob/main/DATA-LICENSE.md" rel="noopener">terms by source</a>.</p>
 <pre>GET /v1/lookup?scheme=domain&amp;value=webvan.com
 GET /v1/firms?q=sequoia&amp;type=vc&amp;country=USA
 GET /v1/firms/{id}
@@ -301,15 +302,15 @@ const FAMILIES=[['Our own checks',['websites','dns_liveness','portfolios','sec_a
 const KNOWN=new Set(FAMILIES.flatMap(f=>f[1]));
 const IDNAME={domain:'Web domain',sec_cik:'SEC filer number',crunchbase:'Crunchbase',ticker:'Stock ticker',wikidata:'Wikidata',sec_crd:'SEC adviser number',yc:'YC',lei:'LEI',permid:'PermID',uk_companies_house:'UK Companies House'};
 const METRICS={
-  ratio:{t:'Mortality Index',s:"Deaths against what peers' deals of the same stage, year and country predict, pulled toward 1.0 for small portfolios. 1.0 is the peers' rate; higher is worse.",v:f=>M(f)[2],show:v=>v.toFixed(2),ref:1},
+  ratio:{t:'Mortality ratio',s:"Deaths against what peers' deals of the same stage, year and country predict, pulled toward 1.0 for small portfolios. 1.0 is the peers' rate; higher is worse.",v:f=>M(f)[2],show:v=>v.toFixed(2),ref:1},
   excess:{t:'Excess deaths',s:'Companies that died beyond what peers predict. Higher is worse.',v:f=>M(f)[0]-M(f)[1],show:v=>v.toFixed(0)},
-  cap:{t:'Raised by the dead',s:'Total funding of portfolio companies that died, all investors combined. Higher is worse.',v:f=>f.cap[st.mode==='r'?0:1],show:v=>money(v)},
+  cap:{t:'Raised by closed companies',s:'Total funding of portfolio companies that closed, all investors combined.',v:f=>f.cap[st.mode==='r'?0:1],show:v=>money(v)},
   p:{t:'Chance worse than peers',s:"Probability the firm's true mortality ratio is above 1. Higher is worse.",v:f=>M(f)[5],show:v=>Math.round(v*100)+'%'},
   exits:{t:'Exits against peers',s:"Acquisitions and IPOs against what peers' deals of the same stage, year and country predict, pulled toward 1.0. Higher is better: a firm can lose many companies and still exit more than its peers.",v:f=>f.x&&f.x[2]!=null?f.x[2]:0,show:v=>v.toFixed(2),ref:1},
   deaths:{v:f=>M(f)[0]},n:{v:f=>f.n}};
-let D,SRC={},byId={},pins=[],st={type:'venture',min:25,mode:'b',metric:'ratio',set:'worst',sort:'ratio',q:'',country:'',shown:25,grave:10,blow:10,tbl:false};
-try{Object.assign(st,JSON.parse(localStorage.getItem('antivc-v4')||'{}'),{q:'',shown:25,grave:10,blow:10})}catch(e){}
-const save=()=>{try{localStorage.setItem('antivc-v4',JSON.stringify({type:st.type,min:st.min,mode:st.mode,metric:st.metric,set:st.set,sort:st.sort}))}catch(e){}};
+let D,SRC={},byId={},pins=[],st={type:'venture',min:25,mode:'b',metric:'ratio',set:'worst',sort:'ratio',dir:'desc',q:'',country:'',shown:25,grave:10,blow:10,tbl:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem('vcindex-v1')||'{}'),{q:'',shown:25,grave:10,blow:10})}catch(e){}
+const save=()=>{try{localStorage.setItem('vcindex-v1',JSON.stringify({type:st.type,min:st.min,mode:st.mode,metric:st.metric,set:st.set,sort:st.sort,dir:st.dir}))}catch(e){}};
 const M=f=>f[st.mode];
 const Z={.999:3.09,.975:1.96,.025:-1.96,.001:-3.09};
 function lim(q,mu){if(mu<=0)return 0;if(mu>400)return Math.max(0,mu+Z[q]*Math.sqrt(mu));let k=0,p=Math.exp(-mu),c=p;while(c<q){k++;p*=mu/k;c+=p}return Math.max(0,k-(p>0?(c-q)/p:0))}
@@ -317,7 +318,7 @@ function verdict(o,e){if(e<=0)return 'in';if(o>lim(.999,e))return 'worst';if(o>l
 const groupOf=t=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(t))||'all';
 function cohort(type=st.type){const g=type==='all'?null:GROUPS[type];return D.firms.filter(f=>(!g||g.includes(f.type))&&f.n>=st.min&&M(f)[2]!=null)}
 const by=(k,list)=>list.slice().sort((a,b)=>METRICS[k].v(b)-METRICS[k].v(a)||b.n-a.n);
-function tallyOf(list){const n={worst:0,worse:0,in:0,better:0};for(const f of list){const m=M(f);n[verdict(m[0],m[1])]++}return n}
+function tallyOf(list){const n={worst:0,worse:0,in:0,better:0,best:0};for(const f of list){const m=M(f);n[verdict(m[0],m[1])]++;if(m[1]>0&&m[0]<lim(.001,m[1]))n.best++}return n}
 const srcNames=s=>esc(String(s||'').split(',').filter(Boolean).map(x=>(SRC[x]||{}).name||x).join('; '));
 const srcOf=id=>D.meta.sources.find(s=>s.id===id)||{};
 
@@ -329,8 +330,8 @@ function columns(items,{val,show,color,small,label,idx,h=190,ref}){
 function firmChart(list,k,h){const m=METRICS[k];return columns(list,{val:m.v,show:m.show,color:f=>`var(--${f.reg})`,small:f=>f.n<50,label:f=>f.name,idx:f=>byId[f.id],h,ref:m.ref})}
 
 function renderTop(){const c=cohort(),n=tallyOf(c),t=D.meta.totals,w=D.meta.web||{verdicts:{}},sc=D.meta.status_counts,pages=srcOf('portfolios').firms||0,acq=srcOf('sec_acquisitions').outcomes||0;
-  $('#h1').textContent=c.length?`${fmt(n.worst)} of ${fmt(c.length)} ${COHORT[st.type]} ${n.worst===1?'loses':'lose'} more startups than chance explains`:'No firm in this view has enough companies to rank';
-  $('#lede').textContent=`Each firm's dead companies are counted against what peers' deals of the same stage, year and country predict. Deaths come from our own visits to ${fmt(w.checked)} company websites, ${fmt(pages)} firms' own portfolio pages, YC's public register and the closures sources report; exits from acquisitions and IPOs on record, ${fmt(acq)} of them found in SEC filings.`;
+  $('#h1').textContent=c.length?`${fmt(n.worst)} of ${fmt(c.length)} ${COHORT[st.type]} lose more startups than chance explains, and ${n.best?fmt(n.best):'none'} fewer`:'No firm in this view has enough companies to rank';
+  $('#lede').textContent=`Each firm's portfolio is measured against what peers' deals of the same stage, year and country predict: how many companies closed, and how many exited. Deaths come from our own visits to ${fmt(w.checked)} company websites, ${fmt(pages)} firms' own portfolio pages, YC's public register and the closures sources report; exits from acquisitions and IPOs on record, ${fmt(acq)} of them found in SEC filings.`;
   $('#stamp').textContent=`Rebuilt every night from open data and our own checks. This build: ${longDate(D.meta.built_at)}.`;
   const K=[['Investors in the graph',fmt(t.firms),`${fmt(c.length)} ${COHORT[st.type]} ranked here`],['Companies',fmt(t.companies),`in ${fmt(t.countries)} countries`],['Investments',fmt(t.investments),'a firm backing a company, dated'],
     ['Websites we checked',fmt(w.checked),`${fmt(w.verdicts.dead||0)} dead, ${w.checked?Math.round(100*(w.verdicts.dead||0)/w.checked):0}%`],['Exits on record',fmt((sc.acquired||0)+(sc.ipo||0)),`${fmt(sc.acquired||0)} acquired, ${fmt(sc.ipo||0)} public`],['Funds in SEC filings',fmt(t.funds),'from Form D and Form ADV']];
@@ -380,16 +381,17 @@ function renderTally(){const c=cohort(),n=tallyOf(c);
 function nearest(ev){const r=$('#plot').getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top;let b=null,bd=24*24;for(const p of pts){const d=(p.cx-mx)**2+(p.cy-my)**2;if(d<bd){bd=d;b=p}}return b}
 
 function ciGlyph(m){const W=84,H=14,x=v=>4+Math.min(v,3)/3*(W-8);return `<svg width="${W}" height="${H}" style="vertical-align:middle;margin-left:8px" aria-hidden="true"><line x1="${x(1)}" x2="${x(1)}" y1="1" y2="${H-1}" stroke="var(--ink2)"/><line x1="${x(m[3])}" x2="${x(m[4])}" y1="7" y2="7" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><circle cx="${x(m[2])}" cy="7" r="4" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/></svg>`}
-function firmSub(f){return `${esc(TYPES[f.type]||f.type)}${f.country?', '+esc(f.country):''}${f.y?(f.y[0]===f.y[1]?`, deals in ${f.y[0]}`:`, deals ${f.y[0]}–${f.y[1]}`):''}${f.shame.length?`, ${plural(f.shame.length,'collapse','collapses')} since 2016`:''}`}
+function firmSub(f){return `${esc(TYPES[f.type]||f.type)}${f.country?', '+esc(f.country):''}${f.y?(f.y[0]===f.y[1]?`, deals in ${f.y[0]}`:`, deals ${f.y[0]}–${f.y[1]}`):''}${f.shame.length?`, ${plural(f.shame.length,'failure','failures')} since 2016`:''}`}
 function renderLedger(){
-  const base=by(st.sort,cohort().filter(f=>!st.country||f.country===st.country)),rank=new Map(base.map((f,i)=>[f,i+1])),q=st.q.trim().toLowerCase();
+  const sorted=by(st.sort,cohort().filter(f=>!st.country||f.country===st.country)),base=st.dir==='asc'?sorted.reverse():sorted,rank=new Map(base.map((f,i)=>[f,i+1])),q=st.q.trim().toLowerCase();
   const list=q?base.filter(f=>f.name.toLowerCase().includes(q)):base;
   $('#ledger tbody').innerHTML=list.slice(0,st.shown).map(f=>{const m=M(f),x=f.x;return `<tr class="row" data-i="${byId[f.id]}" tabindex="0"><td class="n">${rank.get(f)}</td><td><span class="dot" style="background:var(--${f.reg})"></span><span class="nm">${esc(f.name)}</span><div class="sub">${firmSub(f)}</div></td><td class="n">${fmt(f.n)}</td><td class="n">${fmt(m[0])}</td><td class="n">${m[1].toFixed(1)}</td><td class="n" style="text-align:left">${m[2].toFixed(2)}${ciGlyph(m)}<div class="sub">${m[3].toFixed(2)} to ${m[4].toFixed(2)}</div></td><td class="n">${pct(m[5])}</td><td class="n">${x&&x[2]!=null?`${x[2].toFixed(2)}<div class="sub">${fmt(x[0])} vs ${x[1].toFixed(0)} expected</div>`:'—'}</td><td class="n">${money(f.cap[st.mode==='r'?0:1])}</td></tr>`}).join('')||`<tr><td colspan="9" class="status">${q?'No ranked firm in this view matches. Other matches in the graph are listed below.':'No firm matches. Lower the portfolio size or pick another investor type.'}</td></tr>`;
   $('#more').hidden=list.length<=st.shown;$('#more').textContent=`Show ${fmt(Math.min(25,list.length-st.shown))} more of ${fmt(list.length-st.shown)}`;
-  const top=base[0];$('#lb-point').textContent=`${fmt(base.length)} ${COHORT[st.type]} with ${st.min} or more companies, ${st.sort==='n'?'largest':'worst'} first.${top&&st.sort==='ratio'?` ${top.name} lost ${fmt(M(top)[0])} of ${fmt(top.n)} companies where peers' deals predict ${M(top)[1].toFixed(0)}.`:''} Select a row for the firm's case file.`;
+  const top=base[0];$('#lb-point').textContent=`${fmt(base.length)} ${COHORT[st.type]} with ${st.min} or more companies, sorted by ${SORTNAME[st.sort]}, ${st.dir==='asc'?'lowest':'highest'} first.${top&&st.sort==='ratio'?` ${top.name} lost ${fmt(M(top)[0])} of ${fmt(top.n)} companies where peers' deals predict ${M(top)[1].toFixed(0)}.`:''} Select a row for the firm's case file.`;
   renderAlso(q,new Set(list))}
+const SORTNAME={ratio:'mortality ratio',excess:'excess deaths',cap:'money raised by closed companies',deaths:'deaths',p:'chance worse',exits:'exits against peers',n:'portfolio size'};
 const GROUPNAME={venture:'Venture firms',accelerator:'Accelerators',angel:'Angel groups',public:'Government',all:'Everyone'};
-const LISTED_WHY='firms take dead companies off their websites, so a list of what a firm shows today says nothing about how many died';
+const LISTED_WHY='firms take closed companies off their websites, so a list of what a firm shows today says nothing about how many died';
 function whyNot(f){const g=groupOf(f.type);if(st.type!=='all'&&g!==st.type)return `Ranked under ${GROUPNAME[g]}. Switch the tab above to compare it with its peers.`;
   if(f.n<st.min)return f.n<D.meta.min_portfolio?`Only ${fmt(f.n)} of its companies have a public record of the investment or an archived listing, too few for a mortality ratio. ${f.nl?`Its ${fmt(f.nl)} other companies come only from its current website, which a firm can prune.`:''}`:`${fmt(f.n)} companies, below the ${st.min} you chose. Lower the portfolio size to rank it.`;
   if(st.country&&f.country!==st.country)return 'Based in another country than the one you filtered on.';return ''}
@@ -431,11 +433,11 @@ function caseFile(f){
   if(!ranked)return `<div class="case">${head}<dl class="ckpi">${kp('Companies on record',fmt(f.n),'with a public record of the investment')}${f.pg?kp('On its website',fmt(f.pg[0]),`${fmt(f.pg[2])} of ${fmt(f.pg[1])} checked are dead`):''}${f.hid?kp('YC deaths shown',fmt(f.hid[0]),`about ${f.hid[1].toFixed(0)} expected`):''}</dl><p class="big">${esc(whyNot(f))}</p>${siteFindings(f)}${pgRows?`<h4>Dead but still on its website</h4><div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>How we know</th></tr></thead><tbody>${pgRows}</tbody></table></div>`:''}</div>`;
   const x=f.x;
   return `<div class="case">${head}
-  <dl class="ckpi">${kp('Mortality ratio',esc(m[2].toFixed(2)),`90% interval ${m[3].toFixed(2)} to ${m[4].toFixed(2)}`)}${kp('Died',fmt(m[0]),`of ${fmt(f.n)}; peers predict ${m[1].toFixed(1)}`)}${kp('Chance worse than peers',esc(pct(m[5])),'')}${x&&x[2]!=null?kp('Exits against peers',esc(x[2].toFixed(2)),`${fmt(x[0])} exits; peers predict ${x[1].toFixed(0)}`):''}${kp('Raised by the dead',esc(money(f.cap[st.mode==='r'?0:1])),'all investors combined')}</dl>
+  <dl class="ckpi">${kp('Mortality ratio',esc(m[2].toFixed(2)),`90% interval ${m[3].toFixed(2)} to ${m[4].toFixed(2)}`)}${kp('Died',fmt(m[0]),`of ${fmt(f.n)}; peers predict ${m[1].toFixed(1)}`)}${kp('Chance worse than peers',esc(pct(m[5])),'')}${x&&x[2]!=null?kp('Exits against peers',esc(x[2].toFixed(2)),`${fmt(x[0])} exits; peers predict ${x[1].toFixed(0)}`):''}${kp('Raised by closed companies',esc(money(f.cap[st.mode==='r'?0:1])),'all investors combined')}</dl>
   <div class="pics">${peerHist(f)}${deathYears(dead)}</div>
   <p class="big">${fmt(m[0])} of ${fmt(f.n)} portfolio companies died, against ${m[1].toFixed(1)} expected for deals at the same stage, year and country. ${f.nwins?`${plural(f.nwins,'company','companies')} went public or were acquired.`:'None of its portfolio companies is recorded as going public or being acquired.'} ${trkNote(f)}</p>${siteFindings(f)}
   <div class="cols2"><div class="scroll"><h4>Dead companies</h4><table class="stack"><thead><tr><th>Company</th><th>Country</th><th class="n">Entered</th><th>Stage</th><th class="n">Raised</th><th>How we know</th></tr></thead><tbody>${rows||'<tr><td colspan="6">No recorded deaths.</td></tr>'}</tbody></table>${dead.length>80?`<p class="sub">The 80 that raised the most, of ${fmt(dead.length)}.</p>`:''}</div>
-  <div>${shame?`<h4>Collapses since 2016</h4><ul>${shame}</ul>`:''}<h4>Exits</h4><p>${wins?wins+(f.nwins>15?`, and ${fmt(f.nwins-15)} more`:''):'None recorded.'}</p>${pgRows?`<h4>Dead but still on its website</h4><table class="stack"><tbody>${pgRows}</tbody></table>`:''}</div></div></div>`}
+  <div>${shame?`<h4>Failures since 2016</h4><ul>${shame}</ul>`:''}<h4>Exits</h4><p>${wins?wins+(f.nwins>15?`, and ${fmt(f.nwins-15)} more`:''):'None recorded.'}</p>${pgRows?`<h4>Dead but still on its website</h4><table class="stack"><tbody>${pgRows}</tbody></table>`:''}</div></div></div>`}
 function dirCase(r){const[name,type,country,n,nt,src,nl,nf,fy]=r;
   return `<div class="case"><h3 class="serif">${esc(name)}</h3><p class="sub">${esc(TYPES[type]||type||'Investor')}${country?', '+esc(country):''}. Sources: ${srcNames(src)}.</p>
   <dl class="ckpi">${kp('Companies on record',fmt(n),`${fmt(nt)} covered by a source that records shutdowns`)}${nl?kp('Listed on its website',fmt(nl),'not counted: firms prune their pages'):''}${nf?kp('Funds in SEC filings',fmt(nf),fy?`the first in ${esc(fy)}`:''):''}</dl>
@@ -446,27 +448,27 @@ function openDir(i){const r=D.directory[i];if(r)openHtml(dirCase(r))}
 
 let hidShown=10,listedShown=10,goneShown=10;
 function renderHidden(){const all=D.firms.filter(f=>f.hid&&f.hid[1]>=3),rows=all.filter(f=>f.hid[2]<0.05).sort((a,b)=>a.hid[2]-b.hid[2]||(b.hid[1]-b.hid[0])-(a.hid[1]-a.hid[0]));
-  $('#hid-note').textContent=`${fmt(rows.length)} of the ${fmt(all.length)} firms we could test show too few deaths to be chance (odds under 1 in 20). The other ${fmt(all.length-rows.length)} show about what their YC batches predict.`;
+  $('#hid-note').textContent=`${fmt(rows.length)} of the ${fmt(all.length)} firms we could test show fewer closures than chance allows (odds under 1 in 20). The other ${fmt(all.length-rows.length)} show about what their YC batches predict.`;
   $('#hid-more').hidden=hidShown>=rows.length;
   $('#hid-table tbody').innerHTML=rows.slice(0,hidShown).map(f=>{const[o,e,p,n]=f.hid;return `<tr class="row" data-i="${byId[f.id]}" tabindex="0"><td><span class="dot" style="background:var(--${f.reg})"></span><span class="nm">${esc(f.name)}</span></td><td class="n">${fmt(n)}</td><td class="n">${e.toFixed(0)}</td><td class="n">${fmt(o)}</td><td class="n">${fmt(Math.max(0,Math.round(e-o)))}</td><td class="n">${odds(p)}</td></tr>`}).join('')||'<tr><td colspan="6" class="status">No firm lists enough YC companies on its website yet.</td></tr>';
   const g=D.firms.filter(f=>f.gone&&f.gone[1]>=10&&f.pg&&f.pg[1]).sort((a,b)=>(b.gone[2]/b.gone[1]-b.pg[2]/b.pg[1])-(a.gone[2]/a.gone[1]-a.pg[2]/a.pg[1]));
   $('#gone-card').hidden=!g.length;$('#gone-more').hidden=goneShown>=g.length;
   $('#gone-table tbody').innerHTML=g.slice(0,goneShown).map(f=>{const a=f.gone[2]/f.gone[1];return `<tr class="row" data-i="${byId[f.id]}" tabindex="0"><td><span class="dot" style="background:var(--${f.reg})"></span><span class="nm">${esc(f.name)}</span></td><td class="n">${fmt(f.gone[0])}</td><td class="n">${fmt(f.gone[1])}</td><td class="n">${fmt(f.gone[2])}</td><td class="n" style="text-align:left"><span class="track"><i style="width:${(a*100).toFixed(1)}%"></i></span>${Math.round(100*a)}%</td><td class="n">${Math.round(100*f.pg[2]/f.pg[1])}%</td></tr>`}).join('');
-  const t=rows[0];$('#hide-point').textContent=t?`Firms' portfolio pages are marketing, and many leave their dead off. ${t.name} lists ${fmt(t.hid[3])} YC companies on its website; about ${t.hid[1].toFixed(0)} of them should be dead by now, and the page shows ${fmt(t.hid[0])}.`:$('#hide-point').textContent}
+  const t=rows[0];$('#hide-point').textContent=t?`Portfolio pages are curated, and many leave off companies that closed. ${t.name} lists ${fmt(t.hid[3])} YC companies on its website; at their batches' rates about ${t.hid[1].toFixed(0)} of them would have closed by now, and the page shows ${fmt(t.hid[0])}.`:$('#hide-point').textContent}
 // lower end of the 95% Wilson interval: ranks a firm by the share of dead it surely has
 function wilsonLo(k,n){const z=1.96,p=k/n,d=1+z*z/n;return (p+z*z/(2*n)-z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n)))/d}
 function listedRows(){const g=st.type==='all'?null:GROUPS[st.type];return D.firms.filter(f=>f.pg&&f.pg[1]>=20&&(!g||g.includes(f.type))).sort((a,b)=>wilsonLo(b.pg[2],b.pg[1])-wilsonLo(a.pg[2],a.pg[1])||b.pg[2]-a.pg[2])}
 function renderListed(){const rows=listedRows();
-  $('#listed-s').textContent=`Companies a firm still shows on its own page whose websites we found dead: the domain is gone, parked or for sale, reduced to a hosting placeholder, or the site says it shut down. ${fmt(rows.length)} ${COHORT[st.type]} with 20 or more listed companies we could check, ordered by the share dead we can be 95% sure of. A floor, since tidy firms hide their dead, and not adjusted for age.`;
+  $('#listed-s').textContent=`Companies a firm still shows on its own page whose websites we found dead: the domain is gone, parked or for sale, reduced to a hosting placeholder, or the site says it shut down. ${fmt(rows.length)} ${COHORT[st.type]} with 20 or more listed companies we could check, ordered by the share dead we can be 95% sure of. A floor, since firms that curate their pages show fewer, and not adjusted for age.`;
   $('#listed-table tbody').innerHTML=rows.slice(0,listedShown).map(f=>{const a=f.pg[2]/f.pg[1];return `<tr class="row" data-i="${byId[f.id]}" tabindex="0"><td><span class="dot" style="background:var(--${f.reg})"></span><span class="nm">${esc(f.name)}</span></td><td class="n">${fmt(f.pg[0])}</td><td class="n">${fmt(f.pg[1])}</td><td class="n">${fmt(f.pg[2])}</td><td class="n" style="text-align:left"><span class="track"><i style="width:${(a*100).toFixed(1)}%"></i></span>${Math.round(100*a)}%</td><td>${f.pgdead.slice(0,3).map(i=>{const c=D.companies[i],e=evidence(c);return `${esc(c[0])} <span class="sub">(${e?esc(e.why.toLowerCase()):c[6]==='yc'?'inactive in YC\'s register':'reported closed'})</span>`}).join(', ')}</td></tr>`}).join('')||'<tr><td colspan="6" class="status">No firm in this view lists enough companies we could check.</td></tr>';
   $('#listed-more').hidden=listedShown>=rows.length}
 function renderGrave(){const top=D.graveyard.slice(0,24),sum=D.graveyard.reduce((s,g)=>s+(D.companies[g[0]][3]||0),0);
-  $('#grave-point').textContent=`The ${fmt(D.graveyard.length)} dead companies that raised the most took in ${money(sum)} before a source reported them closed. Each is listed with every institution in the graph that backed it.`;
+  $('#grave-point').textContent=`The ${fmt(D.graveyard.length)} closed companies that raised the most took in ${money(sum)} before a source reported them closed. Each is listed with every institution in the graph that backed it.`;
   $('#grave-chart').innerHTML=columns(top,{val:g=>D.companies[g[0]][3]||0,show:v=>money(v),color:g=>`var(--${regOf(D.companies[g[0]][1])})`,small:()=>false,label:g=>D.companies[g[0]][0],idx:g=>'c'+g[0],h:220});
   $('#grave tbody').innerHTML=D.graveyard.slice(0,st.grave).map(([ci,fs])=>{const c=D.companies[ci];return `<tr><td class="nm">${esc(c[0])}</td><td>${esc(c[1]||'')}</td><td>${esc(c[2]||'')}</td><td class="n">${money(c[3])}</td><td>${fs.length?fs.map(i=>`<button class="linkbtn" data-i="${i}" type="button">${esc(D.firms[i].name)}</button>`).join(', '):'<span class="sub">No institutional backer in the graph</span>'}</td></tr>`}).join('');
   $('#grave-more').hidden=st.grave>=D.graveyard.length}
 function renderBlow(){const b=D.blowups.slice().sort((a,c)=>(c.collapsed||0)-(a.collapsed||0)||(c.raised_usd||0)-(a.raised_usd||0)),sum=b.reduce((s,x)=>s+(+x.raised_usd||0),0);
-  if(b.length)$('#blow-point').textContent=`${fmt(b.length)} venture-backed collapses since 2016, which together raised ${money(sum)}. The statistical index rests mostly on records that end in 2015, so these are compiled by hand; every backer named links to a source that names it.`;
+  if(b.length)$('#blow-point').textContent=`${fmt(b.length)} venture-backed failures since 2016, which together raised ${money(sum)}. The statistical index rests mostly on records that end in 2015, so these are compiled by hand; every backer named links to a source that names it.`;
   $('#blow tbody').innerHTML=b.slice(0,st.blow).map(x=>`<tr><td><span class="nm">${esc(x.company)}</span><div class="sub">${esc(x.country||'')}${x.founded?`, founded ${esc(x.founded)}`:''}</div></td><td class="n">${esc(x.collapsed||'')}</td><td>${esc(OUTCOME[x.outcome]||x.outcome||'')}</td><td class="n">${money(x.raised_usd)}${x.peak_valuation_usd?`<div class="sub">peak value ${money(x.peak_valuation_usd)}</div>`:''}</td><td style="min-width:300px">${esc(x.summary||'')}${x.note?`<div class="sub">${esc(x.note)}</div>`:''}<div class="sub">Reporting: ${(x.sources||[]).map(u=>{let h=u;try{h=new URL(u).hostname.replace(/^www\./,'')}catch(e){}return `<a href="${esc(u)}" rel="noopener">${esc(h)}</a>`}).join(', ')}</div></td><td style="min-width:180px">${x.investors.map(([n,i,u])=>`${i!=null?`<button class="linkbtn" data-i="${i}" type="button">${esc(n)}</button>`:esc(n)}${u?` <a class="sub" href="${esc(u)}" rel="noopener">source</a>`:''}`).join(', ')}</td></tr>`).join('')||'<tr><td colspan="6" class="status">The curated list is still being compiled.</td></tr>';
   $('#blow-more').hidden=st.blow>=b.length;$('#blow-more').textContent=`Show ${fmt(Math.min(10,b.length-st.blow))} more of ${fmt(b.length-st.blow)}`}
 
@@ -491,13 +493,13 @@ function renderMethod(){const m=D.meta,t=m.totals,cm=Object.entries(m.country_mu
   B('Small portfolios are pulled toward 1.0',`<p>A firm with 12 companies can lose 6 by bad luck. The index shrinks each ratio toward 1 with an empirical-Bayes prior fitted on ${fmt(m.fit_pool)} investors with ten or more companies (prior strength ${m.alpha.reported}), and shows a 90% interval. "Chance worse" is the probability that a firm's true ratio is above 1. The funnel plot shows unshrunk ratios against Poisson limits.</p>`),
   B('We visit every company\'s website ourselves',`<p>A company counts as dead when two DNS servers, asked directly, say its domain no longer exists; when the domain is parked or for sale; when only a hosting placeholder is left ("Site not found", "No such app"); when no server answers on two separate attempts; or when the site says the company shut down. A live site on any of its domains means alive. Sites that block automated visitors, whose robots.txt asks AI agents to stay out, or that serve only an error get no verdict and drop out: a bot wall is not proof of death. ${w.checked?`So far: ${Object.entries(w.verdicts).map(([k,v])=>`${fmt(v)} ${esc(k)}`).join(', ')}.`:''}</p>`),
   B('An exit outranks a dead website',`<p>A site that redirects to another company usually means an acquisition or a rename, so it is not a death. Any source's report of an acquisition or IPO wins over a dead domain. Firms often mark exits on their own portfolio pages ("Acquired by …", "IPO"), and we read those labels. For every company presumed dead we also search SEC filings since 2001 for a public company reporting that it bought it; ${fmt(srcOf('sec_acquisitions').outcomes||0)} acquisitions have been found this way, each linked to the filing. The blind spot: a company bought by a private buyer, or moved to a new domain without a redirect, whose old domain then lapsed, still looks dead unless some source records the sale.</p>`),
-  B('Portfolios come from records, not marketing pages',`<p>Rounds come from open datasets (Crunchbase's 2013 and 2015 exports, Wikidata, YC's register and others) and SEC filings. A company's Form D names its directors; a venture fund's Form D names the people at its manager. When a director matches someone named on one manager's funds, at the same address and within a few years, we record that firm as an investor: ${fmt(srcOf('sec_form_d').investments||0)} investments come from these board seats. Firms drop dead companies from their websites, so a company seen only on today's page doesn't count toward the ratio. One on an archived copy (Internet Archive, Common Crawl) does. Firms whose robots.txt asks AI agents not to read their site are left out.</p>`),
+  B('Portfolios come from records, not marketing pages',`<p>Rounds come from open datasets (Crunchbase's 2013 and 2015 exports, Wikidata, YC's register and others) and SEC filings. A company's Form D names its directors; a venture fund's Form D names the people at its manager. When a director matches someone named on one manager's funds, at the same address and within a few years, we record that firm as an investor: ${fmt(srcOf('sec_form_d').investments||0)} investments come from these board seats. Firms take closed companies off their websites, so a company seen only on today's page doesn't count toward the ratio. One on an archived copy (Internet Archive, Common Crawl) does. Firms whose robots.txt asks AI agents not to read their site are left out.</p>`),
   B('One firm, one record',`<p>Records of a firm from different sources merge when their names differ only in legal and role words ("Gaingels Ventures LLC", "Gaingels Management LLC", "Gaingels"), unless brand words or home countries disagree, and when two records of one name share two or more portfolio companies ("Blast" and "Blast.club").</p>`),
   B('Stage, year and country are adjusted for; sector is not',`<p>Stage, year and country reflect when and where a firm invests, not how well it picks. Sector is left in, because choosing sectors is part of picking. Shutdowns are recorded unevenly: relative to stage and year, recorded deaths run at ${cm.slice(0,3).map(([c,v])=>`${v}× the average in ${esc(c)}`).join(', ')}, and ${cm.slice(-3).reverse().map(([c,v])=>`${v}× in ${esc(c)}`).join(', ')}.</p>`),
   B('Two ways to count a death',`<p><b>Our website check</b>, the default, counts a company as dead when our own visit found it dead or a source reports it shut down, and alive when we found its site live, whatever an old record says. <b>Sources' reports only</b> counts only closures a dataset reports. Firms are compared only with firms whose companies were checked the same way.</p>`),
   B('It doesn\'t measure returns',`<p>Venture portfolios are meant to lose most bets and win on a few, so a firm can top this index and still return its funds many times over. "Exits against peers" shows the other side. Acquisitions count as exits even when they were fire sales, because the data rarely says which.</p>`),
   B('It keeps itself current',`<p>Each source is fetched on its own schedule: firm pages and YC weekly, SEC data and Wikidata monthly, fixed snapshots never. Every company website is checked again at least monthly. A rebuild replaces this page's data only if the tests pass and no headline number swings unexpectedly, and a source whose new download comes back much smaller keeps its last good copy.</p>`)].join('');
-  $('#foot').textContent=`Built ${longDate(m.built_at)} from ${fmt(t.investments)} investments by ${fmt(t.firms)} investors in ${fmt(t.companies)} companies, using open data including the Crunchbase December 2015 export (CC BY-NC 4.0) and Wikidata (CC0). Code, data and corrections: github.com/pvarshh/anti-vc. Not investment advice.`}
+  $('#foot').textContent=`Built ${longDate(m.built_at)} from ${fmt(t.investments)} investments by ${fmt(t.firms)} investors in ${fmt(t.companies)} companies, using open data including the Crunchbase December 2015 export (CC BY-NC 4.0) and Wikidata (CC0). Code, data and corrections: github.com/pvarshh/vc-index. Not investment advice.`}
 
 function renderAll(){$$('#types button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===st.type));$$('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mode));$$('#metric button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.metric));
   renderTop();renderBig();drawPlot();renderTally();renderLedger();renderListed();save()}
@@ -532,6 +534,7 @@ function bind(){
   $('#big-tbl').addEventListener('click',()=>{st.tbl=!st.tbl;renderBig()});
   $('#pin').addEventListener('change',e=>{const f=D.firms.find(x=>x.name===e.target.value);if(f&&!pins.includes(f.id)){pins.push(f.id);renderBig()}e.target.value=''});
   $('#pins').addEventListener('click',e=>{const b=e.target.closest('[data-unpin]');if(b){pins=pins.filter(x=>x!==b.dataset.unpin);renderBig()}});
+  $('#f-dir').value=st.dir;$('#f-dir').addEventListener('change',e=>{st.dir=e.target.value;st.shown=25;renderLedger();save()});
   $('#f-sort').value=st.sort;$('#f-sort').addEventListener('change',e=>{st.sort=e.target.value;st.shown=25;renderLedger();save()});
   $('#f-country').addEventListener('change',e=>{st.country=e.target.value;st.shown=25;renderLedger()});
   let tq;$('#f-q').addEventListener('input',e=>{clearTimeout(tq);tq=setTimeout(()=>{st.q=e.target.value;st.shown=25;renderLedger()},120)});
@@ -562,14 +565,14 @@ function bind(){
   addEventListener('hashchange',route)}
 function route(){const h=location.hash.slice(1);if(h.startsWith('firm-')){const i=D.firms.findIndex(f=>f.id==='f_'+h.slice(5));if(i>=0)openFirm(i)}else if(h&&document.getElementById(h))document.getElementById(h).scrollIntoView()}
 
-async function load(){const res=await fetch('data/antivc.json',{cache:'no-cache'});if(!res.ok)throw new Error(`data/antivc.json returned ${res.status}`);
+async function load(){const res=await fetch('data/vcindex.json',{cache:'no-cache'});if(!res.ok)throw new Error(`data/vcindex.json returned ${res.status}`);
   const rd=res.body.getReader(),chunks=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;$('#lede').textContent=`Loading the graph: ${(got/1048576).toFixed(1)} MB received.`}
   const buf=new Uint8Array(got);let o=0;for(const c of chunks){buf.set(c,o);o+=c.length}return JSON.parse(new TextDecoder().decode(buf))}
 load().then(d=>{D=d;D.meta.sources.forEach(s=>SRC[s.id]=s);D.firms.forEach((f,i)=>byId[f.id]=i);
   $('#f-country').insertAdjacentHTML('beforeend',[...new Set(D.firms.filter(f=>f.n>=10&&f.country).map(f=>f.country))].sort().map(c=>`<option>${esc(c)}</option>`).join(''));
   $('#firmlist').innerHTML=D.firms.filter(f=>f.n>=10).map(f=>`<option value="${esc(f.name)}">`).join('');
   legend();bind();renderGrave();renderBlow();renderData();renderMethod();renderHidden();renderAll();route();
-}).catch(e=>{$('#lede').textContent=`The data didn't load: ${e.message}. Build it with python3 -m antivc.export and serve the site folder over HTTP.`});
+}).catch(e=>{$('#lede').textContent=`The data didn't load: ${e.message}. Build it with python3 -m vcindex.export and serve the site folder over HTTP.`});
 }
 </script>
 </body>

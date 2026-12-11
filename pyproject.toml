@@ -1,9 +1,9 @@
 [project]
-name = "anti-vc"
+name = "vc-index"
 version = "0.1.0"
-description = "vcgraph: a unified, source-attributed graph of venture investors, companies and outcomes; antivc: an index of the worst-performing VC portfolios built on it."
+description = "vcgraph, the Plaid for VCs: one source-attributed graph of venture investors, companies, funds and outcomes; vcindex: how each investor's portfolio companies fared against its peers'."
 requires-python = ">=3.11"
 dependencies = []
 
 [tool.setuptools]
-packages = ["vcgraph", "vcgraph.connectors", "antivc"]
+packages = ["vcgraph", "vcgraph.connectors", "vcindex"]

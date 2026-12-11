@@ -11,7 +11,7 @@ from ..records import ROOT, StagingWriter
 
 SOURCE = "curated"
 META = {
-    "name": "Anti-VC curated collapses",
+    "name": "VC Index curated failures",
     "url": "data/curated/blowups.json",
     "license": "Compiled from cited public reporting",
     "as_of": None,
