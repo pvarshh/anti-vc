@@ -1,0 +1,1269 @@
+"""SEC Form D data sets: every exempt-offering notice filed on EDGAR since 2008.
+
+A Form D is the notice an issuer files within 15 days of the first sale in a
+private placement (Rule 504/506, Section 4(a)(5)). The SEC publishes the XML
+part of every filing as quarterly ZIPs of tab-separated tables
+(FORMDSUBMISSION, ISSUERS, OFFERING, RELATEDPERSONS, ...), 2008Q1 to the
+latest quarter, at https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets.
+
+Two uses:
+
+* Funds. Offerings whose industry group is "Pooled Investment Fund" and whose
+  investment fund type is "Venture Capital Fund" or "Private Equity Fund"
+  become ``fund`` records, one per issuer CIK. Amendments (D/A) supersede the
+  earlier filings: name, type and size come from the issuer's latest VC/PE
+  filing, so each fund is counted once. vintage = year of the first sale
+  (earliest reported), else of the first filing. size_usd = total offering
+  amount if stated, else total amount sold. Only the primary issuer of a
+  filing becomes a fund; co-issuers (parallel vehicles) would double count.
+
+* Companies. Issuers that never filed as a pooled investment fund (industry
+  group, or "pooled investment fund interests" as the security type) become
+  ``company`` records with an ``outcome`` of status "operating", basis
+  "reported", as_of = latest filing date: raising money is evidence the
+  company was alive then. funding_total_usd sums the latest total amount sold
+  of each of the issuer's offerings (one per Form D file number).
+
+Fund -> manager links, strongest first (see parse() output for counts):
+
+1. "adv": the fund's Form D file number is listed by an adviser in Form ADV
+   Schedule D 7.B.(1) (question 22). Needs ``parse sec_adv`` to have run (it
+   writes data/raw/sec_adv/derived/formd_file_numbers.tsv); the firm record
+   carries ids.sec_crd, so the resolver merges it with the sec_adv firm.
+2. "gp_entity": a related person on the filing is an entity (the general
+   partner / manager) whose name has the same stem as the fund's name, e.g.
+   "4010 Royalty Fund GP, LLC" for "4010 Royalty Onshore Fund, LP".
+3. "family": two or more funds share the same name stem and at least one
+   related person (people who appear across many unrelated stems, such as
+   SPV-platform officers, are ignored).
+
+Funds named like SPVs or platform series ("..., a series of ...") are never
+linked by stem. Firm names from stems are conservative (only fund designators
+are cut), so a stem may fail to merge with the canonical firm name but should
+rarely merge with the wrong firm.
+
+License: public domain (U.S. government work). Requests follow SEC's
+fair-access policy: at most ~7 requests/second and a declared User-Agent
+(set VCGRAPH_USER_AGENT; SEC answers 403 to undeclared clients).
+"""
+
+from __future__ import annotations
+
+import http.client
+import json
+import re
+import shutil
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+import zipfile
+from collections import Counter, defaultdict
+from datetime import date
+from pathlib import Path
+from typing import Any, Iterator
+
+from ..http import user_agent
+from ..normalize import name_key
+from ..records import KINDS, RAW_DIR, StagingWriter
+
+SOURCE = "sec_form_d"
+_RAW = RAW_DIR / SOURCE
+
+INDEX_URL = "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets"
+
+
+def _latest_cached_quarter_end() -> str:
+    best = None
+    for p in _RAW.glob("*_d.zip"):
+        m = re.match(r"^(\d{4})q([1-4])_d\.zip$", p.name)
+        if m:
+            best = max(best or (0, 0), (int(m.group(1)), int(m.group(2))))
+    if not best:
+        return "2026-09-30"  # latest quarter published when this connector was written
+    y, q = best
+    return f"{y}-{('03-31', '06-30', '09-30', '12-31')[q - 1]}"
+
+
+META = {
+    "name": "SEC Form D data sets (exempt offering notices, 2008-present)",
+    "url": INDEX_URL,
+    "license": "Public domain (U.S. government work, SEC EDGAR)",
+    "as_of": _latest_cached_quarter_end(),
+}
+
+
+# ---------------------------------------------------------------------------
+# SEC HTTP access (shared with sec_adv)
+# ---------------------------------------------------------------------------
+
+class SecAccessDenied(RuntimeError):
+    """SEC refused the request (HTTP 403). Fetching stops; nothing is retried."""
+
+    def __init__(self, url: str):
+        super().__init__(
+            f"SEC refused {url} with HTTP 403. SEC's fair-access policy requires "
+            "automated clients to declare who they are; the generic vcgraph "
+            "User-Agent is not accepted. Set VCGRAPH_USER_AGENT to a name and "
+            "contact address (for example 'Example Research data@example.org') "
+            "and run fetch again. Already-downloaded files are kept.")
+        self.url = url
+
+
+_MIN_GAP = 0.15  # seconds between request starts: < 7 req/s, under SEC's 10/s cap
+_last_request = [0.0]
+
+
+_throttle_lock = threading.Lock()
+
+
+def _throttle() -> None:
+    with _throttle_lock:  # threads share the one SEC budget
+        wait = _last_request[0] + _MIN_GAP - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _last_request[0] = time.monotonic()
+
+
+def sec_open(url: str, *, headers: dict[str, str] | None = None, timeout: float = 120,
+             retries: int = 4) -> http.client.HTTPResponse:
+    """Open a sec.gov URL (throttled, declared User-Agent, retries on 429/5xx).
+    Raises SecAccessDenied on 403. The caller closes the response."""
+    h = {"User-Agent": user_agent(url), "Accept-Encoding": "identity", **(headers or {})}
+    delay = 2.0
+    for attempt in range(retries + 1):
+        _throttle()
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout)
+        except urllib.error.HTTPError as e:
+            if e.code == 403:
+                e.close()
+                raise SecAccessDenied(url) from None
+            if e.code not in (429, 500, 502, 503, 504) or attempt == retries:
+                raise
+            ra = e.headers.get("Retry-After")
+            e.close()
+            time.sleep(min(float(ra), 600.0) if ra and ra.isdigit() else delay)  # SEC asks ~10 min at most
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == retries:
+                raise
+            time.sleep(delay)
+        delay *= 2
+    raise AssertionError("unreachable")
+
+
+def sec_get(url: str, **kw: Any) -> bytes:
+    with sec_open(url, **kw) as r:
+        return r.read()
+
+
+def sec_download(url: str, dest: Path, *, refresh: bool = False, expect_zip: bool = True,
+                 attempts: int = 3) -> Path:
+    """Stream ``url`` to ``dest`` (never held in memory) unless already cached."""
+    if dest.exists() and not refresh and (not expect_zip or zipfile.is_zipfile(dest)):
+        return dest
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(dest.name + ".part")
+    for attempt in range(attempts):
+        try:
+            with sec_open(url) as r, open(tmp, "wb") as f:
+                shutil.copyfileobj(r, f, 1 << 20)
+                expected = r.headers.get("Content-Length")
+            if expected and expected.isdigit() and tmp.stat().st_size != int(expected):
+                raise ConnectionError(f"short read for {url}")
+            break
+        except SecAccessDenied:
+            tmp.unlink(missing_ok=True)
+            raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError,
+                http.client.HTTPException) as e:
+            tmp.unlink(missing_ok=True)
+            if isinstance(e, urllib.error.HTTPError) or attempt == attempts - 1:
+                raise
+            time.sleep(5 * (attempt + 1))
+    if expect_zip and not zipfile.is_zipfile(tmp):
+        tmp.unlink(missing_ok=True)
+        raise RuntimeError(f"{url} did not return a ZIP file")
+    tmp.replace(dest)
+    return dest
+
+
+def links_in(html: str, base: str = "https://www.sec.gov") -> list[str]:
+    """Absolute href targets in a page, in document order."""
+    out = []
+    for m in re.finditer(r"""href\s*=\s*["']([^"'#]+)["']""", html, re.I):
+        href = m.group(1).strip()
+        if href.startswith("//"):
+            href = "https:" + href
+        elif href.startswith("/"):
+            href = base + href
+        out.append(href)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Countries (shared with sec_adv)
+# ---------------------------------------------------------------------------
+
+_US_STATES = set(
+    "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV "
+    "NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY X1".split())
+_CANADA = set("A0 A1 A2 A3 A4 A5 A6 A7 A8 A9 B0 Z4".split())
+# EDGAR state/country codes (Form D XML schema, formDStateCodes.xsd) -> ISO 3166 alpha-3.
+_EDGAR_ISO3 = dict(pair.split(":") for pair in """
+PR:PRI GU:GUM VI:VIR B5:ASM 1V:MNP 2J:UMI B2:AFG Y6:ALA B3:ALB B4:DZA B6:AND B7:AGO 1A:AIA
+B8:ATA B9:ATG C1:ARG 1B:ARM 1C:ABW C3:AUS C4:AUT 1D:AZE C5:BHS C6:BHR C7:BGD C8:BRB 1F:BLR
+C9:BEL D1:BLZ G6:BEN D0:BMU D2:BTN D3:BOL 1E:BIH B1:BWA D4:BVT D5:BRA D6:IOT D9:BRN E0:BGR
+X2:BFA E2:BDI E3:KHM E4:CMR E8:CPV E9:CYM F0:CAF F2:TCD F3:CHL F4:CHN F6:CXR F7:CCK F8:COL
+F9:COM G0:COG Y3:COD G1:COK G2:CRI L7:CIV 1M:HRV G3:CUB G4:CYP 2N:CZE G7:DNK 1G:DJI G9:DMA
+G8:DOM H1:ECU H2:EGY H3:SLV H4:GNQ 1J:ERI 1H:EST H5:ETH H7:FLK H6:FRO H8:FJI H9:FIN I0:FRA
+I3:GUF I4:PYF 2C:ATF I5:GAB I6:GMB 2Q:GEO 2M:DEU J0:GHA J1:GIB J3:GRC J4:GRL J5:GRD J6:GLP
+J8:GTM Y7:GGY J9:GIN S0:GNB K0:GUY K1:HTI K4:HMD X4:VAT K2:HND K3:HKG K5:HUN K6:ISL K7:IND
+K8:IDN K9:IRN L0:IRQ L2:IRL Y8:IMN L3:ISR L6:ITA L8:JAM M0:JPN Y9:JEY M2:JOR 1P:KAZ M3:KEN
+J2:KIR M4:PRK M5:KOR M6:KWT 1N:KGZ M7:LAO 1R:LVA M8:LBN M9:LSO N0:LBR N1:LBY N2:LIE 1Q:LTU
+N4:LUX N5:MAC 1U:MKD N6:MDG N7:MWI N8:MYS N9:MDV O0:MLI O1:MLT 1T:MHL O2:MTQ O3:MRT O4:MUS
+2P:MYT O5:MEX 1K:FSM 1S:MDA O9:MCO P0:MNG Z5:MNE P1:MSR P2:MAR P3:MOZ E1:MMR T6:NAM P5:NRU
+P6:NPL P7:NLD P8:ANT 1W:NCL Q2:NZL Q3:NIC Q4:NER Q5:NGA Q6:NIU Q7:NFK Q8:NOR P4:OMN R0:PAK
+1Y:PLW 1X:PSE R1:PAN R2:PNG R4:PRY R5:PER R6:PHL R8:PCN R9:POL S1:PRT S3:QAT S4:REU S5:ROU
+1Z:RUS S6:RWA Z0:BLM U8:SHN U7:KNA U9:LCA Z1:MAF V0:SPM V1:VCT Y0:WSM S8:SMR S9:STP T0:SAU
+T1:SEN Z2:SRB T2:SYC T8:SLE U0:SGP 2B:SVK 2A:SVN D7:SLB U1:SOM T3:ZAF 1L:SGS U3:ESP F1:LKA
+V2:SDN V3:SUR L9:SJM V6:SWZ V7:SWE V8:CHE V9:SYR F5:TWN 2D:TJK W0:TZA W1:THA Z3:TLS W2:TGO
+W3:TKL W4:TON W5:TTO W6:TUN W8:TUR 2E:TKM W7:TCA 2G:TUV W9:UGA 2H:UKR C0:ARE X0:GBR X3:URY
+2K:UZB 2L:VUT X5:VEN Q1:VNM D8:VGB X8:WLF U5:ESH T7:YEM Y4:ZMB Y5:ZWE
+""".split())
+
+# Country names as written by EDGAR (STATEORCOUNTRYDESCRIPTION) and IARD
+# (Form ADV "Main Office Country"), plus common variants.
+_NAMES_RAW = """
+USA:UNITED STATES|UNITED STATES OF AMERICA|USA|US|U S A|U S
+CAN:CANADA|CANADA FEDERAL LEVEL
+GBR:UNITED KINGDOM|UK|U K|GREAT BRITAIN|BRITAIN|ENGLAND|SCOTLAND|WALES|NORTHERN IRELAND|ENGLAND AND WALES
+AFG:AFGHANISTAN
+ALA:ALAND ISLANDS
+ALB:ALBANIA
+DZA:ALGERIA
+ASM:AMERICAN SAMOA
+AND:ANDORRA
+AGO:ANGOLA
+AIA:ANGUILLA
+ATA:ANTARCTICA
+ATG:ANTIGUA AND BARBUDA|ANTIGUA
+ARG:ARGENTINA
+ARM:ARMENIA
+ABW:ARUBA
+AUS:AUSTRALIA
+AUT:AUSTRIA
+AZE:AZERBAIJAN
+BHS:BAHAMAS|BAHAMAS THE|THE BAHAMAS
+BHR:BAHRAIN
+BGD:BANGLADESH
+BRB:BARBADOS
+BLR:BELARUS
+BEL:BELGIUM
+BLZ:BELIZE
+BEN:BENIN
+BMU:BERMUDA
+BTN:BHUTAN
+BOL:BOLIVIA|BOLIVIA PLURINATIONAL STATE OF
+BES:BONAIRE|BONAIRE SINT EUSTATIUS AND SABA|CARIBBEAN NETHERLANDS
+BIH:BOSNIA AND HERZEGOVINA|BOSNIA
+BWA:BOTSWANA
+BVT:BOUVET ISLAND
+BRA:BRAZIL
+IOT:BRITISH INDIAN OCEAN TERRITORY
+BRN:BRUNEI DARUSSALAM|BRUNEI
+BGR:BULGARIA
+BFA:BURKINA FASO
+BDI:BURUNDI
+KHM:CAMBODIA
+CMR:CAMEROON
+CPV:CAPE VERDE|CABO VERDE
+CYM:CAYMAN ISLANDS|CAYMAN|GRAND CAYMAN
+CAF:CENTRAL AFRICAN REPUBLIC
+TCD:CHAD
+CHL:CHILE
+CHN:CHINA|PEOPLES REPUBLIC OF CHINA|PRC|CHINA PEOPLES REPUBLIC OF|MAINLAND CHINA
+CXR:CHRISTMAS ISLAND
+CCK:COCOS KEELING ISLANDS|COCOS ISLANDS
+COL:COLOMBIA
+COM:COMOROS
+COG:CONGO|REPUBLIC OF THE CONGO|CONGO REPUBLIC OF THE|CONGO BRAZZAVILLE
+COD:CONGO THE DEMOCRATIC REPUBLIC OF THE|DEMOCRATIC REPUBLIC OF THE CONGO|CONGO DEMOCRATIC REPUBLIC OF THE|CONGO DEMOCRATIC REPUBLIC|DR CONGO|CONGO KINSHASA
+COK:COOK ISLANDS
+CRI:COSTA RICA
+CIV:COTE D IVOIRE|COTE DIVOIRE|IVORY COAST
+HRV:CROATIA
+CUB:CUBA
+CUW:CURACAO
+CYP:CYPRUS
+CZE:CZECH REPUBLIC|CZECHIA
+DNK:DENMARK
+DJI:DJIBOUTI
+DMA:DOMINICA
+DOM:DOMINICAN REPUBLIC
+ECU:ECUADOR
+EGY:EGYPT
+SLV:EL SALVADOR
+GNQ:EQUATORIAL GUINEA
+ERI:ERITREA
+EST:ESTONIA
+ETH:ETHIOPIA
+FLK:FALKLAND ISLANDS MALVINAS|FALKLAND ISLANDS
+FRO:FAROE ISLANDS
+FJI:FIJI
+FIN:FINLAND
+FRA:FRANCE
+GUF:FRENCH GUIANA
+PYF:FRENCH POLYNESIA
+ATF:FRENCH SOUTHERN TERRITORIES
+GAB:GABON
+GMB:GAMBIA|GAMBIA THE|THE GAMBIA
+GEO:GEORGIA COUNTRY|GEORGIA|REPUBLIC OF GEORGIA
+DEU:GERMANY|FEDERAL REPUBLIC OF GERMANY
+GHA:GHANA
+GIB:GIBRALTAR
+GRC:GREECE
+GRL:GREENLAND
+GRD:GRENADA
+GLP:GUADELOUPE
+GUM:GUAM
+GTM:GUATEMALA
+GGY:GUERNSEY|GUERNSEY CHANNEL ISLANDS
+GIN:GUINEA
+GNB:GUINEA BISSAU
+GUY:GUYANA
+HTI:HAITI
+HMD:HEARD ISLAND AND MCDONALD ISLANDS
+VAT:HOLY SEE VATICAN CITY STATE|HOLY SEE|VATICAN CITY|VATICAN
+HND:HONDURAS
+HKG:HONG KONG|HONG KONG SAR|HONG KONG CHINA|HONG KONG SAR CHINA
+HUN:HUNGARY
+ISL:ICELAND
+IND:INDIA
+IDN:INDONESIA
+IRN:IRAN ISLAMIC REPUBLIC OF|IRAN
+IRQ:IRAQ
+IRL:IRELAND|REPUBLIC OF IRELAND
+IMN:ISLE OF MAN
+ISR:ISRAEL
+ITA:ITALY
+JAM:JAMAICA
+JPN:JAPAN
+JEY:JERSEY|JERSEY CHANNEL ISLANDS
+JOR:JORDAN
+KAZ:KAZAKSTAN|KAZAKHSTAN
+KEN:KENYA
+KIR:KIRIBATI
+PRK:KOREA DEMOCRATIC PEOPLES REPUBLIC OF|NORTH KOREA|KOREA NORTH
+KOR:KOREA REPUBLIC OF|SOUTH KOREA|KOREA SOUTH|KOREA|REPUBLIC OF KOREA
+XKX:KOSOVO
+KWT:KUWAIT
+KGZ:KYRGYZSTAN|KYRGYZ REPUBLIC
+LAO:LAO PEOPLES DEMOCRATIC REPUBLIC|LAOS
+LVA:LATVIA
+LBN:LEBANON
+LSO:LESOTHO
+LBR:LIBERIA
+LBY:LIBYAN ARAB JAMAHIRIYA|LIBYA
+LIE:LIECHTENSTEIN
+LTU:LITHUANIA
+LUX:LUXEMBOURG|LUXEMBURG
+MAC:MACAU|MACAO|MACAU SAR|MACAO SAR CHINA
+MKD:MACEDONIA THE FORMER YUGOSLAV REPUBLIC OF|MACEDONIA|NORTH MACEDONIA
+MDG:MADAGASCAR
+MWI:MALAWI
+MYS:MALAYSIA
+MDV:MALDIVES
+MLI:MALI
+MLT:MALTA
+MHL:MARSHALL ISLANDS
+MTQ:MARTINIQUE
+MRT:MAURITANIA
+MUS:MAURITIUS
+MYT:MAYOTTE
+MEX:MEXICO
+FSM:MICRONESIA FEDERATED STATES OF|MICRONESIA
+MDA:MOLDOVA REPUBLIC OF|MOLDOVA
+MCO:MONACO
+MNG:MONGOLIA
+MNE:MONTENEGRO
+MSR:MONTSERRAT
+MAR:MOROCCO
+MOZ:MOZAMBIQUE
+MMR:MYANMAR|BURMA
+NAM:NAMIBIA
+NRU:NAURU
+NPL:NEPAL
+NLD:NETHERLANDS|THE NETHERLANDS|NETHERLANDS THE|HOLLAND
+ANT:NETHERLANDS ANTILLES
+NCL:NEW CALEDONIA
+NZL:NEW ZEALAND
+NIC:NICARAGUA
+NER:NIGER
+NGA:NIGERIA
+NIU:NIUE
+NFK:NORFOLK ISLAND
+MNP:NORTHERN MARIANA ISLANDS
+NOR:NORWAY
+OMN:OMAN
+PAK:PAKISTAN
+PLW:PALAU
+PSE:PALESTINIAN TERRITORY OCCUPIED|PALESTINE|PALESTINIAN TERRITORIES|STATE OF PALESTINE
+PAN:PANAMA
+PNG:PAPUA NEW GUINEA
+PRY:PARAGUAY
+PER:PERU
+PHL:PHILIPPINES
+PCN:PITCAIRN
+POL:POLAND
+PRT:PORTUGAL
+PRI:PUERTO RICO
+QAT:QATAR
+REU:REUNION
+ROU:ROMANIA
+RUS:RUSSIAN FEDERATION|RUSSIA
+RWA:RWANDA
+BLM:SAINT BARTHELEMY|ST BARTHELEMY
+SHN:SAINT HELENA|ST HELENA
+KNA:SAINT KITTS AND NEVIS|ST KITTS AND NEVIS|SAINT KITTS
+LCA:SAINT LUCIA|ST LUCIA
+MAF:SAINT MARTIN|ST MARTIN
+SXM:SINT MAARTEN
+SPM:SAINT PIERRE AND MIQUELON
+VCT:SAINT VINCENT AND THE GRENADINES|ST VINCENT AND THE GRENADINES|SAINT VINCENT
+WSM:SAMOA
+SMR:SAN MARINO
+STP:SAO TOME AND PRINCIPE
+SAU:SAUDI ARABIA
+SEN:SENEGAL
+SRB:SERBIA
+SYC:SEYCHELLES
+SLE:SIERRA LEONE
+SGP:SINGAPORE
+SVK:SLOVAKIA|SLOVAK REPUBLIC
+SVN:SLOVENIA
+SLB:SOLOMON ISLANDS
+SOM:SOMALIA
+ZAF:SOUTH AFRICA
+SGS:SOUTH GEORGIA AND THE SOUTH SANDWICH ISLANDS
+SSD:SOUTH SUDAN
+ESP:SPAIN
+LKA:SRI LANKA
+SDN:SUDAN
+SUR:SURINAME
+SJM:SVALBARD AND JAN MAYEN
+SWZ:SWAZILAND|ESWATINI
+SWE:SWEDEN
+CHE:SWITZERLAND
+SYR:SYRIAN ARAB REPUBLIC|SYRIA
+TWN:TAIWAN|TAIWAN PROVINCE OF CHINA|TAIWAN ROC|REPUBLIC OF CHINA
+TJK:TAJIKISTAN
+TZA:TANZANIA UNITED REPUBLIC OF|TANZANIA
+THA:THAILAND
+TLS:TIMOR LESTE|EAST TIMOR
+TGO:TOGO
+TKL:TOKELAU
+TON:TONGA
+TTO:TRINIDAD AND TOBAGO
+TUN:TUNISIA
+TUR:TURKEY|TURKIYE
+TKM:TURKMENISTAN
+TCA:TURKS AND CAICOS ISLANDS
+TUV:TUVALU
+UGA:UGANDA
+UKR:UKRAINE
+ARE:UNITED ARAB EMIRATES|UAE|U A E
+UMI:UNITED STATES MINOR OUTLYING ISLANDS
+URY:URUGUAY
+UZB:UZBEKISTAN
+VUT:VANUATU
+VEN:VENEZUELA|VENEZUELA BOLIVARIAN REPUBLIC OF
+VNM:VIET NAM|VIETNAM
+VGB:VIRGIN ISLANDS BRITISH|BRITISH VIRGIN ISLANDS|VIRGIN ISLANDS UK|BVI
+VIR:VIRGIN ISLANDS U S|VIRGIN ISLANDS US|US VIRGIN ISLANDS|U S VIRGIN ISLANDS|VIRGIN ISLANDS
+WLF:WALLIS AND FUTUNA
+ESH:WESTERN SAHARA
+YEM:YEMEN
+ZMB:ZAMBIA
+ZWE:ZIMBABWE
+"""
+
+
+def _norm_country_name(s: str) -> str:
+    s = s.upper().replace("&", " AND ").replace("'", "").replace("’", "")
+    return " ".join(re.sub(r"[^A-Z0-9]+", " ", s).split())
+
+
+_NAME_ISO3: dict[str, str] = {}
+for _line in _NAMES_RAW.strip().splitlines():
+    _iso, _names = _line.split(":", 1)
+    for _n in _names.split("|"):
+        _NAME_ISO3[_norm_country_name(_n)] = _iso
+
+
+def country_from_name(name: str | None) -> str | None:
+    """'United States' / 'KOREA, REPUBLIC OF' / 'Virgin Islands, British' -> ISO alpha-3."""
+    if not name or not name.strip():
+        return None
+    n = _norm_country_name(name)
+    if n in _NAME_ISO3:
+        return _NAME_ISO3[n]
+    if n.startswith("THE ") and n[4:] in _NAME_ISO3:
+        return _NAME_ISO3[n[4:]]
+    if n.endswith(" CANADA"):  # 'ONTARIO, CANADA'
+        return "CAN"
+    return None
+
+
+def country_from_edgar(code: str | None, description: str | None = None) -> str | None:
+    """EDGAR state/country code (US states and Canadian provinces included)."""
+    c = (code or "").strip().upper()
+    if c in _US_STATES:
+        return "USA"
+    if c in _CANADA:
+        return "CAN"
+    if c in _EDGAR_ISO3:
+        return _EDGAR_ISO3[c]
+    return country_from_name(description)
+
+
+# ---------------------------------------------------------------------------
+# Small text helpers (shared with sec_adv)
+# ---------------------------------------------------------------------------
+
+_KEEP_UPPER = {
+    "LLC", "LP", "LLP", "LLLP", "GP", "L.P.", "L.L.C.", "L.L.P.", "USA", "U.S.", "US", "UK",
+    "AG", "SA", "NV", "BV", "AB", "AS", "KK", "PLC", "SPV", "SCSP", "SICAV", "SARL", "SCS",
+    "AI", "VC", "PE", "IP", "NYC", "SF", "LA", "DC", "QP", "AIV", "II", "III", "IV",
+}
+_LOWER_WORDS = {"OF", "AND", "THE", "FOR", "IN", "AT", "ON", "A", "AN", "DE", "DU", "DES",
+                "LA", "LE", "VON", "VAN", "DA", "DEL", "DI", "TO", "BY", "OR"}
+_COMMON_SHORT = set(
+    "NEW ONE BAY SKY RED OAK SEA BIG TOP AIR BOX SUN ACE ART BIO CAR DAY EYE FOX FUN JET KEY LAB "
+    "MAP OWL PAY PIE TWO TEN SIX WAY WEB ALL AGE FIG ELM ICE INK IVY MAX PRO RUN OLD ARC ARK BAR "
+    "BEE BUD CUP DEN DOG EGG ELK END FAR FLY GEM HUB HUE JOY KIN LOG LUX MOM NET NOW OPT ORB OUR "
+    "OUT PAL PAN PEN PET POD POP RAY RIM ROW SAN SET SHE SPY TAO TEA TOY TRI VIA WAR WIN YES ZEN "
+    "ZOO HER HIS ITS YOU ANT APE ASH AXE BAT BOW CAB CAT COW CUB DEW DOT DUO EAR EBB ERA FAN "
+    "FIR GAP GUT HAT HEN HIP HOP HOT HUT INN JAM JAY LAD LAP LEG LID LIT MAN MEN MIX MUD NAP "
+    "NUT OAR ODE OIL OWN PEA PEG PIG PIN PIT RAM RAT RIB ROD ROE RUG SAP SAW SOW SUM TAN TAP "
+    "TIP TOE TON TUG URN VAN VET WAX WIG WIT YAK YAM YEN".split())
+_ROMAN = re.compile(r"^(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$")
+
+
+def is_roman(tok: str) -> bool:
+    t = tok.strip(".,()").upper()
+    return bool(t) and bool(_ROMAN.match(t))
+
+
+def smart_title(s: str | None) -> str | None:
+    """Title-case an ALL-CAPS name ('NEXT COAST VENTURES, LLC' -> 'Next Coast
+    Ventures, LLC'); mixed-case names are returned unchanged."""
+    if not s:
+        return s
+    s = " ".join(s.split())
+    if any(ch.islower() for ch in s):
+        return s
+    out = []
+    for i, tok in enumerate(s.split(" ")):
+        bare = tok.strip(",;:()\"'")
+        if bare in _KEEP_UPPER or is_roman(bare) or any(ch.isdigit() for ch in bare):
+            out.append(tok)
+        elif i > 0 and bare in _LOWER_WORDS:
+            out.append(tok.lower())
+        elif bare == "GMBH":
+            out.append(tok.replace("GMBH", "GmbH"))
+        elif len(bare) <= 3 and bare.isalpha() and bare not in _COMMON_SHORT and bare not in _LOWER_WORDS:
+            out.append(tok)  # likely an acronym: GGV, DCM, NEA, IVP
+        else:
+            out.append(_LETTERS.sub(lambda m: m.group(0).capitalize(), tok))
+    return " ".join(out)
+
+
+_LETTERS = re.compile(r"[^\W\d_]+")
+
+
+def title_city(s: str | None) -> str | None:
+    if not s or not s.strip():
+        return None
+    s = " ".join(s.split())
+    if any(ch.islower() for ch in s):
+        return s
+    return _LETTERS.sub(lambda m: m.group(0).capitalize(), s)
+
+
+def norm_file_num(s: str | None) -> int | None:
+    """Form D file number '021-519374 ' -> 519374. Placeholders (021-999999) -> None."""
+    if not s:
+        return None
+    m = re.match(r"^0*21-0*(\d+)", re.sub(r"\s+", "", s))
+    if not m:
+        return None
+    digits = m.group(1)
+    if len(digits) >= 3 and len(set(digits)) == 1:
+        return None
+    return int(digits)
+
+
+def cik10(s: str | None) -> str | None:
+    s = (s or "").strip()
+    return f"{int(s):010d}" if s.isdigit() and int(s) > 0 else None
+
+
+_MONTHS = {m: i for i, m in enumerate(
+    "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(), 1)}
+
+
+def parse_date(s: str | None) -> str | None:
+    """'22-JUL-2024', '2019-03-01 00:00:00', '2023-07-06', '03/31/2026 10:47 AM' -> ISO date."""
+    s = (s or "").strip()
+    if not s:
+        return None
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", s)
+    if m:
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    else:
+        m = re.match(r"^(\d{1,2})-([A-Za-z]{3})-(\d{4})", s)
+        if m:
+            d, mo, y = int(m.group(1)), _MONTHS.get(m.group(2).upper(), 0), int(m.group(3))
+        else:
+            m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})", s)
+            if not m:
+                return None
+            mo, d, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if not (1900 <= y <= 2100 and 1 <= mo <= 12 and 1 <= d <= 31):
+        return None
+    return f"{y:04d}-{mo:02d}-{d:02d}"
+
+
+def amount(s: str | None, cap: float = 5e11) -> int | None:
+    """'28320000' / '430,428,863.00' -> int; 'Indefinite', blanks, negatives and
+    implausible values (typos above ``cap``) -> None."""
+    s = (s or "").strip().replace(",", "").replace("$", "")
+    if not s:
+        return None
+    try:
+        v = float(s)
+    except ValueError:
+        return None
+    if v != v or v < 0 or v > cap:
+        return None
+    return int(round(v))
+
+
+def decode_line(raw: bytes) -> str:
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252", errors="replace")
+
+
+# ---------------------------------------------------------------------------
+# fetch
+# ---------------------------------------------------------------------------
+
+def _known_url(y: int, q: int) -> str:
+    """The data set URLs as published (verified 2026-12 via the data.gov catalog):
+    re-uploaded quarters carry a '_0' suffix; 2026Q2 on moved folders."""
+    suffix = "_0" if ((2008, 2) <= (y, q) <= (2011, 4) or (2012, 2) <= (y, q) <= (2013, 4)) else ""
+    folder = "datastandardsinnovation" if (y, q) >= (2026, 2) else "structureddata"
+    return f"https://www.sec.gov/files/{folder}/data/form-d-data-sets/{y}q{q}_d{suffix}.zip"
+
+
+def _last_complete_quarter() -> tuple[int, int]:
+    t = date.today()
+    q = (t.month - 1) // 3  # quarters fully ended this year
+    return (t.year, q) if q else (t.year - 1, 4)
+
+
+def _discover() -> dict[tuple[int, int], str]:
+    found: dict[tuple[int, int], str] = {}
+    try:
+        html = sec_get(INDEX_URL).decode("utf-8", errors="replace")
+        for url in links_in(html):
+            m = re.search(r"form-d-data-sets/(\d{4})q([1-4])_d[^/]*\.zip$", url, re.I)
+            if m:
+                found.setdefault((int(m.group(1)), int(m.group(2))), url)
+    except SecAccessDenied:
+        raise
+    except Exception as e:  # page moved or unreachable: fall back to known URLs
+        print(f"  warning: could not read {INDEX_URL} ({e}); using known URLs", file=sys.stderr)
+    probe = not found
+    last = max(found) if found else (2026, 3)
+    for y in range(2008, last[0] + 1):
+        for q in range(1, 5):
+            if (y, q) <= last:
+                found.setdefault((y, q), _known_url(y, q))
+    if probe:  # quarters newer than the known list: try both folders
+        y, q = last
+        end = _last_complete_quarter()
+        while (y, q) < end:
+            y, q = (y, q + 1) if q < 4 else (y + 1, 1)
+            found[(y, q)] = _known_url(y, q)
+    return found
+
+
+def fetch(refresh: bool = False) -> None:
+    _RAW.mkdir(parents=True, exist_ok=True)
+    quarters = _discover()
+    manifest_path = _RAW / "manifest.json"
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    got = 0
+    for (y, q), url in sorted(quarters.items()):
+        dest = _RAW / f"{y}q{q}_d.zip"
+        cached = dest.exists() and not refresh and zipfile.is_zipfile(dest)
+        try:
+            sec_download(url, dest, refresh=refresh)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                alt = url.replace("/datastandardsinnovation/", "/structureddata/") \
+                    if "/datastandardsinnovation/" in url else None
+                try:
+                    if not alt:
+                        raise
+                    sec_download(alt, dest, refresh=refresh)
+                    url = alt
+                except urllib.error.HTTPError:
+                    print(f"  {y}q{q}: not published ({url})", file=sys.stderr)
+                    continue
+            else:
+                raise
+        manifest[f"{y}q{q}"] = url
+        got += 0 if cached else 1
+        manifest_path.write_text(json.dumps(manifest, indent=1, sort_keys=True))
+    print(f"  {len(manifest)} quarterly data sets cached ({got} downloaded) in {_RAW}")
+
+
+# ---------------------------------------------------------------------------
+# parse
+# ---------------------------------------------------------------------------
+
+_ACC = re.compile(r"^\d{10}-\d{2}-\d{6}\t")
+_FUND_TYPES = {"venture capital fund": "venture_capital", "private equity fund": "private_equity"}
+
+
+def _tsv(zf: zipfile.ZipFile, table: str, cols: tuple[str, ...]) -> Iterator[list[str]]:
+    """Rows of one table as lists of the requested columns ('' when absent).
+    Records start with an accession number; other lines continue the previous
+    record (a newline inside a free-text field)."""
+    member = next((n for n in zf.namelist()
+                   if n.rsplit("/", 1)[-1].upper() == f"{table}.TSV"), None)
+    if member is None:
+        return
+    with zf.open(member) as f:
+        idx: list[int] | None = None
+        buf: str | None = None
+
+        def emit(line: str) -> list[str]:
+            parts = line.split("\t")
+            return [parts[i].strip() if 0 <= i < len(parts) else "" for i in idx]
+
+        for raw in f:
+            line = decode_line(raw).rstrip("\r\n")
+            if idx is None:
+                header = [h.strip().lstrip("﻿").upper() for h in line.split("\t")]
+                idx = [header.index(c) if c in header else -1 for c in cols]
+                continue
+            if _ACC.match(line):
+                if buf is not None:
+                    yield emit(buf)
+                buf = line
+            elif buf is not None and line.strip():
+                buf += " " + line
+        if buf is not None:
+            yield emit(buf)
+
+
+class _Fund:
+    __slots__ = ("name", "last", "ftype", "size", "first_sale", "first_filing", "file_nums",
+                 "people", "entities", "locs", "n_vc", "n_pe", "staff")
+
+    def __init__(self) -> None:
+        self.last = ("", "")
+        self.name = ""
+        self.ftype = ""
+        self.size: int | None = None
+        self.first_sale: str | None = None
+        self.first_filing: str | None = None
+        self.file_nums: set[int] = set()
+        self.people: set[str] = set()
+        self.entities: dict[str, str] = {}
+        self.locs: Counter = Counter()
+        self.n_vc = 0
+        self.n_pe = 0
+        self.staff: set[tuple[str, str, str]] = set()  # (person key, postal code, filing date)
+
+
+_PLACEHOLDER = {"", "N/A", "NA", "N.A.", "N A", "-", "--", "---", ".", "NONE", "NOT APPLICABLE",
+                "X", "*", "_", "0", "NULL", "NAN"}
+_ENTITY_MARK = re.compile(
+    r"\b(LLC|L\.L\.C|LP|L\.P|LLP|LLLP|LTD|LIMITED|INC|CORP|CORPORATION|COMPANY|PARTNERS|"
+    r"MANAGEMENT|CAPITAL|VENTURES|GP|FUND|HOLDINGS|ADVISORS|ADVISERS|ASSOCIATES|TRUST|GROUP|"
+    r"S\.A\.R\.L|SARL|GMBH|PTE|PTY)\b", re.I)
+
+
+def _related(first: str, middle: str, last: str) -> tuple[str, str] | None:
+    """('entity'|'person', name) for a RELATEDPERSONS row."""
+    f, m, l_ = (x.strip() for x in (first, middle, last))
+    if f.upper() in _PLACEHOLDER:
+        f = ""
+    if m.upper() in _PLACEHOLDER:
+        m = ""
+    if l_.upper() in _PLACEHOLDER:
+        l_ = ""
+    full = " ".join(x for x in (f, m, l_) if x)
+    if not full:
+        return None
+    if not f or _ENTITY_MARK.search(full):
+        return ("entity", full)
+    return ("person", f"{f} {l_}")
+
+
+# Fund-name stems -------------------------------------------------------------
+
+_LEGAL = {"LP", "L.P.", "L.P", "LLC", "L.L.C.", "L.L.C", "LTD", "LTD.", "LIMITED", "INC", "INC.",
+          "CORP", "CORP.", "CORPORATION", "CO", "CO.", "LLLP", "L.L.L.P.", "LLP", "L.L.P.",
+          "SCSP", "SCS", "SICAV", "SCA", "SLP", "SARL", "S.A.R.L.", "GMBH", "AG", "SA", "S.A.",
+          "BV", "B.V.", "NV", "N.V.", "PLC", "PTE", "PTE.", "PTY", "PTY.", "KG", "LIMITED.",
+          "SPC", "SP", "PCC", "ICAV", "FCP", "SICAR", "RAIF", "LTDA", "SRL", "S.R.L."}
+_BOUNDARY = {"FUND", "FUNDS", "PARALLEL", "ANNEX", "OFFSHORE", "ONSHORE", "FEEDER", "MASTER",
+             "CO-INVEST", "COINVEST", "CO-INVESTMENT", "COINVESTMENT", "CO-INVESTORS",
+             "COINVESTORS", "CO-INVESTMENTS", "SPV", "SIDECAR", "SIDE-CAR", "AIV", "SERIES",
+             "VEHICLE", "OPPORTUNITY", "OPPORTUNITIES", "ENTREPRENEURS", "ENTREPRENEUR",
+             "AFFILIATES", "PRINCIPALS", "EMPLOYEES", "EMPLOYEE", "INSTITUTIONAL", "QP",
+             "Q.P.", "ACCREDITED", "CONTINUATION", "BLOCKER", "AGGREGATOR", "INTERMEDIATE",
+             "HOLDCO", "TE", "QFPF", "ERISA", "CAYMAN", "DELAWARE", "LUXEMBOURG", "OVERAGE",
+             "ROLLING"} | _LEGAL
+_GP_WORDS = {"GP", "G.P.", "GENERAL", "MANAGEMENT", "MANAGER", "MANAGERS", "ASSOCIATES",
+             "ADVISORS", "ADVISERS", "ADVISORY", "HOLDINGS", "PARTNER", "ULTIMATE", "UGP",
+             "MANAGING", "MEMBER", "MEMBERS", "INVESTMENT", "OPERATIONS"}
+_TRAILING = {"VENTURE", "GROWTH", "SEED", "EARLY", "STAGE", "EARLY-STAGE", "LATE", "SELECT",
+             "LEADERS", "SCOUT", "EXPANSION", "CORE", "FLAGSHIP", "MAIN", "US", "U.S.", "USA",
+             "THE", "OF", "AND", "&", "-", "/", "+", "A", "B", "C", "INTERNATIONAL", "GLOBAL",
+             "SPECIAL", "SITUATIONS", "STRATEGIC", "PRIVATE", "EQUITY", "BUYOUT", "CREDIT",
+             "ANGEL", "PRE-SEED"}
+_GENERIC = {
+    "capital", "partners", "ventures", "venture", "fund", "funds", "growth", "investments",
+    "investment", "equity", "holdings", "management", "global", "group", "associates",
+    "advisors", "advisers", "the", "and", "of", "opportunity", "opportunities", "technology",
+    "technologies", "tech", "innovation", "innovations", "strategic", "private", "special",
+    "situations", "real", "estate", "income", "credit", "emerging", "markets", "early", "stage",
+    "seed", "series", "master", "feeder", "offshore", "onshore", "international", "us", "usa",
+    "america", "american", "new", "first", "one", "impact", "healthcare", "health", "life",
+    "sciences", "energy", "digital", "investors", "angel", "angels", "startup", "startups",
+    "spv", "trust", "portfolio", "diversified", "select", "fintech", "ai", "access", "alpha",
+    "value", "asset", "assets", "wealth", "family", "office", "financial", "finance", "multi",
+    "strategy", "strategies", "opportunistic", "secondary", "secondaries", "infrastructure",
+    "tactical", "co", "investor", "fintech", "partner", "network", "community", "frontier",
+    "future", "next", "core", "direct", "lending", "debt", "structured", "solutions",
+    "consumer", "enterprise", "software", "biotech", "medical", "climate", "sustainable",
+    "sustainability", "media", "sports", "real-estate", "buyout", "mezzanine", "a", "b",
+}
+_SPV_MARK = re.compile(
+    r"A SERIES OF|SERIES OF|\bSPV\b|-SPV|SPV-|CO-?INVEST|SIDE-?CAR|\bRUV\b|ROLLING FUND|"
+    r"PROTECTED SERIES|SEGREGATED PORTFOLIO|PROTECTED CELL|\bSERIES [A-Z0-9-]+\b", re.I)
+
+
+def _stem_tokens(name: str, gp: bool) -> tuple[list[str], bool]:
+    s = re.sub(r"\([^)]*\)", " ", name)
+    s = re.split(r",| - | – | — |;", s, maxsplit=1)[0]
+    toks = s.replace("&", " & ").split()
+    out: list[str] = []
+    cut_at_fund = False
+    for i, t in enumerate(toks):
+        u = t.upper().strip(".,:'\"")
+        u_dot = t.upper().strip(",:'\"")
+        if i > 0:
+            base = u.split("-")[0]
+            if (u_dot in _BOUNDARY or u in _BOUNDARY or is_roman(base) or any(c.isdigit() for c in u)
+                    or (gp and u in _GP_WORDS)):
+                cut_at_fund = u in ("FUND", "FUNDS")
+                break
+        elif u_dot in _LEGAL:
+            break
+        out.append(t)
+    while len(out) > 1 and out[-1].upper().strip(".,") in _TRAILING:
+        out.pop()
+    while len(out) > 1 and out[-1].upper().strip(".,") in _LEGAL:
+        out.pop()
+    return out, cut_at_fund
+
+
+def _distinctive(tokens: list[str]) -> bool:
+    words = [re.sub(r"[^a-z0-9]", "", t.lower()) for t in tokens]
+    words = [w for w in words if w]
+    return bool(words) and any(w not in _GENERIC for w in words)
+
+
+def fund_stem(name: str) -> tuple[str, str] | None:
+    """'Sequoia Capital Fund XV, L.P.' -> ('Sequoia Capital', 'sequoiacapital');
+    None when the stem is generic ('Growth Fund I') or too short."""
+    toks, cut_at_fund = _stem_tokens(name, gp=False)
+    if not toks or not _distinctive(toks):
+        return None
+    if len(toks) == 1 and cut_at_fund:
+        toks = toks + ["Fund"]  # 'Founders Fund VII' -> 'Founders Fund'
+    disp = smart_title(" ".join(toks)) or ""
+    k = name_key(disp)
+    return (disp, k) if len(k) >= 4 else None
+
+
+def entity_stem(name: str) -> tuple[str, str] | None:
+    toks, _ = _stem_tokens(name, gp=True)
+    if not toks or not _distinctive(toks):
+        return None
+    disp = smart_title(" ".join(toks)) or ""
+    k = name_key(disp)
+    return (disp, k) if len(k) >= 4 else None
+
+
+def _agree(a: str, b: str) -> bool:
+    short, long_ = sorted((a, b), key=len)
+    return len(short) >= 4 and long_.startswith(short)
+
+
+def _load_adv_links() -> dict[int, tuple[str, ...]]:
+    """Form D file number -> (crd, name, country, city, type_hint, date) from the
+    sec_adv connector's derived table, when it has been parsed."""
+    path = RAW_DIR / "sec_adv" / "derived" / "formd_file_numbers.tsv"
+    out: dict[int, tuple[str, ...]] = {}
+    if not path.exists():
+        return out
+    with open(path, encoding="utf-8") as f:
+        next(f, None)
+        for line in f:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 7 and parts[0].isdigit():
+                out[int(parts[0])] = tuple(parts[1:7])
+    return out
+
+
+def _quarter_of(p: Path) -> tuple[int, int]:
+    m = re.match(r"^(\d{4})q([1-4])_d\.zip$", p.name)
+    return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+
+
+def parse() -> dict[str, int]:
+    zips = sorted((p for p in _RAW.glob("*_d.zip") if _quarter_of(p) != (0, 0)), key=_quarter_of)
+    if not zips:
+        print(f"  warning: no Form D data sets in {_RAW}; run `python3 -m vcgraph fetch "
+              f"{SOURCE}` first (needs VCGRAPH_USER_AGENT). Staging left unchanged.",
+              file=sys.stderr)
+        return {k: 0 for k in KINDS}
+
+    funds: dict[str, _Fund] = {}
+    # company CIK -> [name, last_key, city, country, category, founded, {file_num: sold}]
+    comps: dict[str, list] = {}
+    # company CIK -> {(person key, postal code): first filing date naming them a director}
+    directors: dict[str, dict[tuple[str, str], str]] = defaultdict(dict)
+    fund_like: set[str] = set()
+    stats: Counter = Counter()
+
+    for zp in zips:
+        with zipfile.ZipFile(zp) as zf:
+            subs: dict[str, tuple[str, int | None]] = {}
+            for acc, fnum, fdate, live in _tsv(zf, "FORMDSUBMISSION",
+                                               ("ACCESSIONNUMBER", "FILE_NUM", "FILING_DATE",
+                                                "TESTORLIVE")):
+                d = parse_date(fdate)
+                if d and live.upper() != "TEST":
+                    subs[acc] = (d, norm_file_num(fnum))
+            offs: dict[str, tuple] = {}
+            for row in _tsv(zf, "OFFERING", ("ACCESSIONNUMBER", "INDUSTRYGROUPTYPE",
+                                             "INVESTMENTFUNDTYPE", "ISPOOLEDINVESTMENTFUNDTYPE",
+                                             "SALE_DATE", "YETTOOCCUR", "TOTALOFFERINGAMOUNT",
+                                             "TOTALAMOUNTSOLD")):
+                if row[0] in subs:
+                    offs[row[0]] = tuple(row[1:])
+            issuers: dict[str, list[list[str]]] = defaultdict(list)
+            for row in _tsv(zf, "ISSUERS", ("ACCESSIONNUMBER", "IS_PRIMARYISSUER_FLAG", "CIK",
+                                            "ENTITYNAME", "CITY", "STATEORCOUNTRY",
+                                            "STATEORCOUNTRYDESCRIPTION",
+                                            "YEAROFINC_VALUE_ENTERED")):
+                if row[0] in offs:
+                    issuers[row[0]].append(row[1:])
+            fund_accs: dict[str, str] = {}
+            comp_accs: dict[str, str] = {}
+            order = sorted(offs, key=lambda a: (subs[a][0], a))
+            for acc in order:
+                fdate, fnum = subs[acc]
+                industry, ftype, pooled, sale, yet, total_off, total_sold = offs[acc]
+                rows = issuers.get(acc) or []
+                if not rows:
+                    continue
+                rows.sort(key=lambda r: r[0].upper() != "YES")  # primary issuer first
+                stats["filings"] += 1
+                is_pif = industry.strip().lower() == "pooled investment fund"
+                if is_pif or pooled.strip().lower() == "true":
+                    for r in rows:
+                        c = cik10(r[1])
+                        if c:
+                            fund_like.add(c)
+                    kind = _FUND_TYPES.get(ftype.strip().lower()) if is_pif else None
+                    pc = cik10(rows[0][1])
+                    if not kind or not pc:
+                        continue
+                    stats[f"{kind}_filings"] += 1
+                    f = funds.get(pc)
+                    if f is None:
+                        f = funds[pc] = _Fund()
+                    if kind == "venture_capital":
+                        f.n_vc += 1
+                    else:
+                        f.n_pe += 1
+                    if (fdate, acc) > f.last:
+                        size = amount(total_off) or amount(total_sold) or None
+                        f.last, f.name, f.ftype, f.size = (fdate, acc), rows[0][2].strip(), kind, size
+                    if f.first_filing is None or fdate < f.first_filing:
+                        f.first_filing = fdate
+                    sd = None if yet.strip().lower() == "true" else parse_date(sale)
+                    if sd and sd >= "1970" and (f.first_sale is None or sd < f.first_sale):
+                        f.first_sale = sd
+                    if fnum:
+                        f.file_nums.add(fnum)
+                    fund_accs[acc] = pc
+                    continue
+                if cik10(rows[0][1]):
+                    comp_accs[acc] = cik10(rows[0][1])
+                for i, r in enumerate(rows):
+                    c = cik10(r[1])
+                    name = r[2].strip()
+                    if not c:
+                        continue
+                    rec = comps.get(c)
+                    if rec is None:
+                        rec = comps[c] = [None, ("", ""), None, None, None, None, None]
+                    if (fdate, acc) >= rec[1]:
+                        rec[0] = name or rec[0]
+                        rec[1] = (fdate, acc)
+                        rec[2] = title_city(r[3]) or rec[2]
+                        rec[3] = country_from_edgar(r[4], r[5]) or rec[3]
+                        rec[4] = industry.strip() or rec[4]
+                    y = r[6].strip()
+                    if y.isdigit() and 1800 <= int(y) <= 2100:
+                        rec[5] = int(y)
+                    if i == 0 and fnum:
+                        sold = amount(total_sold)
+                        if rec[6] is None:
+                            rec[6] = {}
+                        rec[6][fnum] = sold
+            if fund_accs or comp_accs:
+                for acc, first, middle, last, city, st, std, zc, r1, r2, r3 in _tsv(
+                        zf, "RELATEDPERSONS", ("ACCESSIONNUMBER", "FIRSTNAME", "MIDDLENAME",
+                                               "LASTNAME", "CITY", "STATEORCOUNTRY",
+                                               "STATEORCOUNTRYDESCRIPTION", "ZIPCODE",
+                                               "RELATIONSHIP_1", "RELATIONSHIP_2",
+                                               "RELATIONSHIP_3")):
+                    pc = fund_accs.get(acc)
+                    cc = comp_accs.get(acc)
+                    if not pc and not cc:
+                        continue
+                    rp = _related(first, middle, last)
+                    if not rp:
+                        continue
+                    if cc:
+                        # a director of a company, at an address: matched later with
+                        # the people named on venture funds' own filings
+                        pz = (name_key(rp[1]), _postal(zc))
+                        if rp[0] == "person" and len(pz[0]) >= 6 and pz[1] and "Director" in (r1, r2, r3):
+                            d = subs[acc][0]
+                            if d < directors[cc].get(pz, "9999"):
+                                directors[cc][pz] = d
+                        continue
+                    f = funds[pc]
+                    k = name_key(rp[1])
+                    if len(k) < 5:
+                        continue
+                    if rp[0] == "entity":
+                        f.entities.setdefault(k, rp[1])
+                        f.people.add("e:" + k)
+                    else:
+                        f.people.add("p:" + k)
+                        if len(k) >= 6 and _postal(zc):
+                            f.staff.add((k, _postal(zc), subs[acc][0]))
+                    loc = (country_from_edgar(st, std), title_city(city))
+                    if loc[0]:
+                        f.locs[loc] += 1
+        print(f"  {zp.name}: {len(subs)} filings", flush=True)
+
+    with StagingWriter(SOURCE) as w:
+        names = {c: rec[0] for c, rec in comps.items()}
+        _emit_companies(w, comps, fund_like | set(funds), stats)
+        del comps
+        links, hubs = _emit_funds(w, funds, stats)
+        _emit_board_seats(w, funds, links, hubs, directors, names, fund_like | set(funds), stats)
+        counts = dict(w.counts)
+    print("  " + ", ".join(f"{k}={v}" for k, v in sorted(stats.items())), flush=True)
+    return counts
+
+
+def _emit_companies(w: StagingWriter, comps: dict[str, list], skip: set[str],
+                    stats: Counter) -> None:
+    for c, (name, (last_date, last_acc), city, country, category, founded,
+            offerings) in comps.items():
+        if c in skip or not name:
+            continue
+        total = sum(v for v in (offerings or {}).values() if v) or None
+        w.write({"kind": "company", "key": c, "name": name, "country": country, "city": city,
+                 "category": category, "founded": founded, "funding_total_usd": total,
+                 "ids": {"sec_cik": c}})
+        w.write({"kind": "outcome", "company_key": c, "status": "operating",
+                 "as_of": last_date, "basis": "reported", "detail": "filed Form D",
+                 "url": f"https://www.sec.gov/Archives/edgar/data/{int(c)}/"
+                        f"{last_acc.replace('-', '')}/"})
+        stats["companies_after_2015"] += last_date >= "2016"
+
+
+def _emit_funds(w: StagingWriter, funds: dict[str, _Fund], stats: Counter) -> tuple[dict, set]:
+    adv = _load_adv_links()
+    stats["adv_file_numbers_loaded"] = len(adv)
+
+    # name stems and the people behind each fund
+    stems: dict[str, tuple[str, str] | None] = {}
+    for c, f in funds.items():
+        stems[c] = None if (not f.name or _SPV_MARK.search(f.name)) else fund_stem(f.name)
+    stems_of_person: dict[str, set[str]] = defaultdict(set)
+    for c, f in funds.items():
+        st = stems[c]
+        for p in f.people:
+            stems_of_person[p].add(st[1] if st else f"cik:{c}")
+    hubs = {p for p, s in stems_of_person.items() if len(s) >= 15}
+    del stems_of_person
+    stats["hub_people_ignored"] = len(hubs)
+
+    by_stem: dict[str, list[str]] = defaultdict(list)
+    for c, st in stems.items():
+        if st:
+            by_stem[st[1]].append(c)
+
+    links: dict[str, tuple[str, str]] = {}  # fund cik -> (firm key, tier)
+    firms: dict[str, dict] = {}
+
+    # tier 1: Form ADV Schedule D lists the fund's Form D file number
+    for c, f in funds.items():
+        best = None
+        for fn in f.file_nums:
+            hit = adv.get(fn)
+            if hit and (best is None or hit[5] > best[5]):
+                best = hit
+        if best:
+            crd, name, country, city, type_hint, _d = best
+            key = f"crd:{crd}"
+            links[c] = (key, "adv")
+            if key not in firms:
+                firms[key] = {"kind": "firm", "key": key, "name": name or f"CRD {crd}",
+                              "country": country or None, "city": city or None,
+                              "type_hint": type_hint or None, "ids": {"sec_crd": crd}}
+
+    # tiers 2 and 3: name stems confirmed by the GP entity or by shared people
+    stem_names: dict[str, Counter] = defaultdict(Counter)
+    stem_members: dict[str, list[str]] = defaultdict(list)
+    for k, members in by_stem.items():
+        anchors = {}
+        for c in members:
+            for ek, ename in funds[c].entities.items():
+                es = entity_stem(ename)
+                if es and _agree(es[1], k):
+                    disp = stems[c][0]
+                    if (disp.endswith(" Fund") and k.startswith(es[1]) and es[1] != k
+                            and not ek.startswith(k)):
+                        # 'Floodgate Fund II' + GP 'Floodgate Management' -> 'Floodgate',
+                        # but 'Founders Fund VII' + 'Founders Fund VII Management' keeps 'Founders Fund'
+                        disp = es[0]
+                    anchors[c] = disp
+                    break
+        shared: Counter = Counter()
+        for c in members:
+            for p in funds[c].people - hubs:
+                shared[p] += 1
+        for c in members:
+            if c in links:
+                continue
+            if c in anchors:
+                tier, disp = "gp_entity", anchors[c]
+            elif len(members) > 1 and any(shared[p] >= 2 for p in funds[c].people - hubs):
+                tier, disp = "family", stems[c][0]
+            else:
+                continue
+            stem_names[k][disp] += 1
+            stem_members[k].append(c)
+            links[c] = (f"stem:{k}", tier)
+
+    for k, members in stem_members.items():
+        name = stem_names[k].most_common(1)[0][0]
+        locs: Counter = Counter()
+        n_vc = n_pe = 0
+        for c in members:
+            f = funds[c]
+            if f.locs:
+                locs[f.locs.most_common(1)[0][0]] += 1
+            n_vc += f.ftype == "venture_capital"
+            n_pe += f.ftype == "private_equity"
+        country, city = locs.most_common(1)[0][0] if locs else (None, None)
+        firms[f"stem:{k}"] = {"kind": "firm", "key": f"stem:{k}", "name": name,
+                              "country": country, "city": city,
+                              "type_hint": "vc" if n_vc >= n_pe else "private_equity"}
+
+    for c, f in funds.items():
+        if not f.name:
+            continue
+        link = links.get(c)
+        vintage = int((f.first_sale or f.first_filing or "")[:4] or 0) or None
+        w.write({"kind": "fund", "key": c, "firm_key": link[0] if link else None,
+                 "name": f.name, "vintage": vintage, "size_usd": f.size,
+                 "fund_type": f.ftype, "ids": {"sec_cik": c}})
+        stats[f"funds_{f.ftype}"] += 1
+        stats[f"funds_{f.ftype}_linked_{link[1] if link else 'none'}"] += 1
+    for rec in firms.values():
+        w.write(rec)
+    stats["firms"] = len(firms)
+    return links, hubs
+
+
+def _postal(z: str) -> str:
+    """'94025-7020' -> '94025'; other countries' codes as written, without spaces."""
+    z = re.sub(r"\s", "", z or "").upper()
+    return z[:5] if z[:5].isdigit() else ("" if z in _PLACEHOLDER else z)
+
+
+# Issuers that are investment vehicles themselves, not companies
+_VEHICLE = re.compile(r"\b(syndicate|spv|co-?invest\w*|funds?\d*|angels?|investors|series\s+\w+|"
+                      r"ventures|capital|partners)\b|\ba series of\b|techstars|y combinator", re.I)
+MAX_BOARDS = 60  # a "director" of more companies than this is a platform's officer
+
+
+def _emit_board_seats(w: StagingWriter, funds: dict[str, _Fund], links: dict[str, tuple[str, str]],
+                      hubs: set[str], directors: dict[str, dict[tuple[str, str], str]],
+                      names: dict[str, str], skip: set[str], stats: Counter) -> None:
+    """Investments read from board seats: a company's Form D names a director at the
+    same address as one of the people a venture fund's own Form D names, while that
+    person was at the fund's manager. Only when exactly one manager fits."""
+    staff: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)
+    for c, f in funds.items():
+        link = links.get(c)
+        if f.ftype != "venture_capital" or not link:
+            continue
+        for k, z, d in f.staff:
+            if "p:" + k not in hubs:
+                staff[(k, z)].append((link[0], d))
+    boards: Counter = Counter(pz for ds in directors.values() for pz in ds)
+    seats: dict[tuple[str, str], str] = {}
+    for c, ds in directors.items():
+        if c in skip or not names.get(c) or _VEHICLE.search(names[c]):
+            continue
+        for pz, d in ds.items():
+            if pz not in staff or boards[pz] > MAX_BOARDS:
+                continue
+            y = int(d[:4])
+            fit = {fk for fk, fd in staff[pz] if y - 5 <= int(fd[:4]) <= y + 2}
+            if len(fit) != 1:
+                stats["board_seats_ambiguous"] += bool(fit)
+                continue
+            key = (fit.pop(), c)
+            if d < seats.get(key, "9999"):
+                seats[key] = d
+    for (fk, c), d in seats.items():
+        w.write({"kind": "investment", "firm_key": fk, "company_key": c, "date": d,
+                 "round_type": None, "round_key": "formd:board"})
+    stats["board_seats"] = len(seats)
+    stats["board_seat_companies"] = len({c for _, c in seats})

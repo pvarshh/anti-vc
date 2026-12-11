@@ -1,0 +1,269 @@
+# anti-vc
+
+Two things in one repo:
+
+- **vcgraph** — a "Plaid for VCs": one source-attributed graph of venture
+  investors, the companies they backed, their funds, and how those companies
+  turned out. Each data source is a connector that emits typed records; a
+  resolver merges them across sources into `data/vcgraph.sqlite`; a read-only
+  JSON API serves it.
+- **antivc** — the Anti-VC Index, built on that graph: which investors'
+  portfolio companies died more often than their peers' did, adjusted for
+  stage, year and country, with the uncertainty shown. A static site
+  (`site/`) presents it.
+
+**Live:** https://pvarshh.github.io/anti-vc/, rebuilt nightly.
+**Database:** the whole graph as one SQLite file, from the
+[data-latest release](https://github.com/pvarshh/anti-vc/releases/tag/data-latest)
+(gunzip it, then `sqlite3 vcgraph.sqlite` or `python3 -m vcgraph.api`), replaced
+weekly. Non-commercial use; see [DATA-LICENSE.md](DATA-LICENSE.md) for each source's
+terms and the few sources the download leaves out.
+
+## What we measure ourselves
+
+The graph pulls in public datasets, but the index's findings rest on data this
+project collects itself:
+
+- **Firms' own portfolio pages** (`portfolios`, plus per-firm connectors): every
+  company each firm shows on its website today, and on archived copies of that
+  page: up to four Wayback Machine captures (the earliest, the latest and two
+  between) and Common Crawl's copies from 2016, 2019 and 2022, read through
+  Common Crawl's own index files (`cluster.idx`, ~150 MB a crawl, under
+  `data/raw/portfolios/ccindex/`) because its index server is often down. Pages
+  that link to domain marketplaces (the firm's domain now sells domains) and
+  spam links planted on hacked pages are dropped. A company in an old copy
+  and missing from today's page is one the firm removed (`round_key`
+  `listed:then`), counted only when today's page lists at least half as many
+  companies as the biggest archived copy.
+- **Our website check** (`websites`): we visit every company's domain. Dead
+  means the domain no longer resolves, is parked or for sale, shows only a
+  hosting placeholder or a Cloudflare "origin gone" page, says it shut down, or
+  no server answers at all (bare domain and www) on two attempts, the second
+  with a 25-second timeout. A redirect to another company counts as moved
+  (usually an acquisition or rename), not dead. No verdict: sites that challenge
+  bots, whose robots.txt asks AI agents to stay out, that serve only an error or
+  a blank page (bot walls do both), or that no longer mention the company
+  (flagged as repurposed; renames look the same). A company with a live site on
+  any of its domains is alive, whatever an older record says.
+  "No longer resolves" is decided by `vcgraph/dnscheck.py`, which asks DNS
+  servers directly and needs an explicit NXDOMAIN (or no address at all) from
+  the configured resolver and from a second one. The operating system's
+  resolver can't be used for this: flooded with lookups, macOS and Tailscale
+  answer "no such name" for live domains (mongodb.org among them, in one run).
+  A timeout or server failure, or a name our resolver fails during the visit,
+  is no verdict and is retried, never a death.
+- **Board seats from SEC filings** (`sec_form_d`, investments with `round_key`
+  `formd:board`): a company's Form D names its directors and their addresses; a
+  venture fund's Form D names the people at its manager. A director who matches
+  one person on exactly one manager's funds (name and postal code, the fund
+  filing within five years before to two years after the company's) makes that
+  firm an investor. Platform officers on more than 60 boards and issuers that
+  are themselves vehicles (SPVs, syndicates, funds) are left out.
+- **Acquisitions in SEC filings** (`sec_acquisitions`): for every company the
+  graph presumes dead, EDGAR full-text search for "acquisition of <name>",
+  "acquired <name>" and the like in 8-K, 10-K, 10-Q, 20-F, 6-K and S-4 filings
+  since 2001. One filer dominating the hits, in at least two filings (three for
+  one-word names), after the company's first funding, is taken as the buyer;
+  lenders, BDCs and blank-check companies are not, and a merger announcement
+  (Form 425) is not an acquisition until the buyer reports it. Each record links
+  to the filing. Quiet acquisitions by private buyers stay invisible here.
+- **Exit labels on firms' own pages**: a card that says "Acquired", "Acquired by
+  ...", "IPO" or "NASDAQ: X", or a section headed Acquisitions / IPOs / Public
+  companies, records that exit (outcome `reported`, linked to the page). An
+  "Exited" section is ignored: it mixes sales with shutdowns.
+- **YC's public register**: each company's batch and status, which gives the
+  death rate of every batch.
+
+Three findings come only from these:
+
+- **Dead but still listed**: companies on a firm's page today whose websites we
+  found dead.
+- **Hidden deaths**: a firm's page lists YC companies; their batches say how
+  many should be dead (scaled by how the firm's YC picks in public records
+  fared, so good pickers aren't penalized); we report how many the page shows
+  and the Poisson odds of a gap that large by chance.
+- **Removed and dead**: of the companies a firm took off its page, how many our
+  check finds dead.
+
+The mortality index's default death definition is our website check plus
+reported closures; "Sources' reports only" switches to the published records.
+
+Firm records from different sources merge on exact names, shared ids and
+domains, and on name stems: names that differ only in legal and role words
+(LLC, Management, Advisors, GP, Fund) join unless their brand words (Ventures,
+Capital, Equity) or home countries disagree; a stem that is one ordinary word
+joins only names that carry a role word. Two records of one stem whose brand
+words and countries agree also merge when their portfolios share two or more
+companies ("Blast" and "Blast.club"). Company records also merge on
+distinctive names alone when exactly one of them has a domain.
+
+What we can't see: a company that moved to a new domain without a redirect and
+that no source lists under the new one stays dead in our check (guessing the
+new domain from the name was tried and was wrong three times in four); firms
+whose robots.txt asks agents like this one to stay out (First Round, Hustle
+Fund) are not read, live or archived, and appear only through other sources.
+
+SEC connectors need a declared contact: set `VCGRAPH_USER_AGENT` before
+`fetch sec_adv`, `fetch sec_form_d` and `fetch sec_acquisitions` (SEC
+fair-access rules). It is sent to sec.gov hosts only; every other request,
+to firm and company sites and the archives, sends a generic client name.
+
+```sh
+python3 -m vcgraph fetch websites   # ~180k domains; resumable, checkpoints every 5,000
+python3 -m vcgraph fetch portfolios # firm sites, then Wayback copies (VCGRAPH_WAYBACK=0 to skip)
+```
+
+## Run it
+
+Python 3.11+, standard library only.
+
+```sh
+python3 -m vcgraph sources          # list connectors
+python3 -m vcgraph all              # fetch + parse every source, then resolve
+python3 -m antivc.export            # compute the index -> site/data/antivc.json
+python3 -m http.server -d site 8765 # open http://127.0.0.1:8765
+python3 -m vcgraph.api              # JSON API on http://127.0.0.1:8710/v1/sources
+python3 -m unittest discover -s tests
+```
+
+Steps can run per source: `python3 -m vcgraph fetch wikidata`,
+`python3 -m vcgraph parse wikidata`, then `python3 -m vcgraph resolve`.
+Raw downloads are cached in `data/raw/` and staged records in
+`data/staging/`; both are rebuilt from the connectors and are not committed.
+Derived connectors (`dns_liveness`) run last because they read the others'
+staging.
+
+SEC EDGAR asks automated clients to identify themselves: set
+`VCGRAPH_USER_AGENT="Your Name you@example.com"`. Only sec.gov hosts receive it.
+
+### Keeping it current
+
+```sh
+VCGRAPH_USER_AGENT="Your Name you@example.com" python3 -m vcgraph schedule
+python3 -m vcgraph status           # what the last runs did
+python3 -m vcgraph unschedule       # remove both agents
+```
+
+`schedule` installs two macOS launchd agents (`~/Library/LaunchAgents/com.antivc.*`):
+
+- **refresh**, nightly at 02:17 (`python3 -m vcgraph refresh`, see
+  `vcgraph/pipeline.py`). Each source is fetched on its own cadence: firm
+  pages and YC weekly, SEC data sets, Wikidata and Tech.eu monthly, pinned
+  snapshots never. A source downloaded again is backed up first and rolled back
+  if the fetch fails or yields under 70% of its last record count. Firm sites
+  are re-crawled weekly (a site that fails keeps its last good crawl for 60
+  days). The website check covers new domains nightly and rechecks verdicts
+  older than 30 days, 15,000 a night, so every site is revisited monthly. SEC
+  acquisitions are searched weekly. Then resolve, tests, and an export that is
+  published to `site/data/antivc.json` only if the tests pass and no headline
+  number (firms, companies, investments, ranked firms) fell by more than 10% and
+  the dead share of checked sites moved less than five points; otherwise it is
+  held at `data/export_candidate.json`. `python3 -m vcgraph status` says why;
+  once you have looked and the swing is explained (a fixed bug, a new source),
+  `python3 -m vcgraph accept` publishes it.
+- **publish**: with `data/publish.json` set to `{"pages": true, "release_days": 7}`,
+  every published export is pushed to the `gh-pages` branch of `origin` (one
+  commit, replaced each time) for GitHub Pages, and every `release_days` the
+  database, less the sources in `NOT_REDISTRIBUTED`, goes to the `data-latest`
+  release. Needs the GitHub CLI signed in. `python3 -m vcgraph publish` runs it
+  by hand.
+- **archives**, always running (`python3 -m vcgraph archives`): Wayback and
+  Common Crawl lookups at the pace those services allow, archive discovery for
+  firm sites whose live page shows no portfolio, and new Wayback captures of
+  each portfolio page every 180 days.
+
+Logs: `data/logs/`; last run: `data/status.json`; per-source fetch dates and
+record counts: `data/pipeline_state.json`. Locks in `data/locks/` keep two
+fetches, or two parses, of one source from overlapping; a parse never waits for
+a fetch, since raw files are written whole. The refresh refuses to start with
+under 3 GB of free disk, and the archive worker pauses under 1 GB. The Mac must
+be awake; launchd runs a missed nightly job at the next wake. Keep the checkout
+outside ~/Desktop, ~/Documents and ~/Downloads: macOS privacy protection blocks
+launchd jobs from reading those folders (the job hangs on a permission prompt
+nobody sees).
+
+## Architecture
+
+```
+vcgraph/connectors/<source>.py   fetch() -> data/raw/<source>/   parse() -> data/staging/<source>/*.jsonl
+vcgraph/records.py               the record contract: firm, company, investment, outcome, fund
+vcgraph/resolve.py               cross-source matching + outcome reconciliation -> data/vcgraph.sqlite
+vcgraph/classify.py              investor type (VC, corporate VC, accelerator, lender, ...)
+vcgraph/api.py                   read-only JSON API
+antivc/index.py, stats.py        mortality ratios, empirical-Bayes shrinkage, funnel limits
+antivc/export.py                 site/data/antivc.json
+data/curated/                    hand-maintained: sourced collapses, firm aliases, type overrides
+```
+
+**Adding a source** is one file in `vcgraph/connectors/` defining `SOURCE`,
+`META` (name, url, license, as_of), `fetch(refresh)` and `parse()`; it is
+discovered automatically. `records.StagingWriter` validates every record
+against the contract. Give companies a `domain` and shared identifiers
+(`ids`: wikidata, crunchbase, sec_cik, ...) wherever the source has them:
+they drive matching.
+
+**Matching.** Records from different sources merge when they share an
+identifier that is unambiguous within each source (a domain used by two
+companies in one source links neither). Companies without a shared identifier
+fall back to normalized name + country under the same rule. Firms also merge
+on normalized name, plus `data/curated/firm_aliases.json`.
+
+**Outcomes.** A company's status is its earliest reported terminal event (IPO,
+acquisition, closure) across sources; otherwise an inferred "presumed closed"
+unless a later source shows it alive; otherwise its latest "operating" record.
+
+## The index
+
+A holding is one firm in one company, dated by the firm's first round there.
+Its expected chance of dying is the share of all holdings, across every
+investor, that died after entering at the same stage in the same year, scaled
+by a per-country factor for how completely deaths get recorded there. A firm's
+expected deaths E are the sum over its portfolio; O is what actually died.
+
+Two kinds of reporting bias are handled explicitly:
+
+- **Who would have seen the death.** Each company is labelled by the most
+  complete source that records shutdowns for it (YC's directory, Crunchbase,
+  Wikidata; found from the data as sources where at least 3% of outcomes are
+  closures). Holdings are only compared with holdings in the same stratum, so
+  a fund of YC companies, whose deaths YC always reports, isn't judged against
+  firms whose companies die unseen.
+- **Survivorship in portfolio pages.** Firms take dead companies off their
+  websites. A holding known only from a firm's current portfolio page stays in
+  the graph but does not count toward mortality. It counts once an earlier
+  archived copy of the page lists it, or another source records the round.
+
+- **Mortality ratio** O/E, shrunk toward 1 under a Gamma prior fitted by
+  empirical Bayes across firms with ten or more companies (posterior mean,
+  with a 90% interval and the probability the true ratio exceeds 1).
+- **Funnel plot** of raw O/E against E with smoothed Poisson control limits
+  (95% and 99.8%), the standard way to compare death rates across units of
+  very different sizes.
+- **Two definitions of death**: reported closures only, or also companies
+  whose website domain no longer resolves (`dns_liveness`), which catches
+  post-2015 deaths at the cost of some rebrands and acquisitions.
+
+What it does not measure: returns. Venture portfolios are supposed to lose
+most bets and win on a few. Acquisitions count as exits even when they were
+fire sales, because the data rarely says which.
+
+## Data and licenses
+
+Each source's exact terms, and which sources the database download leaves out,
+are in [DATA-LICENSE.md](DATA-LICENSE.md). The code is MIT-licensed.
+
+| Source | What | License |
+| --- | --- | --- |
+| Crunchbase Data Export, Dec 2015 ([mirror](https://github.com/notpeter/crunchbase-data)) | 168k investments, 66k companies with status | CC BY-NC 4.0, non-commercial use with attribution |
+| Wikidata | investors, firm universe, dissolutions, listings | CC0 |
+| `data/curated/blowups.json` | collapses since 2016, each investor with a source URL | compiled from cited reporting |
+| DNS liveness | whether company domains still resolve | own measurement |
+| Firm portfolio pages (`portfolios`) | every company a firm lists on its website now, or in any yearly Internet Archive copy; ~11k firm sites seeded from `data/curated/portfolios.json` and every firm website other sources hold | facts read from public pages; sites whose robots.txt refuses AI agents are skipped |
+| YC directory, accelerator and firm sites | portfolios with each company's status | public pages |
+| SEC Form D and ADV | funds, sizes, managers (needs `VCGRAPH_USER_AGENT` with a contact, as SEC requires) | public domain |
+
+More connectors (accelerator portfolios, SEC Form D and ADV, other open
+datasets) are documented in `docs/SOURCES.md`, along with the paid sources a
+full build would connect to. Because the Crunchbase data is non-commercial,
+so is anything built from it: a commercial product needs a licensed data
+source.

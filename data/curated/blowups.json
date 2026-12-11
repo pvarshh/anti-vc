@@ -1,0 +1,1768 @@
+[
+  {
+    "company": "FTX",
+    "country": "BHS",
+    "founded": 2019,
+    "collapsed": 2022,
+    "outcome": "fraud_collapse",
+    "raised_usd": 1800000000,
+    "peak_valuation_usd": 32000000000,
+    "summary": "The Bahamas-based crypto exchange filed for Chapter 11 bankruptcy in November 2022. The SEC charged founder Sam Bankman-Fried with defrauding equity investors, and a jury convicted him of fraud and conspiracy in November 2023; he was sentenced to 25 years in March 2024.",
+    "investors": [
+      {
+        "name": "Sequoia Capital",
+        "source": "https://en.wikipedia.org/wiki/FTX"
+      },
+      {
+        "name": "Temasek",
+        "source": "https://en.wikipedia.org/wiki/FTX"
+      },
+      {
+        "name": "SoftBank Group",
+        "source": "https://en.wikipedia.org/wiki/FTX"
+      },
+      {
+        "name": "Tiger Global Management",
+        "source": "https://en.wikipedia.org/wiki/FTX"
+      },
+      {
+        "name": "Lightspeed Venture Partners",
+        "source": "https://en.wikipedia.org/wiki/FTX"
+      },
+      {
+        "name": "BlackRock",
+        "source": "https://en.wikipedia.org/wiki/FTX"
+      },
+      {
+        "name": "Ontario Teachers' Pension Plan",
+        "source": "https://en.wikipedia.org/wiki/FTX"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/FTX",
+      "https://www.sec.gov/newsroom/press-releases/2022-219",
+      "https://www.pbs.org/newshour/nation/ftx-founder-sam-bankman-fried-sentenced-to-25-years-in-prison"
+    ]
+  },
+  {
+    "company": "WeWork",
+    "country": "USA",
+    "founded": 2010,
+    "collapsed": 2023,
+    "outcome": "bankruptcy",
+    "raised_usd": 12800000000,
+    "peak_valuation_usd": 47000000000,
+    "summary": "The flexible-office company, valued at up to $47 billion in 2019, filed for Chapter 11 bankruptcy in November 2023. SoftBank Group wrote down $9.2 billion on its WeWork investments in November 2019.",
+    "investors": [
+      {
+        "name": "SoftBank Vision Fund",
+        "source": "https://en.wikipedia.org/wiki/WeWork"
+      },
+      {
+        "name": "SoftBank Group",
+        "source": "https://en.wikipedia.org/wiki/WeWork"
+      },
+      {
+        "name": "Benchmark",
+        "source": "https://en.wikipedia.org/wiki/WeWork"
+      },
+      {
+        "name": "JPMorgan Chase",
+        "source": "https://en.wikipedia.org/wiki/WeWork"
+      },
+      {
+        "name": "Goldman Sachs",
+        "source": "https://en.wikipedia.org/wiki/WeWork"
+      },
+      {
+        "name": "T. Rowe Price",
+        "source": "https://en.wikipedia.org/wiki/WeWork"
+      },
+      {
+        "name": "Wellington Management",
+        "source": "https://en.wikipedia.org/wiki/WeWork"
+      },
+      {
+        "name": "Hony Capital",
+        "source": "https://en.wikipedia.org/wiki/WeWork"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/WeWork"
+    ]
+  },
+  {
+    "company": "Theranos",
+    "country": "USA",
+    "founded": 2003,
+    "collapsed": 2018,
+    "outcome": "fraud_collapse",
+    "raised_usd": 1400000000,
+    "peak_valuation_usd": 9000000000,
+    "summary": "The blood-testing company dissolved in September 2018 after the SEC charged it and its two top executives with fraud earlier that year. Founder Elizabeth Holmes was found guilty on four counts in January 2022, and former president Ramesh Balwani was convicted on all 12 counts in July 2022.",
+    "investors": [
+      {
+        "name": "Draper Fisher Jurvetson",
+        "source": "https://news.crunchbase.com/health-wellness-biotech/theranos-elizabeth-holmes-trial-investors-board/"
+      },
+      {
+        "name": "ATA Ventures",
+        "source": "https://news.crunchbase.com/health-wellness-biotech/theranos-elizabeth-holmes-trial-investors-board/"
+      },
+      {
+        "name": "Partner Fund Management",
+        "source": "https://news.crunchbase.com/health-wellness-biotech/theranos-elizabeth-holmes-trial-investors-board/"
+      },
+      {
+        "name": "Fortress Investment Group",
+        "source": "https://news.crunchbase.com/health-wellness-biotech/theranos-elizabeth-holmes-trial-investors-board/"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Theranos",
+      "https://news.crunchbase.com/health-wellness-biotech/theranos-elizabeth-holmes-trial-investors-board/"
+    ]
+  },
+  {
+    "company": "Quibi",
+    "country": "USA",
+    "founded": 2018,
+    "collapsed": 2020,
+    "outcome": "shutdown",
+    "raised_usd": 1750000000,
+    "peak_valuation_usd": null,
+    "summary": "The short-form mobile video service announced its shutdown in October 2020 and closed on December 1, 2020, after raising $1.75 billion from studios, media companies, banks and investors.",
+    "investors": [
+      {
+        "name": "Madrone Capital Partners",
+        "source": "https://en.wikipedia.org/wiki/Quibi"
+      },
+      {
+        "name": "Goldman Sachs",
+        "source": "https://en.wikipedia.org/wiki/Quibi"
+      },
+      {
+        "name": "JPMorgan Chase",
+        "source": "https://en.wikipedia.org/wiki/Quibi"
+      },
+      {
+        "name": "Alibaba Group",
+        "source": "https://en.wikipedia.org/wiki/Quibi"
+      },
+      {
+        "name": "The Walt Disney Company",
+        "source": "https://en.wikipedia.org/wiki/Quibi"
+      },
+      {
+        "name": "NBCUniversal",
+        "source": "https://en.wikipedia.org/wiki/Quibi"
+      },
+      {
+        "name": "WarnerMedia",
+        "source": "https://en.wikipedia.org/wiki/Quibi"
+      },
+      {
+        "name": "Sony Pictures",
+        "source": "https://en.wikipedia.org/wiki/Quibi"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Quibi"
+    ]
+  },
+  {
+    "company": "Juicero",
+    "country": "USA",
+    "founded": 2013,
+    "collapsed": 2017,
+    "outcome": "shutdown",
+    "raised_usd": 118000000,
+    "peak_valuation_usd": null,
+    "summary": "The maker of a $400 internet-connected juice press suspended sales and shut down in September 2017 after raising more than $118 million.",
+    "investors": [
+      {
+        "name": "GV",
+        "source": "https://techcrunch.com/2017/09/01/rip-juicero-the-400-venture-backed-juice-machine/"
+      },
+      {
+        "name": "Kleiner Perkins",
+        "source": "https://techcrunch.com/2017/09/01/rip-juicero-the-400-venture-backed-juice-machine/"
+      },
+      {
+        "name": "Campbell Soup Company",
+        "source": "https://techcrunch.com/2017/09/01/rip-juicero-the-400-venture-backed-juice-machine/"
+      }
+    ],
+    "sources": [
+      "https://techcrunch.com/2017/09/01/rip-juicero-the-400-venture-backed-juice-machine/",
+      "https://en.wikipedia.org/wiki/Juicero"
+    ]
+  },
+  {
+    "company": "Northvolt",
+    "country": "SWE",
+    "founded": 2015,
+    "collapsed": 2024,
+    "outcome": "bankruptcy",
+    "raised_usd": 14000000000,
+    "peak_valuation_usd": null,
+    "summary": "The Swedish battery maker filed for Chapter 11 in the US in November 2024 and for bankruptcy in Sweden in March 2025 after failing to secure new funding, having raised more than $14 billion in equity and debt.",
+    "investors": [
+      {
+        "name": "Volkswagen Group",
+        "source": "https://en.wikipedia.org/wiki/Northvolt"
+      },
+      {
+        "name": "Goldman Sachs",
+        "source": "https://en.wikipedia.org/wiki/Northvolt"
+      },
+      {
+        "name": "BMW Group",
+        "source": "https://en.wikipedia.org/wiki/Northvolt"
+      },
+      {
+        "name": "Folksam",
+        "source": "https://en.wikipedia.org/wiki/Northvolt"
+      },
+      {
+        "name": "European Investment Bank",
+        "source": "https://en.wikipedia.org/wiki/Northvolt"
+      },
+      {
+        "name": "Canada Pension Plan Investment Board",
+        "source": "https://en.wikipedia.org/wiki/Northvolt"
+      },
+      {
+        "name": "Investment Management Corporation of Ontario",
+        "source": "https://en.wikipedia.org/wiki/Northvolt"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Northvolt",
+      "https://techcrunch.com/2025/03/12/battery-manufacturer-northvolt-nears-the-end-as-it-files-for-bankruptcy-in-sweden/"
+    ]
+  },
+  {
+    "company": "Lilium",
+    "country": "DEU",
+    "founded": 2015,
+    "collapsed": 2024,
+    "outcome": "bankruptcy",
+    "raised_usd": null,
+    "peak_valuation_usd": 2400000000,
+    "summary": "The German electric air-taxi developer, which listed via a SPAC in 2021, placed its German subsidiaries into insolvency self-administration in October 2024 and ceased operations in December 2024; a planned rescue failed and it filed for insolvency again in February 2025.",
+    "investors": [
+      {
+        "name": "Tencent",
+        "source": "https://en.wikipedia.org/wiki/Lilium_GmbH"
+      },
+      {
+        "name": "Atomico",
+        "source": "https://en.wikipedia.org/wiki/Lilium_GmbH"
+      },
+      {
+        "name": "Freigeist Capital",
+        "source": "https://en.wikipedia.org/wiki/Lilium_GmbH"
+      },
+      {
+        "name": "LGT",
+        "source": "https://en.wikipedia.org/wiki/Lilium_GmbH"
+      },
+      {
+        "name": "Honeywell",
+        "source": "https://en.wikipedia.org/wiki/Lilium_GmbH"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lilium_GmbH"
+    ]
+  },
+  {
+    "company": "Volocopter",
+    "country": "DEU",
+    "founded": 2011,
+    "collapsed": 2024,
+    "outcome": "bankruptcy",
+    "raised_usd": 579000000,
+    "peak_valuation_usd": 1870000000,
+    "summary": "The German eVTOL air-taxi developer filed for insolvency in Karlsruhe on December 26, 2024, after fundraising efforts failed; it had been valued at $1.87 billion in 2022.",
+    "investors": [
+      {
+        "name": "Geely",
+        "source": "https://techcrunch.com/2022/03/04/volocopter-raises-170m-now-valued-at-1-87b-to-fuel-the-first-commercial-launches-of-its-flying-taxi-fleet/"
+      },
+      {
+        "name": "Mercedes-Benz Group",
+        "source": "https://techcrunch.com/2022/03/04/volocopter-raises-170m-now-valued-at-1-87b-to-fuel-the-first-commercial-launches-of-its-flying-taxi-fleet/"
+      },
+      {
+        "name": "Intel Capital",
+        "source": "https://techcrunch.com/2022/03/04/volocopter-raises-170m-now-valued-at-1-87b-to-fuel-the-first-commercial-launches-of-its-flying-taxi-fleet/"
+      },
+      {
+        "name": "BlackRock",
+        "source": "https://techcrunch.com/2022/03/04/volocopter-raises-170m-now-valued-at-1-87b-to-fuel-the-first-commercial-launches-of-its-flying-taxi-fleet/"
+      },
+      {
+        "name": "WP Investment",
+        "source": "https://techcrunch.com/2022/03/04/volocopter-raises-170m-now-valued-at-1-87b-to-fuel-the-first-commercial-launches-of-its-flying-taxi-fleet/"
+      },
+      {
+        "name": "Honeywell",
+        "source": "https://techcrunch.com/2022/03/04/volocopter-raises-170m-now-valued-at-1-87b-to-fuel-the-first-commercial-launches-of-its-flying-taxi-fleet/"
+      },
+      {
+        "name": "btov Partners",
+        "source": "https://techcrunch.com/2022/03/04/volocopter-raises-170m-now-valued-at-1-87b-to-fuel-the-first-commercial-launches-of-its-flying-taxi-fleet/"
+      },
+      {
+        "name": "DB Schenker",
+        "source": "https://techcrunch.com/2021/03/02/flying-taxi-startup-volocopter-picks-up-another-241m-says-service-is-now-two-years-out/"
+      }
+    ],
+    "sources": [
+      "https://fortune.com/europe/2024/12/31/german-flying-taxi-volocopter-insolvency/",
+      "https://en.wikipedia.org/wiki/Volocopter"
+    ]
+  },
+  {
+    "company": "Arrival",
+    "country": "LUX",
+    "founded": 2015,
+    "collapsed": 2024,
+    "outcome": "bankruptcy",
+    "raised_usd": null,
+    "peak_valuation_usd": 15000000000,
+    "summary": "The electric-van maker, worth about $15 billion at its peak after going public via a SPAC, saw its UK operating business enter administration in February 2024; its assets were later bought by Canoo.",
+    "investors": [
+      {
+        "name": "Hyundai Motor Company",
+        "source": "https://en.wikipedia.org/wiki/Arrival_(company)"
+      },
+      {
+        "name": "Kia",
+        "source": "https://en.wikipedia.org/wiki/Arrival_(company)"
+      },
+      {
+        "name": "BlackRock",
+        "source": "https://en.wikipedia.org/wiki/Arrival_(company)"
+      },
+      {
+        "name": "UPS",
+        "source": "https://en.wikipedia.org/wiki/Arrival_(company)"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Arrival_(company)"
+    ]
+  },
+  {
+    "company": "Babylon Health",
+    "country": "GBR",
+    "founded": 2013,
+    "collapsed": 2023,
+    "outcome": "bankruptcy",
+    "raised_usd": null,
+    "peak_valuation_usd": 4200000000,
+    "summary": "The digital-health company went public via a SPAC at a $4.2 billion valuation in 2021; its US business filed for bankruptcy in August 2023 and its UK business entered administration in September 2023.",
+    "investors": [
+      {
+        "name": "Public Investment Fund",
+        "source": "https://en.wikipedia.org/wiki/Babylon_Health"
+      },
+      {
+        "name": "Kinnevik",
+        "source": "https://en.wikipedia.org/wiki/Babylon_Health"
+      },
+      {
+        "name": "VNV Global",
+        "source": "https://en.wikipedia.org/wiki/Babylon_Health"
+      },
+      {
+        "name": "Hoxton Ventures",
+        "source": "https://en.wikipedia.org/wiki/Babylon_Health"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Babylon_Health"
+    ]
+  },
+  {
+    "company": "Byju's",
+    "country": "IND",
+    "founded": 2011,
+    "collapsed": 2024,
+    "outcome": "bankruptcy",
+    "raised_usd": 5000000000,
+    "peak_valuation_usd": 22000000000,
+    "summary": "The Indian edtech company, valued at $22 billion in 2022, entered insolvency proceedings after lenders began bankruptcy proceedings in January 2024; its founder later said the company was worth zero.",
+    "investors": [
+      {
+        "name": "Sequoia Capital India",
+        "source": "https://en.wikipedia.org/wiki/Byju%27s"
+      },
+      {
+        "name": "Chan Zuckerberg Initiative",
+        "source": "https://en.wikipedia.org/wiki/Byju%27s"
+      },
+      {
+        "name": "General Atlantic",
+        "source": "https://en.wikipedia.org/wiki/Byju%27s"
+      },
+      {
+        "name": "Qatar Investment Authority",
+        "source": "https://en.wikipedia.org/wiki/Byju%27s"
+      },
+      {
+        "name": "BlackRock",
+        "source": "https://en.wikipedia.org/wiki/Byju%27s"
+      },
+      {
+        "name": "Tencent",
+        "source": "https://en.wikipedia.org/wiki/Byju%27s"
+      },
+      {
+        "name": "Tiger Global Management",
+        "source": "https://techcrunch.com/2024/10/17/byjus-founder-says-his-edtech-startup-once-worth-22b-is-now-worth-zero/"
+      },
+      {
+        "name": "Silver Lake",
+        "source": "https://techcrunch.com/2024/10/17/byjus-founder-says-his-edtech-startup-once-worth-22b-is-now-worth-zero/"
+      }
+    ],
+    "sources": [
+      "https://techcrunch.com/2024/10/17/byjus-founder-says-his-edtech-startup-once-worth-22b-is-now-worth-zero/",
+      "https://en.wikipedia.org/wiki/Byju%27s"
+    ]
+  },
+  {
+    "company": "Builder.ai",
+    "country": "GBR",
+    "founded": 2016,
+    "collapsed": 2025,
+    "outcome": "bankruptcy",
+    "raised_usd": 450000000,
+    "peak_valuation_usd": null,
+    "summary": "The London-based AI app-development startup, once valued at more than $1 billion, entered insolvency proceedings in May 2025; audits later found a high likelihood that its sales projections had been inflated.",
+    "investors": [
+      {
+        "name": "Microsoft",
+        "source": "https://en.wikipedia.org/wiki/Builder.ai"
+      },
+      {
+        "name": "Insight Partners",
+        "source": "https://en.wikipedia.org/wiki/Builder.ai"
+      },
+      {
+        "name": "SoftBank Group",
+        "source": "https://en.wikipedia.org/wiki/Builder.ai"
+      },
+      {
+        "name": "Qatar Investment Authority",
+        "source": "https://en.wikipedia.org/wiki/Builder.ai"
+      }
+    ],
+    "sources": [
+      "https://techcrunch.com/2025/05/20/once-worth-over-1b-microsoft-backed-builder-ai-is-running-out-of-money/",
+      "https://www.thenationalnews.com/future/technology/2025/05/23/builderai-bankrupt-sachin-dev-duggal",
+      "https://en.wikipedia.org/wiki/Builder.ai"
+    ]
+  },
+  {
+    "company": "Convoy",
+    "country": "USA",
+    "founded": null,
+    "collapsed": 2023,
+    "outcome": "shutdown",
+    "raised_usd": 1000000000,
+    "peak_valuation_usd": 3800000000,
+    "summary": "The digital freight brokerage, valued at $3.8 billion in 2022, shut down in October 2023; it had raised more than $1 billion.",
+    "investors": [
+      {
+        "name": "CapitalG",
+        "source": "https://fortune.com/2023/10/19/convoy-trucking-tech-startup-shuts-down-jeff-bezos-investor/"
+      },
+      {
+        "name": "Generation Investment Management",
+        "source": "https://fortune.com/2023/10/19/convoy-trucking-tech-startup-shuts-down-jeff-bezos-investor/"
+      },
+      {
+        "name": "Baillie Gifford",
+        "source": "https://fortune.com/2023/10/19/convoy-trucking-tech-startup-shuts-down-jeff-bezos-investor/"
+      },
+      {
+        "name": "T. Rowe Price",
+        "source": "https://fortune.com/2023/10/19/convoy-trucking-tech-startup-shuts-down-jeff-bezos-investor/"
+      }
+    ],
+    "sources": [
+      "https://fortune.com/2023/10/19/convoy-trucking-tech-startup-shuts-down-jeff-bezos-investor/"
+    ]
+  },
+  {
+    "company": "Olive AI",
+    "country": "USA",
+    "founded": 2012,
+    "collapsed": 2023,
+    "outcome": "shutdown",
+    "raised_usd": 902000000,
+    "peak_valuation_usd": 4000000000,
+    "summary": "The Ohio-based healthcare automation company, valued at $4 billion in 2021 after raising $902 million, announced in late 2023 that it would shut down.",
+    "investors": [
+      {
+        "name": "Vista Equity Partners",
+        "source": "https://globalventuring.com/corporate/olive-collects-400m-at-4bn"
+      },
+      {
+        "name": "Tiger Global Management",
+        "source": "https://globalventuring.com/corporate/olive-collects-400m-at-4bn"
+      },
+      {
+        "name": "General Catalyst",
+        "source": "https://globalventuring.com/corporate/olive-collects-400m-at-4bn"
+      },
+      {
+        "name": "Drive Capital",
+        "source": "https://globalventuring.com/corporate/olive-collects-400m-at-4bn"
+      },
+      {
+        "name": "GV",
+        "source": "https://globalventuring.com/corporate/olive-collects-400m-at-4bn"
+      },
+      {
+        "name": "Khosla Ventures",
+        "source": "https://globalventuring.com/corporate/olive-collects-400m-at-4bn"
+      },
+      {
+        "name": "Oak HC/FT",
+        "source": "https://globalventuring.com/corporate/olive-collects-400m-at-4bn"
+      },
+      {
+        "name": "Dragoneer Investment Group",
+        "source": "https://globalventuring.com/corporate/olive-collects-400m-at-4bn"
+      }
+    ],
+    "sources": [
+      "https://www.healthcaredive.com/news/olive-ai-shuts-down/698455/",
+      "https://www.prnewswire.com/news-releases/olive-hits-a-4-billion-valuation-with-400-million-of-capital-led-by-vista-equity-partners-301323850.html"
+    ]
+  },
+  {
+    "company": "Katerra",
+    "country": "USA",
+    "founded": 2015,
+    "collapsed": 2021,
+    "outcome": "bankruptcy",
+    "raised_usd": 2000000000,
+    "peak_valuation_usd": null,
+    "summary": "The Menlo Park construction-technology company filed for Chapter 11 in June 2021 after spending more than $2 billion; SoftBank's Vision Fund, its main backer, had invested more than $2 billion including a December 2020 bailout.",
+    "investors": [
+      {
+        "name": "SoftBank Vision Fund",
+        "source": "https://en.wikipedia.org/wiki/Katerra"
+      },
+      {
+        "name": "Khosla Ventures",
+        "source": "https://techcrunch.com/?p=2159795"
+      },
+      {
+        "name": "DFJ Growth",
+        "source": "https://techcrunch.com/?p=2159795"
+      },
+      {
+        "name": "Greenoaks Capital",
+        "source": "https://techcrunch.com/?p=2159795"
+      },
+      {
+        "name": "Celesta Capital",
+        "source": "https://techcrunch.com/?p=2159795"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Katerra",
+      "https://techcrunch.com/?p=2159795"
+    ]
+  },
+  {
+    "company": "Zume",
+    "country": "USA",
+    "founded": 2015,
+    "collapsed": 2023,
+    "outcome": "shutdown",
+    "raised_usd": 445000000,
+    "peak_valuation_usd": 2250000000,
+    "summary": "The robotic pizza-delivery startup largely stopped operating in May 2023 and hired a restructuring firm to sell its assets as an alternative to bankruptcy; SoftBank invested $375 million at a $2.25 billion valuation in 2018.",
+    "investors": [
+      {
+        "name": "SoftBank Group",
+        "source": "https://fortune.com/2023/06/13/zume-pizza-insolvent-softbank-venture-capital-restructuring-san-francisco/"
+      },
+      {
+        "name": "SignalFire",
+        "source": "https://en.wikipedia.org/wiki/Zume"
+      }
+    ],
+    "sources": [
+      "https://fortune.com/2023/06/13/zume-pizza-insolvent-softbank-venture-capital-restructuring-san-francisco/",
+      "https://en.wikipedia.org/wiki/Zume"
+    ]
+  },
+  {
+    "company": "Greensill Capital",
+    "country": "GBR",
+    "founded": 2011,
+    "collapsed": 2021,
+    "outcome": "bankruptcy",
+    "raised_usd": null,
+    "peak_valuation_usd": null,
+    "summary": "The London-based supply-chain finance firm, which relied on Credit Suisse-managed funds to finance its loans, filed for insolvency in March 2021. Germany's BaFin filed a criminal complaint against its German bank in 2021, and German prosecutors later brought criminal charges against three people involved in running Greensill Bank.",
+    "investors": [
+      {
+        "name": "SoftBank Vision Fund",
+        "source": "https://en.wikipedia.org/wiki/Greensill_Capital"
+      },
+      {
+        "name": "General Atlantic",
+        "source": "https://en.wikipedia.org/wiki/Greensill_Capital"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Greensill_Capital"
+    ]
+  },
+  {
+    "company": "OneWeb",
+    "country": "GBR",
+    "founded": 2012,
+    "collapsed": 2020,
+    "outcome": "bankruptcy",
+    "raised_usd": 3400000000,
+    "peak_valuation_usd": null,
+    "summary": "The London-based satellite-internet company filed for Chapter 11 in March 2020 after raising about $3.4 billion, with SoftBank as its largest backer.",
+    "investors": [
+      {
+        "name": "SoftBank Group",
+        "source": "https://en.wikipedia.org/wiki/OneWeb"
+      },
+      {
+        "name": "Qualcomm",
+        "source": "https://en.wikipedia.org/wiki/OneWeb"
+      },
+      {
+        "name": "Virgin Group",
+        "source": "https://en.wikipedia.org/wiki/OneWeb"
+      },
+      {
+        "name": "Grupo Salinas",
+        "source": "https://en.wikipedia.org/wiki/OneWeb"
+      },
+      {
+        "name": "Airbus",
+        "source": "https://fortune.com/2020/03/30/oneweb-softbank-bankruptcy-coronavirus-instacart-amazon-term-sheet/"
+      },
+      {
+        "name": "The Coca-Cola Company",
+        "source": "https://fortune.com/2020/03/30/oneweb-softbank-bankruptcy-coronavirus-instacart-amazon-term-sheet/"
+      }
+    ],
+    "sources": [
+      "https://fortune.com/2020/03/30/oneweb-softbank-bankruptcy-coronavirus-instacart-amazon-term-sheet/",
+      "https://en.wikipedia.org/wiki/OneWeb"
+    ]
+  },
+  {
+    "company": "Bird",
+    "country": "USA",
+    "founded": 2017,
+    "collapsed": 2023,
+    "outcome": "bankruptcy",
+    "raised_usd": null,
+    "peak_valuation_usd": 2000000000,
+    "summary": "The electric-scooter company, valued at $2 billion in 2018 and later listed via a SPAC, filed for Chapter 11 in December 2023; its assets were restructured under Third Lane Mobility in 2024.",
+    "investors": [
+      {
+        "name": "Craft Ventures",
+        "source": "https://en.wikipedia.org/wiki/Bird_Global"
+      },
+      {
+        "name": "Index Ventures",
+        "source": "https://en.wikipedia.org/wiki/Bird_Global"
+      },
+      {
+        "name": "Valor Equity Partners",
+        "source": "https://en.wikipedia.org/wiki/Bird_Global"
+      },
+      {
+        "name": "Sequoia Capital",
+        "source": "https://en.wikipedia.org/wiki/Bird_Global"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bird_Global"
+    ]
+  },
+  {
+    "company": "Celsius Network",
+    "country": "USA",
+    "founded": 2017,
+    "collapsed": 2022,
+    "outcome": "fraud_collapse",
+    "raised_usd": null,
+    "peak_valuation_usd": 3000000000,
+    "summary": "The crypto lender filed for Chapter 11 in July 2022. The SEC and FTC brought actions in 2023, and founder Alex Mashinsky pleaded guilty to two fraud counts in December 2024 and was sentenced to 12 years in May 2025.",
+    "investors": [
+      {
+        "name": "WestCap",
+        "source": "https://en.wikipedia.org/wiki/Celsius_Network"
+      },
+      {
+        "name": "CDPQ",
+        "source": "https://en.wikipedia.org/wiki/Celsius_Network"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Celsius_Network"
+    ]
+  },
+  {
+    "company": "Terraform Labs",
+    "country": "SGP",
+    "founded": 2018,
+    "collapsed": 2022,
+    "outcome": "fraud_collapse",
+    "raised_usd": 200000000,
+    "peak_valuation_usd": null,
+    "summary": "The developer of the TerraUSD stablecoin collapsed in 2022 and filed for Chapter 11 in 2024. The SEC charged the company and co-founder Do Kwon with fraud in 2023, and Kwon pleaded guilty to two fraud charges in August 2025 and was sentenced to 15 years.",
+    "investors": [
+      {
+        "name": "Lightspeed Venture Partners",
+        "source": "https://en.wikipedia.org/wiki/Terraform_Labs"
+      },
+      {
+        "name": "Galaxy Digital",
+        "source": "https://en.wikipedia.org/wiki/Terraform_Labs"
+      },
+      {
+        "name": "Coinbase Ventures",
+        "source": "https://en.wikipedia.org/wiki/Terraform_Labs"
+      },
+      {
+        "name": "Arrington Capital",
+        "source": "https://en.wikipedia.org/wiki/Terraform_Labs"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Terraform_Labs"
+    ]
+  },
+  {
+    "company": "Luckin Coffee",
+    "country": "CHN",
+    "founded": 2017,
+    "collapsed": 2020,
+    "outcome": "delisted_collapse",
+    "raised_usd": null,
+    "peak_valuation_usd": null,
+    "summary": "The Chinese coffee chain was delisted from Nasdaq in June 2020 and settled the SEC's accounting-fraud case for $180 million in December 2020 without admitting or denying the allegations; after a restructuring it came under Centurium Capital's control and continues to operate.",
+    "investors": [
+      {
+        "name": "Centurium Capital",
+        "source": "https://en.wikipedia.org/wiki/Luckin_Coffee"
+      },
+      {
+        "name": "Joy Capital",
+        "source": "https://en.wikipedia.org/wiki/Luckin_Coffee"
+      },
+      {
+        "name": "GIC",
+        "source": "https://en.wikipedia.org/wiki/Luckin_Coffee"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Luckin_Coffee"
+    ]
+  },
+  {
+    "company": "ofo",
+    "country": "CHN",
+    "founded": 2014,
+    "collapsed": 2018,
+    "outcome": "shutdown",
+    "raised_usd": null,
+    "peak_valuation_usd": 2000000000,
+    "summary": "The Chinese dockless bike-sharing company ran into a cash crunch in 2018, faced mass deposit-refund requests from October 2018, dissolved its international division in January 2019, and had stopped operating bike rentals by 2020.",
+    "investors": [
+      {
+        "name": "Alibaba Group",
+        "source": "https://en.wikipedia.org/wiki/Ofo_(company)"
+      },
+      {
+        "name": "Didi Chuxing",
+        "source": "https://en.wikipedia.org/wiki/Ofo_(company)"
+      },
+      {
+        "name": "DST Global",
+        "source": "https://en.wikipedia.org/wiki/Ofo_(company)"
+      },
+      {
+        "name": "Xiaomi",
+        "source": "https://en.wikipedia.org/wiki/Ofo_(company)"
+      },
+      {
+        "name": "Ant Financial",
+        "source": "https://en.wikipedia.org/wiki/Ofo_(company)"
+      },
+      {
+        "name": "Hony Capital",
+        "source": "https://en.wikipedia.org/wiki/Ofo_(company)"
+      },
+      {
+        "name": "CITIC PE",
+        "source": "https://en.wikipedia.org/wiki/Ofo_(company)"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ofo_(company)"
+    ]
+  },
+  {
+    "company": "Gorillas",
+    "country": "DEU",
+    "founded": 2020,
+    "collapsed": 2022,
+    "outcome": "fire_sale",
+    "raised_usd": null,
+    "peak_valuation_usd": 3100000000,
+    "summary": "The Berlin quick-commerce grocery startup, valued at $3.1 billion in October 2021, was acquired by Getir in December 2022 in a deal reported to value it at $1.2 billion, a 61% markdown.",
+    "investors": [
+      {
+        "name": "Delivery Hero",
+        "source": "https://www.cnbc.com/2021/10/19/delivery-hero-leads-1-billion-investment-in-grocery-start-up-gorillas.html"
+      },
+      {
+        "name": "Tencent",
+        "source": "https://www.cnbc.com/2021/10/19/delivery-hero-leads-1-billion-investment-in-grocery-start-up-gorillas.html"
+      },
+      {
+        "name": "Coatue Management",
+        "source": "https://www.cnbc.com/2021/10/19/delivery-hero-leads-1-billion-investment-in-grocery-start-up-gorillas.html"
+      },
+      {
+        "name": "DST Global",
+        "source": "https://www.cnbc.com/2021/10/19/delivery-hero-leads-1-billion-investment-in-grocery-start-up-gorillas.html"
+      },
+      {
+        "name": "Dragoneer Investment Group",
+        "source": "https://www.cnbc.com/2021/10/19/delivery-hero-leads-1-billion-investment-in-grocery-start-up-gorillas.html"
+      }
+    ],
+    "sources": [
+      "https://www.cnbc.com/2022/12/09/grocery-delivery-firm-getir-acquires-embattled-rival-gorillas.html",
+      "https://en.wikipedia.org/wiki/Gorillas_(company)"
+    ]
+  },
+  {
+    "company": "Cazoo",
+    "country": "GBR",
+    "founded": 2018,
+    "collapsed": 2024,
+    "outcome": "bankruptcy",
+    "raised_usd": null,
+    "peak_valuation_usd": 8000000000,
+    "summary": "The UK online used-car retailer listed on the NYSE via a SPAC at an $8 billion valuation in 2021 and entered administration in May 2024.",
+    "investors": [
+      {
+        "name": "DMG Ventures",
+        "source": "https://en.wikipedia.org/wiki/Cazoo"
+      },
+      {
+        "name": "Octopus Ventures",
+        "source": "https://en.wikipedia.org/wiki/Cazoo"
+      },
+      {
+        "name": "D1 Capital Partners",
+        "source": "https://en.wikipedia.org/wiki/Cazoo"
+      },
+      {
+        "name": "Altimeter Capital",
+        "source": "https://en.wikipedia.org/wiki/Cazoo"
+      },
+      {
+        "name": "BlackRock",
+        "source": "https://en.wikipedia.org/wiki/Cazoo"
+      },
+      {
+        "name": "Fidelity Management & Research",
+        "source": "https://en.wikipedia.org/wiki/Cazoo"
+      },
+      {
+        "name": "Mubadala Capital",
+        "source": "https://en.wikipedia.org/wiki/Cazoo"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cazoo"
+    ]
+  },
+  {
+    "company": "VanMoof",
+    "country": "NLD",
+    "founded": 2009,
+    "collapsed": 2023,
+    "outcome": "bankruptcy",
+    "raised_usd": 100000000,
+    "peak_valuation_usd": null,
+    "summary": "The Amsterdam e-bike maker was declared bankrupt by the Court of Amsterdam in July 2023 after raising more than $100 million from venture investors.",
+    "investors": [
+      {
+        "name": "Balderton Capital",
+        "source": "https://en.wikipedia.org/wiki/VanMoof"
+      },
+      {
+        "name": "Hillhouse Capital",
+        "source": "https://en.wikipedia.org/wiki/VanMoof"
+      },
+      {
+        "name": "Felix Capital",
+        "source": "https://en.wikipedia.org/wiki/VanMoof"
+      },
+      {
+        "name": "Norwest Venture Partners",
+        "source": "https://en.wikipedia.org/wiki/VanMoof"
+      },
+      {
+        "name": "TriplePoint Capital",
+        "source": "https://en.wikipedia.org/wiki/VanMoof"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/VanMoof"
+    ]
+  },
+  {
+    "company": "Zilingo",
+    "country": "SGP",
+    "founded": 2015,
+    "collapsed": 2023,
+    "outcome": "shutdown",
+    "raised_usd": 308000000,
+    "peak_valuation_usd": null,
+    "summary": "The Singapore fashion-commerce platform, valued at nearly $1 billion in 2019 after raising $308 million, entered liquidation in February 2023.",
+    "investors": [
+      {
+        "name": "Sequoia Capital India",
+        "source": "https://en.wikipedia.org/wiki/Zilingo"
+      },
+      {
+        "name": "Temasek",
+        "source": "https://en.wikipedia.org/wiki/Zilingo"
+      },
+      {
+        "name": "Burda Principal Investments",
+        "source": "https://en.wikipedia.org/wiki/Zilingo"
+      },
+      {
+        "name": "Sofina",
+        "source": "https://en.wikipedia.org/wiki/Zilingo"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Zilingo"
+    ]
+  },
+  {
+    "company": "GoMechanic",
+    "country": "IND",
+    "founded": null,
+    "collapsed": 2023,
+    "outcome": "fire_sale",
+    "raised_usd": 62000000,
+    "peak_valuation_usd": 283000000,
+    "summary": "The Indian car-servicing startup laid off about 70% of staff in January 2023 after its founders acknowledged inflating revenue, and was acquired in March 2023 by a Lifelong Group-led consortium after its valuation was cut to about $30 million.",
+    "investors": [
+      {
+        "name": "Sequoia Capital India",
+        "source": "https://techcrunch.com/2023/01/17/sequoia-india-backed-gomechanic-faces-severe-trouble/"
+      },
+      {
+        "name": "Chiratae Ventures",
+        "source": "https://techcrunch.com/2023/01/17/sequoia-india-backed-gomechanic-faces-severe-trouble/"
+      },
+      {
+        "name": "Tiger Global Management",
+        "source": "https://techcrunch.com/2023/03/28/distressed-indian-startup-gomechanic-acquired-by-lifelong-group-led-consortium/"
+      }
+    ],
+    "sources": [
+      "https://techcrunch.com/2023/01/17/sequoia-india-backed-gomechanic-faces-severe-trouble/",
+      "https://techcrunch.com/2023/03/28/distressed-indian-startup-gomechanic-acquired-by-lifelong-group-led-consortium/"
+    ]
+  },
+  {
+    "company": "Humane",
+    "country": "USA",
+    "founded": 2018,
+    "collapsed": 2025,
+    "outcome": "fire_sale",
+    "raised_usd": 230000000,
+    "peak_valuation_usd": null,
+    "summary": "The maker of the AI Pin wearable, which had raised $230 million, sold most of the company, excluding the AI Pin device business, to HP for $116 million in February 2025.",
+    "investors": [
+      {
+        "name": "Tiger Global Management",
+        "source": "https://en.wikipedia.org/wiki/Humane_Inc."
+      },
+      {
+        "name": "SoftBank Group",
+        "source": "https://en.wikipedia.org/wiki/Humane_Inc."
+      },
+      {
+        "name": "Microsoft",
+        "source": "https://en.wikipedia.org/wiki/Humane_Inc."
+      },
+      {
+        "name": "Qualcomm",
+        "source": "https://en.wikipedia.org/wiki/Humane_Inc."
+      },
+      {
+        "name": "LG",
+        "source": "https://en.wikipedia.org/wiki/Humane_Inc."
+      },
+      {
+        "name": "Volvo",
+        "source": "https://en.wikipedia.org/wiki/Humane_Inc."
+      },
+      {
+        "name": "Salesforce",
+        "source": "https://en.wikipedia.org/wiki/Humane_Inc."
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Humane_Inc."
+    ]
+  },
+  {
+    "company": "Argo AI",
+    "country": "USA",
+    "founded": 2016,
+    "collapsed": 2022,
+    "outcome": "shutdown",
+    "raised_usd": 3600000000,
+    "peak_valuation_usd": 7000000000,
+    "summary": "The Pittsburgh self-driving company was disbanded in October 2022 after failing to secure further investment; Ford took a $2.7 billion charge and Volkswagen expensed EUR 1.9 billion.",
+    "investors": [
+      {
+        "name": "Ford Motor Company",
+        "source": "https://en.wikipedia.org/wiki/Argo_AI"
+      },
+      {
+        "name": "Volkswagen Group",
+        "source": "https://en.wikipedia.org/wiki/Argo_AI"
+      },
+      {
+        "name": "Lyft",
+        "source": "https://en.wikipedia.org/wiki/Argo_AI"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Argo_AI"
+    ]
+  },
+  {
+    "company": "Frank",
+    "country": "USA",
+    "founded": 2016,
+    "collapsed": 2022,
+    "outcome": "fraud_collapse",
+    "raised_usd": null,
+    "peak_valuation_usd": 175000000,
+    "summary": "JPMorgan Chase bought the student financial-aid startup for $175 million in 2021, sued its founders in December 2022 alleging fabricated customer accounts, and shut the site in January 2023. Founder Charlie Javice and co-founder Olivier Amar were found guilty on all counts, including securities, wire and bank fraud, in March 2025.",
+    "investors": [
+      {
+        "name": "Aleph",
+        "source": "https://en.wikipedia.org/wiki/Frank_(company)"
+      },
+      {
+        "name": "Reach Capital",
+        "source": "https://en.wikipedia.org/wiki/Frank_(company)"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Frank_(company)"
+    ],
+    "investors_exited_before": 2021,
+    "note": "Its venture backers were paid when JPMorgan bought the company in 2021, before the alleged fraud came to light, so it is not counted against them."
+  },
+  {
+    "company": "IRL",
+    "country": "USA",
+    "founded": null,
+    "collapsed": 2023,
+    "outcome": "fraud_collapse",
+    "raised_usd": 200000000,
+    "peak_valuation_usd": 1170000000,
+    "summary": "The social-events app shut down in June 2023 following a board investigation. In July 2024 the SEC charged founder Abraham Shafi with fraud, alleging he misled investors about the company's user growth.",
+    "investors": [
+      {
+        "name": "SoftBank Vision Fund 2",
+        "source": "https://techcrunch.com/2021/06/15/messaging-social-network-irl-hits-unicorn-status-with-softbank-led-170m-series-c/"
+      },
+      {
+        "name": "Dragoneer Investment Group",
+        "source": "https://techcrunch.com/2021/06/15/messaging-social-network-irl-hits-unicorn-status-with-softbank-led-170m-series-c/"
+      },
+      {
+        "name": "Goodwater Capital",
+        "source": "https://techcrunch.com/2021/06/15/messaging-social-network-irl-hits-unicorn-status-with-softbank-led-170m-series-c/"
+      },
+      {
+        "name": "Founders Fund",
+        "source": "https://techcrunch.com/2021/06/15/messaging-social-network-irl-hits-unicorn-status-with-softbank-led-170m-series-c/"
+      },
+      {
+        "name": "Floodgate",
+        "source": "https://techcrunch.com/2021/06/15/messaging-social-network-irl-hits-unicorn-status-with-softbank-led-170m-series-c/"
+      }
+    ],
+    "sources": [
+      "https://techcrunch.com/2024/07/31/founder-behind-social-media-app-irl-charged-with-fraud/",
+      "https://www.sec.gov/newsroom/press-releases/2024-92"
+    ]
+  },
+  {
+    "company": "Infarm",
+    "country": "DEU",
+    "founded": null,
+    "collapsed": 2023,
+    "outcome": "bankruptcy",
+    "raised_usd": 600000000,
+    "peak_valuation_usd": null,
+    "summary": "The Berlin vertical-farming company, which raised more than $600 million, laid off over half its staff in late 2022, closed operations across several European countries in 2023, and its Dutch entity was declared bankrupt.",
+    "investors": [
+      {
+        "name": "Qatar Investment Authority",
+        "source": "https://agfundernews.com/infarm-declared-bankrupt-rumored-to-have-raised-50m-from-middle-east-say-industry-source"
+      },
+      {
+        "name": "Lightrock",
+        "source": "https://agfundernews.com/infarm-declared-bankrupt-rumored-to-have-raised-50m-from-middle-east-say-industry-source"
+      },
+      {
+        "name": "Astanor Ventures",
+        "source": "https://agfundernews.com/infarm-declared-bankrupt-rumored-to-have-raised-50m-from-middle-east-say-industry-source"
+      }
+    ],
+    "sources": [
+      "https://agfundernews.com/infarm-declared-bankrupt-rumored-to-have-raised-50m-from-middle-east-say-industry-source"
+    ]
+  },
+  {
+    "company": "Bowery Farming",
+    "country": "USA",
+    "founded": 2015,
+    "collapsed": 2024,
+    "outcome": "shutdown",
+    "raised_usd": 700000000,
+    "peak_valuation_usd": 2000000000,
+    "summary": "The New York indoor-farming company, valued at more than $2 billion in 2021, ceased operations in November 2024.",
+    "investors": [
+      {
+        "name": "GV",
+        "source": "https://en.wikipedia.org/wiki/Bowery_Farming"
+      },
+      {
+        "name": "General Catalyst",
+        "source": "https://en.wikipedia.org/wiki/Bowery_Farming"
+      },
+      {
+        "name": "GGV Capital",
+        "source": "https://en.wikipedia.org/wiki/Bowery_Farming"
+      },
+      {
+        "name": "Temasek",
+        "source": "https://en.wikipedia.org/wiki/Bowery_Farming"
+      },
+      {
+        "name": "Fidelity Investments",
+        "source": "https://en.wikipedia.org/wiki/Bowery_Farming"
+      },
+      {
+        "name": "First Round Capital",
+        "source": "https://techcrunch.com/?p=2910520"
+      }
+    ],
+    "sources": [
+      "https://techcrunch.com/?p=2910520",
+      "https://en.wikipedia.org/wiki/Bowery_Farming"
+    ]
+  },
+  {
+    "company": "54gene",
+    "country": "NGA",
+    "founded": null,
+    "collapsed": 2023,
+    "outcome": "shutdown",
+    "raised_usd": 45000000,
+    "peak_valuation_usd": 170000000,
+    "summary": "The Nigerian genomics startup, valued at $170 million at its 2021 Series B, cut its valuation to about $50 million in a 2022 bridge round and began winding down operations in July 2023.",
+    "investors": [
+      {
+        "name": "Adjuvant Capital",
+        "source": "https://techcrunch.com/2021/09/16/african-genomics-startup-54gene-raises-25m-to-expand-precision-medicine-capabilities/"
+      },
+      {
+        "name": "Cathay AfricInvest Innovation Fund",
+        "source": "https://techcrunch.com/2021/09/16/african-genomics-startup-54gene-raises-25m-to-expand-precision-medicine-capabilities/"
+      },
+      {
+        "name": "KdT Ventures",
+        "source": "https://techcrunch.com/2021/09/16/african-genomics-startup-54gene-raises-25m-to-expand-precision-medicine-capabilities/"
+      },
+      {
+        "name": "Plexo Capital",
+        "source": "https://techcrunch.com/2021/09/16/african-genomics-startup-54gene-raises-25m-to-expand-precision-medicine-capabilities/"
+      },
+      {
+        "name": "Endeavor Catalyst",
+        "source": "https://techcrunch.com/2021/09/16/african-genomics-startup-54gene-raises-25m-to-expand-precision-medicine-capabilities/"
+      },
+      {
+        "name": "Ingressive Capital",
+        "source": "https://techcrunch.com/2021/09/16/african-genomics-startup-54gene-raises-25m-to-expand-precision-medicine-capabilities/"
+      }
+    ],
+    "sources": [
+      "https://techcrunch.com/2022/10/28/54gene-valuation-slashed-by-over-100m-amid-job-cuts-and-ceo-exit/",
+      "https://www.dabafinance.com/en/news/nigeriabased-biotech-startup-54gene-to-shut-down"
+    ]
+  },
+  {
+    "company": "Dash",
+    "country": "GHA",
+    "founded": null,
+    "collapsed": 2023,
+    "outcome": "shutdown",
+    "raised_usd": 50000000,
+    "peak_valuation_usd": null,
+    "summary": "The Ghanaian payments startup shut down in October 2023 after its board placed the CEO on leave in January 2023 pending a forensic financial audit; it had raised more than $50 million including $20 million in debt.",
+    "investors": [
+      {
+        "name": "Insight Partners",
+        "source": "https://techcrunch.com/2023/10/24/in-the-wake-of-dashs-closure-due-to-fraud-5-investors-talk-due-diligence-in-africa/"
+      },
+      {
+        "name": "TriplePoint Capital",
+        "source": "https://techcrunch.com/2023/10/24/in-the-wake-of-dashs-closure-due-to-fraud-5-investors-talk-due-diligence-in-africa/"
+      }
+    ],
+    "sources": [
+      "https://techcrunch.com/2023/10/24/in-the-wake-of-dashs-closure-due-to-fraud-5-investors-talk-due-diligence-in-africa/"
+    ]
+  },
+  {
+    "company": "Copia Global",
+    "country": "KEN",
+    "founded": 2013,
+    "collapsed": 2024,
+    "outcome": "bankruptcy",
+    "raised_usd": null,
+    "peak_valuation_usd": null,
+    "summary": "The Kenyan rural e-commerce company entered administration under KPMG in May 2024 after failing to raise new funding, and moved to liquidate; it had raised $83.5 million by January 2022 plus a $20 million extension in December 2023.",
+    "investors": [
+      {
+        "name": "Goodwell Investments",
+        "source": "https://techcrunch.com/2022/01/18/kenyan-e-commerce-company-copia-global-raises-50m-to-ramp-up-african-expansion/"
+      },
+      {
+        "name": "Lightrock",
+        "source": "https://techcrunch.com/2022/01/18/kenyan-e-commerce-company-copia-global-raises-50m-to-ramp-up-african-expansion/"
+      },
+      {
+        "name": "DEG",
+        "source": "https://techcrunch.com/2022/01/18/kenyan-e-commerce-company-copia-global-raises-50m-to-ramp-up-african-expansion/"
+      },
+      {
+        "name": "U.S. International Development Finance Corporation",
+        "source": "https://techcrunch.com/2022/01/18/kenyan-e-commerce-company-copia-global-raises-50m-to-ramp-up-african-expansion/"
+      },
+      {
+        "name": "Zebu Investment Partners",
+        "source": "https://techcrunch.com/2022/01/18/kenyan-e-commerce-company-copia-global-raises-50m-to-ramp-up-african-expansion/"
+      },
+      {
+        "name": "Perivoli Innovations",
+        "source": "https://techcrunch.com/2022/01/18/kenyan-e-commerce-company-copia-global-raises-50m-to-ramp-up-african-expansion/"
+      },
+      {
+        "name": "Koa Labs",
+        "source": "https://techcrunch.com/2022/01/18/kenyan-e-commerce-company-copia-global-raises-50m-to-ramp-up-african-expansion/"
+      },
+      {
+        "name": "Enza Capital",
+        "source": "https://techpoint.africa/2024/07/04/kenyas-copia-resorts-to-liquidation/"
+      }
+    ],
+    "sources": [
+      "https://techpoint.africa/2024/07/04/kenyas-copia-resorts-to-liquidation/"
+    ]
+  },
+  {
+    "company": "Gro Intelligence",
+    "country": "KEN",
+    "founded": null,
+    "collapsed": 2024,
+    "outcome": "shutdown",
+    "raised_usd": 125000000,
+    "peak_valuation_usd": 850000000,
+    "summary": "The Nairobi- and New York-based agricultural data company shut down in June 2024 after failing to secure financing, months after its board replaced the founder as CEO; its valuation had fallen from $850 million to under $25 million.",
+    "investors": [
+      {
+        "name": "Intel Capital",
+        "source": "https://globalventuring.com/blog/2021/01/14/gro-grabs-intel-for-85m-series-b/"
+      },
+      {
+        "name": "Africa Internet Ventures",
+        "source": "https://globalventuring.com/blog/2021/01/14/gro-grabs-intel-for-85m-series-b/"
+      },
+      {
+        "name": "TPG Growth",
+        "source": "https://globalventuring.com/blog/2021/01/14/gro-grabs-intel-for-85m-series-b/"
+      },
+      {
+        "name": "DCVC",
+        "source": "https://globalventuring.com/blog/2021/01/14/gro-grabs-intel-for-85m-series-b/"
+      },
+      {
+        "name": "GGV Capital",
+        "source": "https://globalventuring.com/blog/2021/01/14/gro-grabs-intel-for-85m-series-b/"
+      }
+    ],
+    "sources": [
+      "https://www.semafor.com/article/06/04/2024/kenyan-ai-data-gro-intelligence-startup-shuts-down"
+    ]
+  },
+  {
+    "company": "Frubana",
+    "country": "COL",
+    "founded": 2018,
+    "collapsed": 2025,
+    "outcome": "shutdown",
+    "raised_usd": 271000000,
+    "peak_valuation_usd": null,
+    "summary": "The Colombian B2B food-supply marketplace exited Colombia and Mexico in February 2024 and made its last delivery in Brazil, its final market, on July 30, 2025.",
+    "investors": [
+      {
+        "name": "SoftBank Group",
+        "source": "https://www.contxto.com/en/news/frubanas-farewell-the-company-closed-operations-in-brazil-its-last-active-market/"
+      },
+      {
+        "name": "DST Global",
+        "source": "https://www.contxto.com/en/news/frubanas-farewell-the-company-closed-operations-in-brazil-its-last-active-market/"
+      },
+      {
+        "name": "Tiger Global Management",
+        "source": "https://www.contxto.com/en/news/frubanas-farewell-the-company-closed-operations-in-brazil-its-last-active-market/"
+      },
+      {
+        "name": "Lightspeed Venture Partners",
+        "source": "https://www.contxto.com/en/news/frubanas-farewell-the-company-closed-operations-in-brazil-its-last-active-market/"
+      },
+      {
+        "name": "Monashees",
+        "source": "https://www.contxto.com/en/news/frubanas-farewell-the-company-closed-operations-in-brazil-its-last-active-market/"
+      }
+    ],
+    "sources": [
+      "https://www.contxto.com/en/news/frubanas-farewell-the-company-closed-operations-in-brazil-its-last-active-market/"
+    ]
+  },
+  {
+    "company": "Hyperloop One",
+    "country": "USA",
+    "founded": 2014,
+    "collapsed": 2023,
+    "outcome": "shutdown",
+    "raised_usd": 400000000,
+    "peak_valuation_usd": null,
+    "summary": "The Los Angeles hyperloop developer, majority-owned by DP World, ceased operations on December 31, 2023.",
+    "investors": [
+      {
+        "name": "DP World",
+        "source": "https://en.wikipedia.org/wiki/Hyperloop_One"
+      },
+      {
+        "name": "Khosla Ventures",
+        "source": "https://en.wikipedia.org/wiki/Hyperloop_One"
+      },
+      {
+        "name": "8VC",
+        "source": "https://en.wikipedia.org/wiki/Hyperloop_One"
+      },
+      {
+        "name": "Formation 8",
+        "source": "https://en.wikipedia.org/wiki/Hyperloop_One"
+      },
+      {
+        "name": "Sherpa Capital",
+        "source": "https://en.wikipedia.org/wiki/Hyperloop_One"
+      },
+      {
+        "name": "GE Ventures",
+        "source": "https://en.wikipedia.org/wiki/Hyperloop_One"
+      },
+      {
+        "name": "Caspian Venture Capital",
+        "source": "https://en.wikipedia.org/wiki/Hyperloop_One"
+      },
+      {
+        "name": "Virgin Group",
+        "source": "https://en.wikipedia.org/wiki/Hyperloop_One"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hyperloop_One"
+    ]
+  },
+  {
+    "company": "Nikola",
+    "country": "USA",
+    "founded": 2014,
+    "collapsed": 2025,
+    "outcome": "bankruptcy",
+    "raised_usd": null,
+    "peak_valuation_usd": 13000000000,
+    "summary": "The hydrogen and electric truck maker was valued at around $13 billion in August 2020 and filed for Chapter 11 in February 2025. Founder Trevor Milton was found guilty of fraud in federal court and sentenced to four years in December 2023, then pardoned in March 2025.",
+    "investors": [
+      {
+        "name": "CNH Industrial",
+        "source": "https://www.prnewswire.com/news-releases/bosch-and-hanwha-have-invested-over-230-million-in-nikola-300912210.html"
+      },
+      {
+        "name": "Bosch",
+        "source": "https://www.prnewswire.com/news-releases/bosch-and-hanwha-have-invested-over-230-million-in-nikola-300912210.html"
+      },
+      {
+        "name": "Hanwha",
+        "source": "https://www.prnewswire.com/news-releases/bosch-and-hanwha-have-invested-over-230-million-in-nikola-300912210.html"
+      },
+      {
+        "name": "Worthington Industries",
+        "source": "https://en.wikipedia.org/wiki/Nikola_Corporation"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nikola_Corporation"
+    ]
+  },
+  {
+    "company": "Zymergen",
+    "country": "USA",
+    "founded": 2013,
+    "collapsed": 2022,
+    "outcome": "fire_sale",
+    "raised_usd": 874000000,
+    "peak_valuation_usd": 3800000000,
+    "summary": "The synthetic-biology company raised $500 million in an April 2021 IPO, traded above $3.8 billion, and agreed in July 2022 to be acquired by Ginkgo Bioworks for $300 million in stock; it filed for Chapter 11 in October 2023.",
+    "investors": [
+      {
+        "name": "SoftBank Vision Fund",
+        "source": "https://globalventuring.com/blog/2021/04/23/zymergen-produces-500m-ipo/"
+      },
+      {
+        "name": "DCVC",
+        "source": "https://globalventuring.com/blog/2021/04/23/zymergen-produces-500m-ipo/"
+      },
+      {
+        "name": "True Ventures",
+        "source": "https://globalventuring.com/blog/2021/04/23/zymergen-produces-500m-ipo/"
+      },
+      {
+        "name": "GIC",
+        "source": "https://globalventuring.com/blog/2021/04/23/zymergen-produces-500m-ipo/"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Zymergen",
+      "https://globalventuring.com/blog/2021/04/23/zymergen-produces-500m-ipo/"
+    ]
+  },
+  {
+    "company": "View",
+    "country": "USA",
+    "founded": 2007,
+    "collapsed": 2024,
+    "outcome": "bankruptcy",
+    "raised_usd": null,
+    "peak_valuation_usd": null,
+    "summary": "The smart-glass maker, which took a $1.1 billion investment from the SoftBank Vision Fund in 2018, filed for Chapter 11 in 2024 with a plan to go private under its lenders.",
+    "investors": [
+      {
+        "name": "SoftBank Vision Fund",
+        "source": "https://en.wikipedia.org/wiki/View,_Inc."
+      },
+      {
+        "name": "Madrone Capital Partners",
+        "source": "https://en.wikipedia.org/wiki/View,_Inc."
+      },
+      {
+        "name": "Khosla Ventures",
+        "source": "https://en.wikipedia.org/wiki/View,_Inc."
+      },
+      {
+        "name": "Sigma Partners",
+        "source": "https://en.wikipedia.org/wiki/View,_Inc."
+      },
+      {
+        "name": "Corning",
+        "source": "https://en.wikipedia.org/wiki/View,_Inc."
+      },
+      {
+        "name": "BlackRock",
+        "source": "https://en.wikipedia.org/wiki/View,_Inc."
+      },
+      {
+        "name": "New Zealand Superannuation Fund",
+        "source": "https://en.wikipedia.org/wiki/View,_Inc."
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/View,_Inc."
+    ]
+  },
+  {
+    "company": "BlockFi",
+    "country": "USA",
+    "founded": 2017,
+    "collapsed": 2022,
+    "outcome": "bankruptcy",
+    "raised_usd": 900000000,
+    "peak_valuation_usd": 3000000000,
+    "summary": "The New Jersey crypto lender filed for Chapter 11 in November 2022, weeks after the collapse of FTX.",
+    "investors": [
+      {
+        "name": "Valar Ventures",
+        "source": "https://news.crunchbase.com/fintech-ecommerce/blockfi-bankruptcy-ftx-contagion"
+      },
+      {
+        "name": "Bain Capital Ventures",
+        "source": "https://news.crunchbase.com/fintech-ecommerce/blockfi-bankruptcy-ftx-contagion"
+      },
+      {
+        "name": "Tiger Global Management",
+        "source": "https://news.crunchbase.com/fintech-ecommerce/blockfi-bankruptcy-ftx-contagion"
+      },
+      {
+        "name": "DST Global",
+        "source": "https://news.crunchbase.com/fintech-ecommerce/blockfi-bankruptcy-ftx-contagion"
+      },
+      {
+        "name": "Rose Park Advisors",
+        "source": "https://news.crunchbase.com/fintech-ecommerce/blockfi-bankruptcy-ftx-contagion"
+      }
+    ],
+    "sources": [
+      "https://news.crunchbase.com/fintech-ecommerce/blockfi-bankruptcy-ftx-contagion",
+      "https://en.wikipedia.org/wiki/BlockFi"
+    ]
+  },
+  {
+    "company": "Cruise",
+    "country": "USA",
+    "founded": 2013,
+    "collapsed": 2024,
+    "outcome": "shutdown",
+    "raised_usd": null,
+    "peak_valuation_usd": 30000000000,
+    "summary": "The GM-controlled robotaxi company, valued at $30 billion in 2021, lost its California permits after an October 2023 pedestrian-injury incident; GM stopped funding it in December 2024 and merged it into GM in February 2025.",
+    "investors": [
+      {
+        "name": "SoftBank Vision Fund",
+        "source": "https://en.wikipedia.org/wiki/Cruise_(autonomous_vehicle)"
+      },
+      {
+        "name": "Honda",
+        "source": "https://en.wikipedia.org/wiki/Cruise_(autonomous_vehicle)"
+      },
+      {
+        "name": "Microsoft",
+        "source": "https://en.wikipedia.org/wiki/Cruise_(autonomous_vehicle)"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cruise_(autonomous_vehicle)"
+    ]
+  },
+  {
+    "company": "eFishery",
+    "country": "IDN",
+    "founded": 2013,
+    "collapsed": 2024,
+    "outcome": "fraud_collapse",
+    "raised_usd": null,
+    "peak_valuation_usd": 1000000000,
+    "summary": "The Indonesian aquaculture-tech unicorn suspended its co-founders in December 2024 over misreported financials (reported revenue of $752 million for nine months of 2024 versus about $157 million actual). In April 2026 the Bandung District Court convicted founder Gibran Huzaifah of embezzlement and money laundering and sentenced him to nine years.",
+    "investors": [
+      {
+        "name": "SoftBank Group",
+        "source": "https://technode.global/2026/04/29/indonesias-efishery-founder-gets-nine-year-jail-term-in-300m-case-report/"
+      },
+      {
+        "name": "Temasek",
+        "source": "https://technode.global/2026/04/29/indonesias-efishery-founder-gets-nine-year-jail-term-in-300m-case-report/"
+      },
+      {
+        "name": "Peak XV Partners",
+        "source": "https://technode.global/2026/04/29/indonesias-efishery-founder-gets-nine-year-jail-term-in-300m-case-report/"
+      },
+      {
+        "name": "42XFund",
+        "source": "https://technode.global/2026/04/29/indonesias-efishery-founder-gets-nine-year-jail-term-in-300m-case-report/"
+      },
+      {
+        "name": "Northstar Group",
+        "source": "https://technode.global/2026/04/29/indonesias-efishery-founder-gets-nine-year-jail-term-in-300m-case-report/"
+      },
+      {
+        "name": "500 Global",
+        "source": "https://technode.global/2026/04/29/indonesias-efishery-founder-gets-nine-year-jail-term-in-300m-case-report/"
+      }
+    ],
+    "sources": [
+      "https://technode.global/2026/04/29/indonesias-efishery-founder-gets-nine-year-jail-term-in-300m-case-report/",
+      "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/08/05/indonesia-police-detain-former-efishery-ceo-who-faked-data",
+      "https://en.wikipedia.org/wiki/EFishery"
+    ]
+  },
+  {
+    "company": "WM Motor",
+    "country": "CHN",
+    "founded": null,
+    "collapsed": 2023,
+    "outcome": "bankruptcy",
+    "raised_usd": 5300000000,
+    "peak_valuation_usd": null,
+    "summary": "The Shanghai electric-vehicle maker, which raised more than $5.3 billion, filed for bankruptcy reorganization in October 2023 after a Shanghai court accepted its pre-restructuring application.",
+    "investors": [
+      {
+        "name": "Baidu",
+        "source": "https://techcrunch.com/2023/10/10/wm-motors-bankruptcy-highlights-challenges-faced-by-ev-startups-in-china/"
+      },
+      {
+        "name": "Tencent",
+        "source": "https://techcrunch.com/2023/10/10/wm-motors-bankruptcy-highlights-challenges-faced-by-ev-startups-in-china/"
+      }
+    ],
+    "sources": [
+      "https://techcrunch.com/2023/10/10/wm-motors-bankruptcy-highlights-challenges-faced-by-ev-startups-in-china/"
+    ]
+  },
+  {
+    "company": "Dunzo",
+    "country": "IND",
+    "founded": 2014,
+    "collapsed": 2025,
+    "outcome": "shutdown",
+    "raised_usd": null,
+    "peak_valuation_usd": null,
+    "summary": "The Bengaluru quick-commerce company, in which Reliance Retail invested $200 million for a 25.8% stake in 2022, shut its app and website in January 2025; Reliance reportedly wrote off its investment.",
+    "investors": [
+      {
+        "name": "Reliance Retail",
+        "source": "https://en.wikipedia.org/wiki/Dunzo"
+      },
+      {
+        "name": "Google",
+        "source": "https://en.wikipedia.org/wiki/Dunzo"
+      },
+      {
+        "name": "Lightbox",
+        "source": "https://en.wikipedia.org/wiki/Dunzo"
+      },
+      {
+        "name": "Lightrock",
+        "source": "https://en.wikipedia.org/wiki/Dunzo"
+      },
+      {
+        "name": "3L Capital",
+        "source": "https://en.wikipedia.org/wiki/Dunzo"
+      },
+      {
+        "name": "Alteria Capital",
+        "source": "https://en.wikipedia.org/wiki/Dunzo"
+      },
+      {
+        "name": "Blume Ventures",
+        "source": "https://en.wikipedia.org/wiki/Dunzo"
+      },
+      {
+        "name": "Aspada Ventures",
+        "source": "https://en.wikipedia.org/wiki/Dunzo"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dunzo"
+    ]
+  },
+  {
+    "company": "Airlift",
+    "country": "PAK",
+    "founded": null,
+    "collapsed": 2022,
+    "outcome": "shutdown",
+    "raised_usd": null,
+    "peak_valuation_usd": null,
+    "summary": "The Pakistani quick-commerce startup, which raised a record $85 million round in 2021, shut down in July 2022 after its lead investor withdrew from a follow-on round.",
+    "investors": [
+      {
+        "name": "First Round Capital",
+        "source": "https://fortune.com/2022/09/12/how-global-tech-stock-rout-sunk-startup-airlift-technologie-year-after-raised-85-million/"
+      },
+      {
+        "name": "Indus Valley Capital",
+        "source": "https://fortune.com/2022/09/12/how-global-tech-stock-rout-sunk-startup-airlift-technologie-year-after-raised-85-million/"
+      },
+      {
+        "name": "Buckley Ventures",
+        "source": "https://fortune.com/2022/09/12/how-global-tech-stock-rout-sunk-startup-airlift-technologie-year-after-raised-85-million/"
+      },
+      {
+        "name": "20VC",
+        "source": "https://fortune.com/2022/09/12/how-global-tech-stock-rout-sunk-startup-airlift-technologie-year-after-raised-85-million/"
+      }
+    ],
+    "sources": [
+      "https://fortune.com/2022/09/12/how-global-tech-stock-rout-sunk-startup-airlift-technologie-year-after-raised-85-million/"
+    ]
+  },
+  {
+    "company": "Fast",
+    "country": "USA",
+    "founded": 2019,
+    "collapsed": 2022,
+    "outcome": "shutdown",
+    "raised_usd": 124500000,
+    "peak_valuation_usd": 580000000,
+    "summary": "The one-click checkout startup shut down in April 2022 after high cash burn and six-figure revenue in 2021 left it unable to raise more money; it was last valued at about $580 million.",
+    "investors": [
+      {
+        "name": "Stripe",
+        "source": "https://techcrunch.com/2022/04/05/fast-shuts-doors-after-slow-growth-high-burn-precluded-fundraising-options/"
+      },
+      {
+        "name": "Index Ventures",
+        "source": "https://techcrunch.com/2022/04/05/fast-shuts-doors-after-slow-growth-high-burn-precluded-fundraising-options/"
+      },
+      {
+        "name": "Susa Ventures",
+        "source": "https://techcrunch.com/2022/04/05/fast-shuts-doors-after-slow-growth-high-burn-precluded-fundraising-options/"
+      },
+      {
+        "name": "Global Founders Capital",
+        "source": "https://techcrunch.com/2022/04/05/fast-shuts-doors-after-slow-growth-high-burn-precluded-fundraising-options/"
+      }
+    ],
+    "sources": [
+      "https://techcrunch.com/2022/04/05/fast-shuts-doors-after-slow-growth-high-burn-precluded-fundraising-options/"
+    ]
+  }
+]

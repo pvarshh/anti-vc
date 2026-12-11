@@ -1,0 +1,164 @@
+"""Website verdicts, checked offline: DNS and HTTP are replaced with fixtures."""
+import json
+import unittest
+from unittest import mock
+
+from vcgraph.connectors import portfolios, websites
+
+
+def run(pages: dict[str, tuple[int, str, str]], dns: str = "ok", name: str | None = None) -> dict:
+    """pages: URL -> (status, final URL, body). Unknown URLs get no answer."""
+    with mock.patch.object(websites, "_dns", return_value=dns), \
+         mock.patch.object(websites, "_robots_ok", return_value=True), \
+         mock.patch.object(websites, "_get", side_effect=lambda u, timeout=None: pages.get(u, (0, u, ""))):
+        return websites.check("example-startup.com", name)
+
+
+HOME = "https://example-startup.com/"
+
+
+class VerdictTests(unittest.TestCase):
+    def test_domain_that_no_longer_resolves_is_dead(self):
+        self.assertEqual(run({}, dns="gone")["why"], "dns")
+
+    def test_dns_that_gives_no_answer_is_no_verdict(self):
+        r = run({}, dns="error")
+        self.assertEqual((r["v"], r["why"]), ("unknown", "dnserror"))
+
+    def test_name_our_resolver_cannot_look_up_is_not_unreachable(self):
+        # DNS servers know the name but the local resolver fails it: not "nothing answered"
+        r = run({u: (-1, u, "") for u in (HOME, "http://example-startup.com/", "https://www.example-startup.com/")})
+        self.assertEqual((r["v"], r["why"]), ("unknown", "dnserror"))
+
+    def test_server_that_never_answers_is_unreachable(self):
+        self.assertEqual(run({})["v"], "unreachable")
+
+    def test_parking_lander_redirect_is_parked(self):
+        body = '<script>window.onload=function(){window.location.href="/lander"}</script>'
+        self.assertEqual(run({HOME: (200, HOME, body)})["why"], "parked")
+
+    def test_frame_around_a_registrar_is_parked(self):
+        body = '<frameset><frame name="TopFrame" src="http://www.whois.com"></frameset>'
+        self.assertEqual(run({HOME: (200, HOME, body)})["why"], "parked")
+
+    def test_cloudflare_origin_gone_is_dead(self):
+        body = "<title>DNS resolution error | example-startup.com | Cloudflare</title>"
+        r = run({HOME: (530, HOME, body)})
+        self.assertEqual((r["v"], r["why"]), ("dead", "placeholder"))
+
+    def test_bot_challenge_gets_no_verdict(self):
+        body = "<title>Attention Required! | Cloudflare</title>"
+        self.assertEqual(run({HOME: (403, HOME, body)})["v"], "unknown")
+
+    def test_live_site_naming_the_company_is_alive(self):
+        body = "<title>Example Startup | Payments for plumbers</title>" + "<p>We help plumbers get paid.</p>" * 20
+        self.assertEqual(run({HOME: (200, HOME, body)}, name="Example Startup")["v"], "alive")
+
+    def test_site_that_no_longer_mentions_the_company_is_repurposed(self):
+        body = "<title>Best online casinos 2026</title>" + "<p>Bonus offers and free spins every day.</p>" * 20
+        self.assertEqual(run({HOME: (200, HOME, body)}, name="Example Startup")["v"], "repurposed")
+
+    def test_non_latin_site_is_not_judged_by_spelling(self):
+        body = "<title>115科技官网</title>" + "<p>欢迎来到我们的网站，这里有很多产品和服务。</p>" * 20
+        self.assertEqual(run({HOME: (200, HOME, body)}, name="Totally Different Name")["v"], "alive")
+
+    def test_sales_phrases_on_a_real_site_are_not_parking(self):
+        body = ("<title>Example Startup | Coding bootcamp</title><p>Inquire now about enterprise plans.</p>"
+                + "<p>Example Startup trains engineers for real jobs.</p>" * 40)
+        self.assertEqual(run({HOME: (200, HOME, body)}, name="Example Startup")["v"], "alive")
+
+    def test_for_sale_page_is_parked(self):
+        body = "<title>example-startup.com</title><p>This domain is for sale. Make an offer.</p>"
+        self.assertEqual(run({HOME: (200, HOME, body)})["why"], "parked")
+
+    def test_blank_page_is_not_alive(self):
+        self.assertEqual(run({HOME: (200, HOME, "<html><body></body></html>")})["v"], "unreachable")
+
+
+class TwiceFailedTests(unittest.TestCase):
+    def test_no_server_twice_is_dead(self):
+        r = websites._twice({"v": "unreachable", "why": "no answer", "ev": "nothing answered on http or https"}, "twice")
+        self.assertEqual((r["v"], r["why"]), ("dead", "unreachable"))
+
+    def test_error_or_blank_page_twice_is_unknown(self):
+        for why in ("http 404", "http 521", "empty"):
+            r = websites._twice({"v": "unreachable", "why": why, "ev": "x"}, "twice")
+            self.assertEqual(r["v"], "unknown")
+
+
+class PortfolioNameTests(unittest.TestCase):
+    def test_exit_labels_in_cards_and_section_headings(self):
+        html = ('<h2>Portfolio</h2><a href="https://acme.com"><img alt="Acme"><span>Acquired by Google</span></a>'
+                '<a href="https://beta.io"><h3>Beta</h3></a>'
+                '<h2>IPOs</h2><a href="https://delta.com">Delta</a>'
+                '<h2>Exited</h2><a href="https://omega.com">Omega</a>')
+        got = portfolios.companies(html, "https://firm.vc/portfolio", "firm.vc")
+        self.assertEqual(json.loads(got["acme.com"])["exit"], "acquired")
+        self.assertEqual(json.loads(got["delta.com"])["exit"], "ipo")
+        self.assertEqual(got["beta.io"], "Beta")    # a heading inside a card is a name, not a section
+        self.assertEqual(got["omega.com"], "Omega")  # "Exited" can hide failures: no label
+
+    def test_spam_links_on_hacked_pages_are_dropped(self):
+        self.assertTrue(portfolios.spam_link("prada backpack large", "ajsimmonscellars.com"))
+        self.assertTrue(portfolios.spam_link("buy instagram followers", "sofbi.org"))
+        self.assertFalse(portfolios.spam_link("Houston Medical Robotics", "hmrobotics.com"))
+        self.assertFalse(portfolios.spam_link("scale ai", "scale.com"))
+        self.assertFalse(portfolios.spam_link("LAFASO", "lefeng.com"))
+
+    def test_card_labels_fall_back_to_the_domain(self):
+        self.assertEqual(portfolios.good_name("Pre-Seed", "acme-robotics.com"), "Acme Robotics")
+        self.assertEqual(portfolios.good_name("IPO", "acme.io"), "Acme")
+        self.assertEqual(portfolios.good_name("Acme Robotics", "acme-robotics.com"), "Acme Robotics")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class UserAgentTests(unittest.TestCase):
+    def test_declared_contact_goes_to_sec_only(self):
+        import os
+        from vcgraph.http import DEFAULT_UA, user_agent
+        old = os.environ.get("VCGRAPH_USER_AGENT")
+        os.environ["VCGRAPH_USER_AGENT"] = "research someone@example.org"
+        try:
+            self.assertEqual(user_agent("https://efts.sec.gov/LATEST/search-index?q=x"), "research someone@example.org")
+            self.assertEqual(user_agent("https://www.sec.gov/Archives/x"), "research someone@example.org")
+            for url in ("https://a16z.com/portfolio", "https://web.archive.org/cdx/x", "https://notsec.gov.example.com/",
+                        "https://data.commoncrawl.org/x", None):
+                self.assertEqual(user_agent(url), DEFAULT_UA, url)
+        finally:
+            if old is None:
+                os.environ.pop("VCGRAPH_USER_AGENT", None)
+            else:
+                os.environ["VCGRAPH_USER_AGENT"] = old
+
+
+class DnsPacketTests(unittest.TestCase):
+    def test_reads_nxdomain_and_answers(self):
+        from vcgraph import dnscheck
+        import struct
+
+        def reply(rcode, ancount):
+            def fake(tid, pkt, server, timeout, tries):
+                return rcode, ancount
+            return fake
+        with mock.patch.object(dnscheck, "_ask", reply(3, 0)), \
+             mock.patch.object(dnscheck, "nameservers", return_value=("10.0.0.1", "1.1.1.1")):
+            self.assertEqual(dnscheck.status("gone-startup.com"), "gone")
+        with mock.patch.object(dnscheck, "_ask", reply(0, 2)), \
+             mock.patch.object(dnscheck, "nameservers", return_value=("10.0.0.1", "1.1.1.1")):
+            self.assertEqual(dnscheck.status("live-startup.com"), "ok")
+        with mock.patch.object(dnscheck, "_ask", return_value=None), \
+             mock.patch.object(dnscheck, "nameservers", return_value=("10.0.0.1", "1.1.1.1")):
+            self.assertEqual(dnscheck.status("flaky-startup.com"), "error")
+        tid, pkt = dnscheck._packet("example.com", 1)
+        self.assertEqual(struct.unpack(">H", pkt[:2])[0], tid)
+        self.assertIn(b"\x07example\x03com\x00", pkt)
+
+    def test_first_resolver_nxdomain_overruled_by_second(self):
+        from vcgraph import dnscheck
+        answers = {"10.0.0.1": (3, 0), "1.1.1.1": (0, 1)}
+        with mock.patch.object(dnscheck, "_ask", side_effect=lambda tid, pkt, server, t, n: answers[server]), \
+             mock.patch.object(dnscheck, "nameservers", return_value=("10.0.0.1", "1.1.1.1")):
+            self.assertEqual(dnscheck.status("half-live.com"), "ok")

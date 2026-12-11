@@ -1,0 +1,2432 @@
+[
+ {
+  "firm": "Pioneer Fund",
+  "website": "https://www.pioneerfund.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed",
+  "adapter": "softr",
+  "data_url": "https://www.pioneerfund.vc/v1/datasource/airtable/04869450-6650-4f18-8455-417027c2e7a6/a7b3ca82-ec71-47f7-aebf-405da88cbeb4/c3575968-864c-43a8-8191-bf279af47a45/d29c5193-bdf2-4e4b-b1ae-cebf2c057aee/data"
+ },
+ {
+  "firm": "Blast.club",
+  "website": "https://www.blast.club",
+  "country": "FRA",
+  "type": "angel_group",
+  "portfolio": [
+   "https://www.blast.club/en/portfolio"
+  ],
+  "match": "yc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Soma Capital",
+  "website": "https://somacap.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Rebel Fund",
+  "website": "https://rebelfund.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Liquid 2 Ventures",
+  "website": "https://liquid2.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Goodwater Capital",
+  "website": "https://goodwatercap.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Transpose Platform",
+  "website": "https://transposeplatform.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Orange Collective",
+  "website": "https://orangecollective.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Precursor Ventures",
+  "website": "https://precursorvc.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Hustle Fund",
+  "website": "https://hustlefund.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Afore Capital",
+  "website": "https://afore.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Unshackled Ventures",
+  "website": "https://unshackledvc.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Initialized Capital",
+  "website": "https://initialized.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "SV Angel",
+  "website": "https://svangel.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "BoxGroup",
+  "website": "https://boxgroup.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Floodgate",
+  "website": "https://floodgate.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "First Round Capital",
+  "website": "https://firstround.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed",
+  "portfolio": [
+   "https://www.firstround.com/companies"
+  ]
+ },
+ {
+  "firm": "Homebrew",
+  "website": "https://homebrew.co",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Lerer Hippeau",
+  "website": "https://lererhippeau.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Founder Collective",
+  "website": "https://foundercollective.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Contrary",
+  "website": "https://contrary.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Neo",
+  "website": "https://neo.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Abstract Ventures",
+  "website": "https://abstractvc.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Conviction",
+  "website": "https://conviction.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Haystack",
+  "website": "https://haystack.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Susa Ventures",
+  "website": "https://susaventures.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Uncork Capital",
+  "website": "https://uncorkcapital.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "K9 Ventures",
+  "website": "https://k9ventures.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Ludlow Ventures",
+  "website": "https://ludlowventures.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Hyperplane",
+  "website": "https://hyperplane.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Correlation Ventures",
+  "website": "https://correlationvc.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Slow Ventures",
+  "website": "https://slow.co",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "M13",
+  "website": "https://m13.co",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Crosscut Ventures",
+  "website": "https://crosscut.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Mucker Capital",
+  "website": "https://mucker.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "TenOneTen Ventures",
+  "website": "https://tenoneten.net",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Wonder Ventures",
+  "website": "https://wonderventures.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Freestyle Capital",
+  "website": "https://freestyle.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Backstage Capital",
+  "website": "https://backstagecapital.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Harlem Capital",
+  "website": "https://harlem.capital",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Kapor Capital",
+  "website": "https://kaporcapital.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Cowboy Ventures",
+  "website": "https://cowboy.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Defy Partners",
+  "website": "https://defy.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "XYZ Venture Capital",
+  "website": "https://xyz.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Long Journey Ventures",
+  "website": "https://longjourney.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Weekend Fund",
+  "website": "https://weekend.fund",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Kindred Ventures",
+  "website": "https://kindredventures.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "NFX",
+  "website": "https://nfx.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Lowercase Capital",
+  "website": "https://lowercasecapital.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Collaborative Fund",
+  "website": "https://collaborativefund.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Draper Associates",
+  "website": "https://draper.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Tribe Capital",
+  "website": "https://tribecap.co",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Alchemist Accelerator",
+  "website": "https://alchemistaccelerator.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Work-Bench",
+  "website": "https://work-bench.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Primary Venture Partners",
+  "website": "https://primary.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Bowery Capital",
+  "website": "https://bowerycap.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Unusual Ventures",
+  "website": "https://unusual.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Bloomberg Beta",
+  "website": "https://bloombergbeta.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Pace Capital",
+  "website": "https://pacecapital.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Village Global",
+  "website": "https://villageglobal.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Elevate Ventures",
+  "website": "https://elevateventures.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Techstars Ventures",
+  "website": "https://techstars.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Character",
+  "website": "https://character.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Boldstart Ventures",
+  "website": "https://boldstart.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Notation Capital",
+  "website": "https://notation.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Version One Ventures",
+  "website": "https://versionone.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Hack VC",
+  "website": "https://hack.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Shrug Capital",
+  "website": "https://shrug.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Everywhere Ventures",
+  "website": "https://everywhere.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "2048 Ventures",
+  "website": "https://2048.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Chapter One",
+  "website": "https://chapterone.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Moxxie Ventures",
+  "website": "https://moxxie.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Necessary Ventures",
+  "website": "https://necessary.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Root Ventures",
+  "website": "https://root.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Lux Capital",
+  "website": "https://luxcapital.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Bling Capital",
+  "website": "https://blingcap.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Night Capital",
+  "website": "https://nightcapital.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Expa",
+  "website": "https://expa.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Day One Ventures",
+  "website": "https://dayoneventures.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Ground Up Ventures",
+  "website": "https://groundup.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Garage Capital",
+  "website": "https://garage.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Wischoff Ventures",
+  "website": "https://wischoff.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Rough Draft Ventures",
+  "website": "https://roughdraft.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Dorm Room Fund",
+  "website": "https://dormroomfund.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Pear VC",
+  "website": "https://pear.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Leadout Capital",
+  "website": "https://leadout.vc",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Gradient Ventures",
+  "website": "https://gradient.com",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Script Capital",
+  "website": "https://script.capital",
+  "country": "USA",
+  "type": "vc",
+  "stage": "seed"
+ },
+ {
+  "firm": "Bessemer Venture Partners",
+  "website": "https://bvp.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Lightspeed Venture Partners",
+  "website": "https://lsvp.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "General Catalyst",
+  "website": "https://generalcatalyst.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Kleiner Perkins",
+  "website": "https://kleinerperkins.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Redpoint Ventures",
+  "website": "https://redpoint.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Battery Ventures",
+  "website": "https://battery.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Insight Partners",
+  "website": "https://insightpartners.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Coatue",
+  "website": "https://coatue.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Thrive Capital",
+  "website": "https://thrivecap.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Spark Capital",
+  "website": "https://sparkcapital.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "CRV",
+  "website": "https://crv.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Matrix",
+  "website": "https://matrix.vc",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Emergence Capital",
+  "website": "https://emcap.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Sapphire Ventures",
+  "website": "https://sapphireventures.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "IVP",
+  "website": "https://ivp.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Mayfield",
+  "website": "https://mayfield.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Menlo Ventures",
+  "website": "https://menlovc.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Norwest Venture Partners",
+  "website": "https://nvp.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Canaan Partners",
+  "website": "https://canaan.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Foundry",
+  "website": "https://foundry.vc",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Upfront Ventures",
+  "website": "https://upfront.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Crosslink Capital",
+  "website": "https://crosslinkcapital.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "DCM",
+  "website": "https://dcm.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Social Capital",
+  "website": "https://socialcapital.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "8VC",
+  "website": "https://8vc.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Craft Ventures",
+  "website": "https://craftventures.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Ribbit Capital",
+  "website": "https://ribbitcap.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "QED Investors",
+  "website": "https://qedinvestors.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Bain Capital Ventures",
+  "website": "https://baincapitalventures.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Obvious Ventures",
+  "website": "https://obvious.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Forerunner Ventures",
+  "website": "https://forerunnerventures.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Maveron",
+  "website": "https://maveron.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Greycroft",
+  "website": "https://greycroft.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "RRE Ventures",
+  "website": "https://rre.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Felicis",
+  "website": "https://felicis.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Wing Venture Capital",
+  "website": "https://wing.vc",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "SignalFire",
+  "website": "https://signalfire.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Shasta Ventures",
+  "website": "https://shastaventures.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Trinity Ventures",
+  "website": "https://trinityventures.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Threshold Ventures",
+  "website": "https://threshold.vc",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Notable Capital",
+  "website": "https://notablecap.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "FirstMark",
+  "website": "https://firstmark.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Union Square Ventures",
+  "website": "https://usv.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "True Ventures",
+  "website": "https://trueventures.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Andreessen Horowitz crypto",
+  "website": "https://a16zcrypto.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "General Atlantic",
+  "website": "https://generalatlantic.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Tiger Global",
+  "website": "https://tigerglobal.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "DST Global",
+  "website": "https://dst.global",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "SoftBank Vision Fund",
+  "website": "https://visionfund.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Index Ventures",
+  "website": "https://indexventures.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Benchmark",
+  "website": "https://benchmark.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Accel-KKR",
+  "website": "https://accel-kkr.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Scale Venture Partners",
+  "website": "https://scalevp.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "OpenView",
+  "website": "https://openviewpartners.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Point72 Ventures",
+  "website": "https://p72.vc",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Tusk Ventures",
+  "website": "https://tusk.vc",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Javelin Venture Partners",
+  "website": "https://javelinvp.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Founders Circle Capital",
+  "website": "https://founderscircle.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Khosla Ventures",
+  "website": "https://khoslaventures.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Valor Equity Partners",
+  "website": "https://valorep.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Atomic",
+  "website": "https://atomic.vc",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Fifth Wall",
+  "website": "https://fifthwall.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Brick & Mortar Ventures",
+  "website": "https://bnmvc.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Construct Capital",
+  "website": "https://construct.vc",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Costanoa Ventures",
+  "website": "https://costanoa.vc",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Fika Ventures",
+  "website": "https://fika.vc",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Inspired Capital",
+  "website": "https://inspiredcapital.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Two Sigma Ventures",
+  "website": "https://twosigmaventures.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Bedrock Capital",
+  "website": "https://bedrockcap.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Elad Gil",
+  "website": "https://eladgil.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Greenoaks",
+  "website": "https://greenoaks.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Founders Fund",
+  "website": "https://foundersfund.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Altimeter",
+  "website": "https://altimeter.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "D1 Capital",
+  "website": "https://d1lp.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Paradigm",
+  "website": "https://paradigm.xyz",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Multicoin Capital",
+  "website": "https://multicoin.capital",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Polychain Capital",
+  "website": "https://polychain.capital",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Pantera Capital",
+  "website": "https://panteracapital.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Electric Capital",
+  "website": "https://electriccapital.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Dragonfly",
+  "website": "https://dragonfly.xyz",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Framework Ventures",
+  "website": "https://framework.ventures",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Placeholder",
+  "website": "https://placeholder.vc",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Variant",
+  "website": "https://variant.fund",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Mechanism Capital",
+  "website": "https://mechanism.capital",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Digital Currency Group",
+  "website": "https://dcg.co",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "CoinFund",
+  "website": "https://coinfund.io",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Blockchain Capital",
+  "website": "https://blockchain.capital",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Galaxy Ventures",
+  "website": "https://galaxy.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Jump Crypto",
+  "website": "https://jumpcrypto.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Robot Ventures",
+  "website": "https://robvc.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Nascent",
+  "website": "https://nascent.xyz",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Standard Crypto",
+  "website": "https://standardcrypto.vc",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Haun Ventures",
+  "website": "https://haun.co",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Shima Capital",
+  "website": "https://shima.capital",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Castle Island Ventures",
+  "website": "https://castleisland.vc",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Archetype",
+  "website": "https://archetype.fund",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "1confirmation",
+  "website": "https://1confirmation.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Bain Capital Crypto",
+  "website": "https://baincapitalcrypto.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Lattice Capital",
+  "website": "https://lattice.fund",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "North Island Ventures",
+  "website": "https://northisland.ventures",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Volt Capital",
+  "website": "https://volt.capital",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Spartan Group",
+  "website": "https://spartangroup.io",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "Sino Global Capital",
+  "website": "https://sinoglobalcapital.com",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "DeFiance Capital",
+  "website": "https://defiance.capital",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "Hashkey Capital",
+  "website": "https://hashkey.capital",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "Animoca Brands",
+  "website": "https://animocabrands.com",
+  "country": "HKG",
+  "type": "vc"
+ },
+ {
+  "firm": "Kenetic Capital",
+  "website": "https://kenetic.capital",
+  "country": "HKG",
+  "type": "vc"
+ },
+ {
+  "firm": "Fenbushi Capital",
+  "website": "https://fenbushi.vc",
+  "country": "HKG",
+  "type": "vc"
+ },
+ {
+  "firm": "Hashed",
+  "website": "https://hashed.com",
+  "country": "KOR",
+  "type": "vc"
+ },
+ {
+  "firm": "Outlier Ventures",
+  "website": "https://outlierventures.io",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "1kx",
+  "website": "https://1kx.network",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "Lowercarbon Capital",
+  "website": "https://lowercarboncapital.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Congruent Ventures",
+  "website": "https://congruentvc.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Prime Movers Lab",
+  "website": "https://primemoverslab.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Flagship Pioneering",
+  "website": "https://flagshippioneering.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "ARCH Venture Partners",
+  "website": "https://archventure.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Third Rock Ventures",
+  "website": "https://thirdrock.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Atlas Venture",
+  "website": "https://atlasventure.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Polaris Partners",
+  "website": "https://polarispartners.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "5AM Ventures",
+  "website": "https://5amventures.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Breakthrough Energy Ventures",
+  "website": "https://breakthroughenergy.org",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "DCVC",
+  "website": "https://dcvc.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Energy Impact Partners",
+  "website": "https://energyimpactpartners.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Clean Energy Ventures",
+  "website": "https://cleanenergyventures.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Khosla Impact",
+  "website": "https://khoslaimpact.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "MP Healthcare Venture Management",
+  "website": "https://mphealthcare.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Section 32",
+  "website": "https://section32.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Playground Global",
+  "website": "https://playground.global",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Eclipse Ventures",
+  "website": "https://eclipse.vc",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "Lockheed Martin Ventures",
+  "website": "https://lockheedmartin.com",
+  "country": "USA",
+  "type": "vc"
+ },
+ {
+  "firm": "LocalGlobe",
+  "website": "https://localglobe.vc",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Balderton Capital",
+  "website": "https://balderton.com",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Atomico",
+  "website": "https://atomico.com",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Notion Capital",
+  "website": "https://notion.vc",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Octopus Ventures",
+  "website": "https://octopusventures.com",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "MMC Ventures",
+  "website": "https://mmc.vc",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Passion Capital",
+  "website": "https://passioncapital.com",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Firstminute Capital",
+  "website": "https://firstminute.capital",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Hoxton Ventures",
+  "website": "https://hoxtonventures.com",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Episode 1",
+  "website": "https://episode1.com",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Connect Ventures",
+  "website": "https://connectventures.co",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Playfair Capital",
+  "website": "https://playfair.vc",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Ada Ventures",
+  "website": "https://adaventures.com",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Concept Ventures",
+  "website": "https://conceptventures.vc",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Forward Partners",
+  "website": "https://forwardpartners.com",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Molten Ventures",
+  "website": "https://moltenventures.com",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Kindred Capital",
+  "website": "https://kindredcapital.vc",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Augmentum Fintech",
+  "website": "https://augmentum.vc",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Eight Roads",
+  "website": "https://eightroads.com",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Accel London",
+  "website": "https://accel.com",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Begin Capital",
+  "website": "https://begin.vc",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Stride.VC",
+  "website": "https://stride.vc",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Ascension",
+  "website": "https://ascensionventures.com",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Fuel Ventures",
+  "website": "https://fuelventures.com",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Mercia",
+  "website": "https://mercia.co.uk",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Cherry Ventures",
+  "website": "https://cherry.vc",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "Project A",
+  "website": "https://project-a.com",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "Earlybird",
+  "website": "https://earlybird.com",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "HV Capital",
+  "website": "https://hvcapital.com",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "Fly Ventures",
+  "website": "https://fly.vc",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "La Famiglia",
+  "website": "https://lafamiglia.vc",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "Picus Capital",
+  "website": "https://picuscap.com",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "Global Founders Capital",
+  "website": "https://globalfounders.vc",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "Point Nine",
+  "website": "https://pointnine.com",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "Visionaries Club",
+  "website": "https://visionaries.vc",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "Redalpine",
+  "website": "https://redalpine.com",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "468 Capital",
+  "website": "https://468cap.com",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "btov Partners",
+  "website": "https://btov.vc",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "Atlantic Labs",
+  "website": "https://atlanticlabs.de",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "Rocket Internet",
+  "website": "https://rocket-internet.com",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "Speedinvest",
+  "website": "https://speedinvest.com",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "UVC Partners",
+  "website": "https://uvcpartners.com",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "Capnamic",
+  "website": "https://capnamic.de",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "Vorwerk Ventures",
+  "website": "https://vorwerk-ventures.com",
+  "country": "DEU",
+  "type": "vc"
+ },
+ {
+  "firm": "Creandum",
+  "website": "https://creandum.com",
+  "country": "SWE",
+  "type": "vc"
+ },
+ {
+  "firm": "Northzone",
+  "website": "https://northzone.com",
+  "country": "SWE",
+  "type": "vc"
+ },
+ {
+  "firm": "EQT Ventures",
+  "website": "https://eqtventures.com",
+  "country": "SWE",
+  "type": "vc"
+ },
+ {
+  "firm": "Inventure",
+  "website": "https://inventure.fi",
+  "country": "SWE",
+  "type": "vc"
+ },
+ {
+  "firm": "Partech",
+  "website": "https://partechpartners.com",
+  "country": "FRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Daphni",
+  "website": "https://daphni.com",
+  "country": "FRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Elaia",
+  "website": "https://elaia.com",
+  "country": "FRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Frst",
+  "website": "https://frst.vc",
+  "country": "FRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Hexa",
+  "website": "https://hexa.com",
+  "country": "FRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Kima Ventures",
+  "website": "https://kimaventures.com",
+  "country": "FRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Serena",
+  "website": "https://serena.vc",
+  "country": "FRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Alven",
+  "website": "https://alven.co",
+  "country": "FRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Breega",
+  "website": "https://breega.com",
+  "country": "FRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Eurazeo",
+  "website": "https://eurazeo.com",
+  "country": "FRA",
+  "type": "vc"
+ },
+ {
+  "firm": "ISAI",
+  "website": "https://isai.vc",
+  "country": "FRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Ventech",
+  "website": "https://ventechvc.com",
+  "country": "FRA",
+  "type": "vc"
+ },
+ {
+  "firm": "XAnge",
+  "website": "https://xange.vc",
+  "country": "FRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Newfund",
+  "website": "https://newfundcap.com",
+  "country": "FRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Side Capital",
+  "website": "https://sidecapital.vc",
+  "country": "FRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Peak Capital",
+  "website": "https://peak.capital",
+  "country": "NLD",
+  "type": "vc"
+ },
+ {
+  "firm": "Prime Ventures",
+  "website": "https://primeventures.com",
+  "country": "NLD",
+  "type": "vc"
+ },
+ {
+  "firm": "Endeit Capital",
+  "website": "https://endeit.com",
+  "country": "NLD",
+  "type": "vc"
+ },
+ {
+  "firm": "Seaya",
+  "website": "https://seaya.vc",
+  "country": "ESP",
+  "type": "vc"
+ },
+ {
+  "firm": "Kibo Ventures",
+  "website": "https://kiboventures.com",
+  "country": "ESP",
+  "type": "vc"
+ },
+ {
+  "firm": "JME Ventures",
+  "website": "https://jme.vc",
+  "country": "ESP",
+  "type": "vc"
+ },
+ {
+  "firm": "All Iron Ventures",
+  "website": "https://alliron.vc",
+  "country": "ESP",
+  "type": "vc"
+ },
+ {
+  "firm": "K Fund",
+  "website": "https://kfund.vc",
+  "country": "ESP",
+  "type": "vc"
+ },
+ {
+  "firm": "Lakestar",
+  "website": "https://lakestar.com",
+  "country": "CHE",
+  "type": "vc"
+ },
+ {
+  "firm": "Change Ventures",
+  "website": "https://changeventures.com",
+  "country": "EST",
+  "type": "vc"
+ },
+ {
+  "firm": "Seed Capital",
+  "website": "https://seedcapital.dk",
+  "country": "DNK",
+  "type": "vc"
+ },
+ {
+  "firm": "Maki.vc",
+  "website": "https://maki.vc",
+  "country": "FIN",
+  "type": "vc"
+ },
+ {
+  "firm": "P101",
+  "website": "https://p101.it",
+  "country": "ITA",
+  "type": "vc"
+ },
+ {
+  "firm": "Inovo Venture Partners",
+  "website": "https://inovo.vc",
+  "country": "POL",
+  "type": "vc"
+ },
+ {
+  "firm": "Peak XV Partners",
+  "website": "https://peakxv.com",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Blume Ventures",
+  "website": "https://blume.vc",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Kalaari Capital",
+  "website": "https://kalaari.com",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Nexus Venture Partners",
+  "website": "https://nexusvp.com",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Elevation Capital",
+  "website": "https://elevationcapital.com",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Z47",
+  "website": "https://z47.com",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Chiratae Ventures",
+  "website": "https://chiratae.com",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Better Capital",
+  "website": "https://bettercapital.vc",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "100X.VC",
+  "website": "https://100x.vc",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Stellaris Venture Partners",
+  "website": "https://stellarisvp.com",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "3one4 Capital",
+  "website": "https://3one4capital.com",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "India Quotient",
+  "website": "https://indiaquotient.in",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Antler India",
+  "website": "https://antler.co",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Venture Highway",
+  "website": "https://venturehighway.vc",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Fireside Ventures",
+  "website": "https://firesideventures.in",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Prime Venture Partners",
+  "website": "https://primevp.in",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Speciale Invest",
+  "website": "https://specialeinvest.com",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Inflection Point Ventures",
+  "website": "https://ipventures.in",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Titan Capital",
+  "website": "https://titancapital.vc",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Whiteboard Capital",
+  "website": "https://whiteboardcapital.in",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "WEH Ventures",
+  "website": "https://weh.vc",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Arkam Ventures",
+  "website": "https://arkamventures.com",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "A91 Partners",
+  "website": "https://a91partners.com",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Lightbox",
+  "website": "https://lightbox.vc",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Orios Venture Partners",
+  "website": "https://oriosvp.com",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Unitus Ventures",
+  "website": "https://unitusventures.com",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "Info Edge Ventures",
+  "website": "https://infoedgeventures.in",
+  "country": "IND",
+  "type": "vc"
+ },
+ {
+  "firm": "East Ventures",
+  "website": "https://east.vc",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "Golden Gate Ventures",
+  "website": "https://goldengate.vc",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "Jungle Ventures",
+  "website": "https://jungle.vc",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "Monk's Hill Ventures",
+  "website": "https://monkshill.com",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "Wavemaker Partners",
+  "website": "https://wavemaker.vc",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "Vertex Ventures SEA",
+  "website": "https://vertexventures.sg",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "Openspace Ventures",
+  "website": "https://openspace.vc",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "Insignia Ventures",
+  "website": "https://insignia.vc",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "Iterative",
+  "website": "https://iterative.vc",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "Saison Capital",
+  "website": "https://saison.vc",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "Beenext",
+  "website": "https://beenext.com",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "Cocoon Capital",
+  "website": "https://cocooncap.com",
+  "country": "SGP",
+  "type": "vc"
+ },
+ {
+  "firm": "AC Ventures",
+  "website": "https://acv.vc",
+  "country": "IDN",
+  "type": "vc"
+ },
+ {
+  "firm": "Alpha JWC Ventures",
+  "website": "https://alphajwc.com",
+  "country": "IDN",
+  "type": "vc"
+ },
+ {
+  "firm": "Intudo Ventures",
+  "website": "https://intudo.com",
+  "country": "IDN",
+  "type": "vc"
+ },
+ {
+  "firm": "AppWorks",
+  "website": "https://appworks.tw",
+  "country": "TWN",
+  "type": "accelerator"
+ },
+ {
+  "firm": "Global Brain",
+  "website": "https://globalbrains.com",
+  "country": "JPN",
+  "type": "vc"
+ },
+ {
+  "firm": "Coral Capital",
+  "website": "https://coralcap.co",
+  "country": "JPN",
+  "type": "vc"
+ },
+ {
+  "firm": "Incubate Fund",
+  "website": "https://incubatefund.com",
+  "country": "JPN",
+  "type": "vc"
+ },
+ {
+  "firm": "HongShan",
+  "website": "https://hongshan.com",
+  "country": "CHN",
+  "type": "vc"
+ },
+ {
+  "firm": "Qiming Venture Partners",
+  "website": "https://qimingvc.com",
+  "country": "CHN",
+  "type": "vc"
+ },
+ {
+  "firm": "Matrix Partners China",
+  "website": "https://matrixpartners.com.cn",
+  "country": "CHN",
+  "type": "vc"
+ },
+ {
+  "firm": "ZhenFund",
+  "website": "https://zhenfund.com",
+  "country": "CHN",
+  "type": "vc"
+ },
+ {
+  "firm": "Square Peg",
+  "website": "https://squarepeg.vc",
+  "country": "AUS",
+  "type": "vc"
+ },
+ {
+  "firm": "Blackbird",
+  "website": "https://blackbird.vc",
+  "country": "AUS",
+  "type": "vc"
+ },
+ {
+  "firm": "AirTree",
+  "website": "https://airtree.vc",
+  "country": "AUS",
+  "type": "vc"
+ },
+ {
+  "firm": "Folklore Ventures",
+  "website": "https://folklore.vc",
+  "country": "AUS",
+  "type": "vc"
+ },
+ {
+  "firm": "Primer Sazze",
+  "website": "https://primersazze.com",
+  "country": "KOR",
+  "type": "vc"
+ },
+ {
+  "firm": "TLcom Capital",
+  "website": "https://tlcomcapital.com",
+  "country": "GBR",
+  "type": "vc"
+ },
+ {
+  "firm": "Future Africa",
+  "website": "https://future.africa",
+  "country": "NGA",
+  "type": "vc"
+ },
+ {
+  "firm": "LoftyInc Capital",
+  "website": "https://loftyinc.vc",
+  "country": "NGA",
+  "type": "vc"
+ },
+ {
+  "firm": "Ventures Platform",
+  "website": "https://venturesplatform.com",
+  "country": "NGA",
+  "type": "vc"
+ },
+ {
+  "firm": "Knife Capital",
+  "website": "https://knifecap.com",
+  "country": "ZAF",
+  "type": "vc"
+ },
+ {
+  "firm": "Launch Africa",
+  "website": "https://launchafrica.vc",
+  "country": "MUS",
+  "type": "vc"
+ },
+ {
+  "firm": "Novastar Ventures",
+  "website": "https://novastarventures.com",
+  "country": "KEN",
+  "type": "vc"
+ },
+ {
+  "firm": "monashees",
+  "website": "https://monashees.com",
+  "country": "BRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Canary",
+  "website": "https://canary.com.br",
+  "country": "BRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Valor Capital Group",
+  "website": "https://valorcapitalgroup.com",
+  "country": "BRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Kaszek",
+  "website": "https://kaszek.com",
+  "country": "BRA",
+  "type": "vc"
+ },
+ {
+  "firm": "Astella",
+  "website": "https://astella.com.br",
+  "country": "BRA",
+  "type": "vc"
+ },
+ {
+  "firm": "ALLVP",
+  "website": "https://allvp.vc",
+  "country": "MEX",
+  "type": "vc"
+ },
+ {
+  "firm": "BECO Capital",
+  "website": "https://becocapital.com",
+  "country": "ARE",
+  "type": "vc"
+ },
+ {
+  "firm": "Global Ventures",
+  "website": "https://global.vc",
+  "country": "ARE",
+  "type": "vc"
+ },
+ {
+  "firm": "Shorooq Partners",
+  "website": "https://shorooq.com",
+  "country": "ARE",
+  "type": "vc"
+ },
+ {
+  "firm": "STV",
+  "website": "https://stv.vc",
+  "country": "SAU",
+  "type": "vc"
+ },
+ {
+  "firm": "Pitango",
+  "website": "https://pitango.com",
+  "country": "ISR",
+  "type": "vc"
+ },
+ {
+  "firm": "TLV Partners",
+  "website": "https://tlv.partners",
+  "country": "ISR",
+  "type": "vc"
+ },
+ {
+  "firm": "Aleph",
+  "website": "https://aleph.vc",
+  "country": "ISR",
+  "type": "vc"
+ },
+ {
+  "firm": "Viola Ventures",
+  "website": "https://viola-group.com",
+  "country": "ISR",
+  "type": "vc"
+ },
+ {
+  "firm": "Team8",
+  "website": "https://team8.vc",
+  "country": "ISR",
+  "type": "vc"
+ },
+ {
+  "firm": "Glilot Capital",
+  "website": "https://glilotcapital.com",
+  "country": "ISR",
+  "type": "vc"
+ },
+ {
+  "firm": "YL Ventures",
+  "website": "https://ylventures.com",
+  "country": "ISR",
+  "type": "vc"
+ },
+ {
+  "firm": "Grove Ventures",
+  "website": "https://grove.vc",
+  "country": "ISR",
+  "type": "vc"
+ },
+ {
+  "firm": "Entree Capital",
+  "website": "https://entreecap.com",
+  "country": "ISR",
+  "type": "vc"
+ },
+ {
+  "firm": "F2 Venture Capital",
+  "website": "https://f2vc.com",
+  "country": "ISR",
+  "type": "vc"
+ },
+ {
+  "firm": "Vertex Ventures Israel",
+  "website": "https://vertexventures.co.il",
+  "country": "ISR",
+  "type": "vc"
+ },
+ {
+  "firm": "OurCrowd",
+  "website": "https://ourcrowd.com",
+  "country": "ISR",
+  "type": "vc"
+ },
+ {
+  "firm": "Techstars",
+  "website": "https://techstars.com",
+  "country": "USA",
+  "type": "accelerator",
+  "stage": "seed",
+  "portfolio": [
+   "https://www.techstars.com/portfolio"
+  ]
+ },
+ {
+  "firm": "MassChallenge",
+  "website": "https://masschallenge.org",
+  "country": "USA",
+  "type": "accelerator",
+  "stage": "seed"
+ },
+ {
+  "firm": "Capital Factory",
+  "website": "https://capitalfactory.com",
+  "country": "USA",
+  "type": "accelerator",
+  "stage": "seed"
+ },
+ {
+  "firm": "Gener8tor",
+  "website": "https://gener8tor.com",
+  "country": "USA",
+  "type": "accelerator",
+  "stage": "seed"
+ },
+ {
+  "firm": "SOSV",
+  "website": "https://sosv.com",
+  "country": "USA",
+  "type": "accelerator",
+  "stage": "seed"
+ },
+ {
+  "firm": "HAX",
+  "website": "https://hax.co",
+  "country": "USA",
+  "type": "accelerator",
+  "stage": "seed"
+ },
+ {
+  "firm": "IndieBio",
+  "website": "https://indiebio.co",
+  "country": "USA",
+  "type": "accelerator",
+  "stage": "seed"
+ },
+ {
+  "firm": "Y Combinator",
+  "website": "https://ycombinator.com",
+  "country": "USA",
+  "type": "accelerator",
+  "stage": "seed"
+ }
+]

@@ -1,0 +1,17 @@
+# Downloaded source data and build outputs (rebuild with `python -m vcgraph all`)
+data/*
+!data/curated/
+site/data/
+*.part
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+
+# Graphify artifacts stay local
+graphify-out/
+.graphifyignore
+
+# Browser test artifacts
+.playwright-mcp/

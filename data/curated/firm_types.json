@@ -1,0 +1,20 @@
+{
+  "_comment": "Firm name -> type, overriding the heuristics in vcgraph/classify.py. Add an entry only when the investor's nature is certain.",
+  "ATDC": "accelerator",
+  "CIT GAP Funds": "government",
+  "Cyberport Hong Kong": "government",
+  "Ann Arbor SPARK": "government",
+  "NDRC": "accelerator",
+  "The Brandery": "accelerator",
+  "UpWest Labs": "accelerator",
+  "MaRS Investment Accelerator Fund": "government",
+  "High-Tech Gruenderfonds": "government",
+  "Enterprise Ireland": "government",
+  "Innovation Works": "accelerator",
+  "Ben Franklin Technology Partners": "government",
+  "Startup Chile": "government",
+  "Start-Up Chile": "government",
+  "Wayra": "accelerator",
+  "SV Angel": "vc",
+  "Kima Ventures": "vc"
+}
