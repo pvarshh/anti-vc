@@ -42,7 +42,6 @@ from __future__ import annotations
 import contextlib
 import datetime as dt
 import gzip
-import io
 import json
 import os
 import shutil
@@ -53,7 +52,6 @@ import tempfile
 import threading
 import time
 import traceback
-import unittest
 from pathlib import Path
 
 from .connectors import all_connectors
@@ -235,12 +233,15 @@ def _resolve() -> str:
 
 
 def _tests() -> str:
-    suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), top_level_dir=str(ROOT))
-    buf = io.StringIO()
-    res = unittest.TextTestRunner(stream=buf, verbosity=0).run(suite)
-    if not res.wasSuccessful():
-        raise RuntimeError(f"{len(res.failures)} failures, {len(res.errors)} errors:\n{buf.getvalue()[-1500:]}")
-    return f"{res.testsRun} tests passed"
+    # in a fresh interpreter: code edited during a long run is then tested as one version,
+    # not new tests against the modules this process loaded hours ago
+    r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+                       cwd=ROOT, capture_output=True, text=True, timeout=1800)
+    out = r.stderr.strip()
+    if r.returncode:
+        raise RuntimeError(out[-1500:])
+    ran = next((ln.split()[1] for ln in out.splitlines() if ln.startswith("Ran ")), "?")
+    return f"{ran} tests passed"
 
 
 def summary(doc: dict) -> dict:
