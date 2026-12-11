@@ -66,20 +66,23 @@ def fetch(refresh: bool = False) -> None:
     results = {} if refresh or not _RESULTS.exists() else json.loads(_RESULTS.read_text())
     # "v2": answered by DNS servers directly. Older "gone" came from the system resolver,
     # which says "no such name" when flooded, so each is asked again once.
+    # "v3": address records counted, not answers (an alias to nothing is no address);
+    # "ok" judged by v2, which counted aliases, is asked again once
     todo = sorted({d for d in _domains() if results.get(d, {}).get("status") in (None, "error")}
-                  | {d for d, r in results.items() if r.get("status") == "gone" and not r.get("v2")})
+                  | {d for d, r in results.items() if r.get("status") == "gone" and not r.get("v2")}
+                  | {d for d, r in results.items() if r.get("status") == "ok" and r.get("v2") and not r.get("v3")})
     today = time.strftime("%Y-%m-%d")
     print(f"  checking {len(todo)} domains ({len(results)} cached)", flush=True)
     with ThreadPoolExecutor(_WORKERS) as pool:
         for i, (d, st) in enumerate(zip(todo, pool.map(_check, todo)), 1):
-            results[d] = {"status": st, "checked": today, "v2": True}
+            results[d] = {"status": st, "checked": today, "v2": True, "v3": True}
             if i % 5000 == 0:
                 print(f"  {i}/{len(todo)}", flush=True)
     # A second look at every "gone" domain screens out transient failures.
     gone = [d for d, r in results.items() if r["status"] == "gone" and r.get("rechecked") != today]
     with ThreadPoolExecutor(_WORKERS) as pool:
         for d, st in zip(gone, pool.map(_check, gone)):
-            results[d] = {"status": st, "checked": today, "rechecked": today, "v2": True}
+            results[d] = {"status": st, "checked": today, "rechecked": today, "v2": True, "v3": True}
     _RESULTS.write_text(json.dumps(results, sort_keys=True))
 
 

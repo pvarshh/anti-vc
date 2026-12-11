@@ -65,14 +65,42 @@ def _ask(tid: int, pkt: bytes, server: str, timeout: float, tries: int) -> tuple
                         break
         except OSError:
             continue
-        flags = struct.unpack(">H", data[2:4])[0]
-        if flags & 0x0200:  # truncated: there was an answer too big for UDP
-            return 0, 1
-        rcode = flags & 0xF
+        try:
+            rcode, addrs = parse(data)
+        except (IndexError, struct.error):
+            continue
         if rcode in (0, 3):
-            return rcode, struct.unpack(">H", data[6:8])[0]
+            return rcode, addrs
         # SERVFAIL, REFUSED and the like say nothing about the domain
     return None
+
+
+def _skip_name(data: bytes, i: int) -> int:
+    while True:
+        n = data[i]
+        if n == 0:
+            return i + 1
+        if n & 0xC0 == 0xC0:  # compression pointer ends the name
+            return i + 2
+        i += 1 + n
+
+
+def parse(data: bytes) -> tuple[int, int]:
+    """(rcode, address records in the answer). Only A and AAAA count: an alias (CNAME)
+    to a name with no address leaves a site with nowhere to connect."""
+    flags, qd, an = struct.unpack(">HHH", data[2:8])
+    if flags & 0x0200:  # truncated: there was an answer too big for UDP
+        return 0, 1
+    i = 12
+    for _ in range(qd):
+        i = _skip_name(data, i) + 4
+    addrs = 0
+    for _ in range(an):
+        i = _skip_name(data, i)
+        rtype, _cls, _ttl, rdlen = struct.unpack(">HHIH", data[i:i + 10])
+        i += 10 + rdlen
+        addrs += rtype in (_A, _AAAA)
+    return flags & 0xF, addrs
 
 
 def _one(host: str, server: str) -> str:

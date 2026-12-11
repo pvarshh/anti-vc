@@ -162,3 +162,23 @@ class DnsPacketTests(unittest.TestCase):
         with mock.patch.object(dnscheck, "_ask", side_effect=lambda tid, pkt, server, t, n: answers[server]), \
              mock.patch.object(dnscheck, "nameservers", return_value=("10.0.0.1", "1.1.1.1")):
             self.assertEqual(dnscheck.status("half-live.com"), "ok")
+
+
+class DnsParseTests(unittest.TestCase):
+    def _reply(self, answers):
+        import struct
+        q = b"\x03www\x07example\x03com\x00" + struct.pack(">HH", 1, 1)
+        body = b""
+        for rtype, rdata in answers:
+            body += b"\xc0\x0c" + struct.pack(">HHIH", rtype, 1, 60, len(rdata)) + rdata
+        return struct.pack(">HHHHHH", 7, 0x8180, 1, len(answers), 0, 0) + q + body
+
+    def test_alias_without_address_is_no_address(self):
+        from vcgraph import dnscheck
+        cname = b"\x04gone\x07example\x03net\x00"
+        self.assertEqual(dnscheck.parse(self._reply([(5, cname)])), (0, 0))
+
+    def test_alias_with_address_counts(self):
+        from vcgraph import dnscheck
+        cname = b"\x04live\x07example\x03net\x00"
+        self.assertEqual(dnscheck.parse(self._reply([(5, cname), (1, bytes([93, 184, 216, 34]))])), (0, 1))
