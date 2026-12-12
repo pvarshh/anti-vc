@@ -217,7 +217,9 @@ def build(db_path: Path = DB_PATH, out: Path = OUT) -> dict:
     backers = defaultdict(set)
     for fid, cid in db.execute("SELECT DISTINCT firm_id, company_id FROM investment"):
         backers[cid].add(fid)
-    dead = [cid for cid, s in status.items() if s["reported"] == "closed" and company[cid]["total"]]
+    # only venture-backed companies: a dissolved conglomerate in Wikidata is no startup failure
+    dead = [cid for cid, s in status.items() if s["reported"] == "closed" and company[cid]["total"]
+            and any(f in f_index for f in backers[cid])]
     dead.sort(key=lambda c: -company[c]["total"])
     graveyard = [[co(cid), sorted((f_index[f] for f in backers[cid] if f in f_index))]
                  for cid in dead[:GRAVEYARD_SIZE]]

@@ -1,6 +1,7 @@
 [
   {
     "company": "FTX",
+    "domain": "ftx.com",
     "country": "BHS",
     "founded": 2019,
     "collapsed": 2022,
@@ -46,6 +47,7 @@
   },
   {
     "company": "WeWork",
+    "domain": "wework.com",
     "country": "USA",
     "founded": 2010,
     "collapsed": 2023,
@@ -93,6 +95,7 @@
   },
   {
     "company": "Theranos",
+    "domain": "theranos.com",
     "country": "USA",
     "founded": 2003,
     "collapsed": 2018,
@@ -125,6 +128,7 @@
   },
   {
     "company": "Quibi",
+    "domain": "quibi.com",
     "country": "USA",
     "founded": 2018,
     "collapsed": 2020,
@@ -172,6 +176,7 @@
   },
   {
     "company": "Juicero",
+    "domain": "juicero.com",
     "country": "USA",
     "founded": 2013,
     "collapsed": 2017,
@@ -200,6 +205,7 @@
   },
   {
     "company": "Northvolt",
+    "domain": "northvolt.com",
     "country": "SWE",
     "founded": 2015,
     "collapsed": 2024,
@@ -244,6 +250,7 @@
   },
   {
     "company": "Lilium",
+    "domain": "lilium.com",
     "country": "DEU",
     "founded": 2015,
     "collapsed": 2024,
@@ -279,6 +286,7 @@
   },
   {
     "company": "Volocopter",
+    "domain": "volocopter.com",
     "country": "DEU",
     "founded": 2011,
     "collapsed": 2024,
@@ -327,6 +335,7 @@
   },
   {
     "company": "Arrival",
+    "domain": "arrival.com",
     "country": "LUX",
     "founded": 2015,
     "collapsed": 2024,
@@ -358,6 +367,7 @@
   },
   {
     "company": "Babylon Health",
+    "domain": "babylonhealth.com",
     "country": "GBR",
     "founded": 2013,
     "collapsed": 2023,
@@ -389,6 +399,7 @@
   },
   {
     "company": "Byju's",
+    "domain": "byjus.com",
     "country": "IND",
     "founded": 2011,
     "collapsed": 2024,
@@ -437,6 +448,7 @@
   },
   {
     "company": "Builder.ai",
+    "domain": "builder.ai",
     "country": "GBR",
     "founded": 2016,
     "collapsed": 2025,
@@ -470,6 +482,7 @@
   },
   {
     "company": "Convoy",
+    "domain": "convoy.com",
     "country": "USA",
     "founded": null,
     "collapsed": 2023,
@@ -501,6 +514,7 @@
   },
   {
     "company": "Olive AI",
+    "domain": "oliveai.com",
     "country": "USA",
     "founded": 2012,
     "collapsed": 2023,
@@ -549,6 +563,7 @@
   },
   {
     "company": "Katerra",
+    "domain": "katerra.com",
     "country": "USA",
     "founded": 2015,
     "collapsed": 2021,
@@ -585,6 +600,7 @@
   },
   {
     "company": "Zume",
+    "domain": "zumepizza.com",
     "country": "USA",
     "founded": 2015,
     "collapsed": 2023,
@@ -609,6 +625,7 @@
   },
   {
     "company": "Greensill Capital",
+    "domain": "greensill.com",
     "country": "GBR",
     "founded": 2011,
     "collapsed": 2021,
@@ -632,6 +649,7 @@
   },
   {
     "company": "OneWeb",
+    "domain": "oneweb.world",
     "country": "GBR",
     "founded": 2012,
     "collapsed": 2020,
@@ -672,6 +690,7 @@
   },
   {
     "company": "Bird",
+    "domain": "bird.co",
     "country": "USA",
     "founded": 2017,
     "collapsed": 2023,
@@ -703,6 +722,7 @@
   },
   {
     "company": "Celsius Network",
+    "domain": "celsius.network",
     "country": "USA",
     "founded": 2017,
     "collapsed": 2022,
@@ -726,6 +746,7 @@
   },
   {
     "company": "Terraform Labs",
+    "domain": "terra.money",
     "country": "SGP",
     "founded": 2018,
     "collapsed": 2022,
@@ -757,6 +778,7 @@
   },
   {
     "company": "Luckin Coffee",
+    "domain": "luckincoffee.com",
     "country": "CHN",
     "founded": 2017,
     "collapsed": 2020,
@@ -784,6 +806,7 @@
   },
   {
     "company": "ofo",
+    "domain": "ofo.com",
     "country": "CHN",
     "founded": 2014,
     "collapsed": 2018,
@@ -827,6 +850,7 @@
   },
   {
     "company": "Gorillas",
+    "domain": "gorillas.io",
     "country": "DEU",
     "founded": 2020,
     "collapsed": 2022,
@@ -863,6 +887,7 @@
   },
   {
     "company": "Cazoo",
+    "domain": "cazoo.co.uk",
     "country": "GBR",
     "founded": 2018,
     "collapsed": 2024,
@@ -906,6 +931,7 @@
   },
   {
     "company": "VanMoof",
+    "domain": "vanmoof.com",
     "country": "NLD",
     "founded": 2009,
     "collapsed": 2023,
@@ -941,6 +967,7 @@
   },
   {
     "company": "Zilingo",
+    "domain": "zilingo.com",
     "country": "SGP",
     "founded": 2015,
     "collapsed": 2023,
@@ -972,6 +999,7 @@
   },
   {
     "company": "GoMechanic",
+    "domain": "gomechanic.in",
     "country": "IND",
     "founded": null,
     "collapsed": 2023,
@@ -1000,6 +1028,7 @@
   },
   {
     "company": "Humane",
+    "domain": "humane.com",
     "country": "USA",
     "founded": 2018,
     "collapsed": 2025,
@@ -1043,6 +1072,7 @@
   },
   {
     "company": "Argo AI",
+    "domain": "argo.ai",
     "country": "USA",
     "founded": 2016,
     "collapsed": 2022,
@@ -1095,6 +1125,7 @@
   },
   {
     "company": "IRL",
+    "domain": "irl.com",
     "country": "USA",
     "founded": null,
     "collapsed": 2023,
@@ -1131,6 +1162,7 @@
   },
   {
     "company": "Infarm",
+    "domain": "infarm.com",
     "country": "DEU",
     "founded": null,
     "collapsed": 2023,
@@ -1158,6 +1190,7 @@
   },
   {
     "company": "Bowery Farming",
+    "domain": "boweryfarming.com",
     "country": "USA",
     "founded": 2015,
     "collapsed": 2024,
@@ -1198,6 +1231,7 @@
   },
   {
     "company": "54gene",
+    "domain": "54gene.com",
     "country": "NGA",
     "founded": null,
     "collapsed": 2023,
@@ -1261,6 +1295,7 @@
   },
   {
     "company": "Copia Global",
+    "domain": "copiaglobal.com",
     "country": "KEN",
     "founded": 2013,
     "collapsed": 2024,
@@ -1308,6 +1343,7 @@
   },
   {
     "company": "Gro Intelligence",
+    "domain": "gro-intelligence.com",
     "country": "KEN",
     "founded": null,
     "collapsed": 2024,
@@ -1343,6 +1379,7 @@
   },
   {
     "company": "Frubana",
+    "domain": "frubana.com",
     "country": "COL",
     "founded": 2018,
     "collapsed": 2025,
@@ -1378,6 +1415,7 @@
   },
   {
     "company": "Hyperloop One",
+    "domain": "hyperloop-one.com",
     "country": "USA",
     "founded": 2014,
     "collapsed": 2023,
@@ -1425,6 +1463,7 @@
   },
   {
     "company": "Nikola",
+    "domain": "nikolamotor.com",
     "country": "USA",
     "founded": 2014,
     "collapsed": 2025,
@@ -1456,6 +1495,7 @@
   },
   {
     "company": "Zymergen",
+    "domain": "zymergen.com",
     "country": "USA",
     "founded": 2013,
     "collapsed": 2022,
@@ -1488,6 +1528,7 @@
   },
   {
     "company": "View",
+    "domain": "viewglass.com",
     "country": "USA",
     "founded": 2007,
     "collapsed": 2024,
@@ -1531,6 +1572,7 @@
   },
   {
     "company": "BlockFi",
+    "domain": "blockfi.com",
     "country": "USA",
     "founded": 2017,
     "collapsed": 2022,
@@ -1567,6 +1609,7 @@
   },
   {
     "company": "Cruise",
+    "domain": "getcruise.com",
     "country": "USA",
     "founded": 2013,
     "collapsed": 2024,
@@ -1594,6 +1637,7 @@
   },
   {
     "company": "eFishery",
+    "domain": "efishery.com",
     "country": "IDN",
     "founded": 2013,
     "collapsed": 2024,
@@ -1635,6 +1679,7 @@
   },
   {
     "company": "WM Motor",
+    "domain": "wm-motor.com",
     "country": "CHN",
     "founded": null,
     "collapsed": 2023,
@@ -1658,6 +1703,7 @@
   },
   {
     "company": "Dunzo",
+    "domain": "dunzo.com",
     "country": "IND",
     "founded": 2014,
     "collapsed": 2025,
@@ -1705,6 +1751,7 @@
   },
   {
     "company": "Airlift",
+    "domain": "airlifttech.com",
     "country": "PAK",
     "founded": null,
     "collapsed": 2022,
@@ -1736,6 +1783,7 @@
   },
   {
     "company": "Fast",
+    "domain": "fast.co",
     "country": "USA",
     "founded": 2019,
     "collapsed": 2022,

@@ -17,6 +17,7 @@ the latest "operating".
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import re
 import json
@@ -28,7 +29,7 @@ from typing import Any
 
 from .classify import classify
 from .connectors import all_connectors
-from .normalize import brands_agree, firm_stem, firm_strict_key, name_key
+from .normalize import brands_agree, display_name, domain, firm_stem, firm_strict_key, name_key
 from .records import ROOT, read_staging, staged_sources
 
 DB_PATH = ROOT / "data" / "vcgraph.sqlite"
@@ -93,9 +94,11 @@ social strategic private asia asian china chinese india indian europe european a
 atlantic nordic africa african latam latin first new next one alpha beta gamma delta omega""".split())
 
 
-def _dictionary() -> set[str] | None:
+@functools.cache
+def _dictionary() -> frozenset[str] | None:
     try:
-        return {w.strip().lower() for w in open("/usr/share/dict/words", encoding="utf-8", errors="ignore")}
+        with open("/usr/share/dict/words", encoding="utf-8", errors="ignore") as f:
+            return frozenset(w.strip().lower() for w in f)
     except OSError:
         return None
 
@@ -193,6 +196,52 @@ def _link_stems(uf: UnionFind, firms: dict[str, dict], portfolio: dict[str, set[
     return links
 
 
+def _homonyms(nodes: list[str], firms: dict[str, dict],
+              portfolio: dict[str, set[str]] | None = None) -> list[list[str]]:
+    """Split firms sharing a name into the different firms it names: records whose
+    country and website both differ are two firms ('Quest Ventures' of Phoenix,
+    qvsw.com, and of Singapore, questventures.com). One differing alone is often
+    the same firm recorded two ways, so that still merges, and so do records that
+    share portfolio companies (Gobi Partners moved from Shanghai to Kuala Lumpur)."""
+    def attrs(n):
+        r = firms[n]
+        d = (r.get("ids") or {}).get("domain") or domain(r.get("website"))
+        return r.get("country"), d
+    groups: list[tuple[list[str], set, set]] = []
+    for n in nodes:
+        c, d = attrs(n)
+        for g, cs, ds in groups:
+            if not (c and d and cs and ds and c not in cs and d not in ds):
+                g.append(n)
+                if c:
+                    cs.add(c)
+                if d:
+                    ds.add(d)
+                break
+        else:
+            groups.append(([n], {c} - {None, ""}, {d} - {None, ""}))
+    out = [g for g, _, _ in groups]
+    if portfolio and len(out) > 1:
+        held = [set().union(*(portfolio.get(n, set()) for n in g)) for g in out]
+        i = 0
+        while i < len(out):
+            j = i + 1
+            while j < len(out):
+                if len(held[i] & held[j]) >= SHARED_TO_MERGE:
+                    out[i] += out.pop(j)
+                    held[i] |= held.pop(j)
+                    j = i + 1
+                else:
+                    j += 1
+            i += 1
+    return out
+
+
+def _one_word(name: str, key: str, words: set[str] | None) -> bool:
+    """A single ordinary word, which many unrelated companies are called."""
+    return len(re.findall(r"[a-z0-9]+", name.lower())) < 2 and (words is None or key in words)
+
+
 def _link_name_only(uf: UnionFind, companies: dict[str, dict]) -> int:
     """Name alone, for distinctive names: joins a firm's portfolio-page record (a
     domain, no country) with a dataset's record of the same company that has no
@@ -206,7 +255,7 @@ def _link_name_only(uf: UnionFind, companies: dict[str, dict]) -> int:
         k = name_key(nm)
         if len(k) < 6:
             continue
-        if len(re.findall(r"[a-z0-9]+", nm.lower())) < 2 and (words is None or k in words):
+        if _one_word(nm, k, words):
             continue  # one ordinary word names many companies
         groups[k].append((r["source"], n))
     keep = {}
@@ -330,10 +379,16 @@ def build(db_path: Path = DB_PATH) -> dict[str, int]:
     # name + country fallback, only for clusters that have no domain yet
     has_domain = {cuf.find(n) for n, r in companies.items() if r.get("domain")}
     groups = defaultdict(list)
+    words = _dictionary()
     for n, r in companies.items():
         k = name_key(r["name"])
         if len(k) >= MIN_NAME_KEY and r.get("country"):
-            groups[(k, r["country"])].append((r["source"], n))
+            key = (k, r["country"])
+            # One ordinary word ("Olive") names many companies in a country: there
+            # the city must agree too, so Columbus's Olive stays apart from San Francisco's.
+            if _one_word(r["name"], k, words):
+                key += ((r.get("city") or "").strip().lower(),)
+            groups[key].append((r["source"], n))
     # Two different domained companies sharing a name make the name ambiguous.
     groups = {k: m for k, m in groups.items()
               if len({cuf.find(n) for _, n in m if cuf.find(n) in has_domain}) <= 1}
@@ -351,6 +406,7 @@ def build(db_path: Path = DB_PATH) -> dict[str, int]:
         recs = [companies[n] for n in nodes]
         a = _merge_attrs(recs, ("name", "domain", "country", "city", "category",
                                 "founded", "funding_total_usd"))
+        a["name"] = display_name([r.get("name") for r in sorted(recs, key=lambda r: -_priority(r["source"]))])
         company_rows.append((cid, a.get("name"), a.get("domain"), a.get("country"),
                              a.get("city"), a.get("category"), a.get("founded"),
                              a.get("funding_total_usd"),
@@ -385,13 +441,17 @@ def build(db_path: Path = DB_PATH) -> dict[str, int]:
         k = aliases.get(k, k)
         if len(k) >= MIN_NAME_KEY:
             by_name[k].append(n)
+    portfolio = _portfolios(sources, company_id)
     for nodes in by_name.values():
-        for other in nodes[1:]:
-            if fuf.find(nodes[0]) != fuf.find(other):
-                fuf.union(nodes[0], other)
-                stats["firm_links_name"] += 1
+        groups = _homonyms(nodes, firms, portfolio)
+        for group in groups:
+            for other in group[1:]:
+                if fuf.find(group[0]) != fuf.find(other):
+                    fuf.union(group[0], other)
+                    stats["firm_links_name"] += 1
+        stats["firm_homonyms_kept_apart"] += len(groups) - 1
 
-    stats["firm_links_stem"] = _link_stems(fuf, firms, _portfolios(sources, company_id))
+    stats["firm_links_stem"] = _link_stems(fuf, firms, portfolio)
 
     fclusters: dict[str, list[str]] = defaultdict(list)
     for n in firms:
@@ -425,10 +485,12 @@ def build(db_path: Path = DB_PATH) -> dict[str, int]:
         fid = firm_id[nodes[0]]
         recs = [firms[n] for n in nodes]
         a = _merge_attrs(recs, ("name", "country", "city", "website", "founded", "aum_usd"))
-        hints = [r.get("type_hint") for r in sorted(recs, key=lambda r: -_priority(r["source"]))]
+        a["name"] = display_name([r.get("name") for r in sorted(recs, key=lambda r: -_priority(r["source"]))],
+                                 firm=True)
+        hints = [(r["source"], r.get("type_hint")) for r in sorted(recs, key=lambda r: -_priority(r["source"]))]
         override = next((type_overrides[name_key(r["name"])] for r in recs
                          if name_key(r["name"]) in type_overrides), None)
-        ftype = override or classify(a["name"], [h for h in hints if h],
+        ftype = override or classify(a["name"], [h for h in hints if h[1]],
                                      round_mix.get(fid, Counter()))
         firm_rows.append((fid, a["name"], ftype, a.get("country"), a.get("city"),
                           a.get("website"), a.get("founded"), a.get("aum_usd"),

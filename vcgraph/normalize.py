@@ -168,3 +168,54 @@ def iso3(code: str | None) -> str | None:
     if len(c) == 3 and c.isalpha():
         return c
     return ISO2_TO_ISO3.get(c)
+
+
+# --- display names ------------------------------------------------------------
+
+_MOJIBAKE = re.compile("[ÃÂ][\u0080-¿]|â€")
+_LEGAL_TAIL_DISPLAY = re.compile(
+    r"(,?\s+(inc|incorporated|l\.?l\.?c|l\.?l\.?l?\.?p|l\.?p|ltd|limited|corp|corporation|gmbh|ag|"
+    r"s\.?a\.?s?|s\.?à\.? ?r\.?l|s\.?r\.?l|b\.?v|n\.?v|plc|pty|pte|oy|ab|a/s|k\.?k|pvt|private limited|"
+    r"co\.? ltd|company limited)\.?)+\s*$", re.I)
+_ROLE_TAIL = re.compile(r",?\s+(management( company| co\.?)?|managers?|advis[eo]rs?|gp( [ivx]+| \d+)?|"
+                        r"general partner)\s*$", re.I)
+
+
+def fix_mojibake(s: str) -> str:
+    """'CorporaciÃ³n' -> 'Corporación': UTF-8 text a source decoded as Latin-1."""
+    if not s or not _MOJIBAKE.search(s):
+        return s
+    for enc in ("cp1252", "latin-1"):
+        try:
+            return s.encode(enc).decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            continue
+    return s
+
+
+def _shouting(s: str) -> bool:
+    letters = [c for c in s if c.isalpha()]
+    return len(letters) >= 5 and all(c.isupper() for c in letters)
+
+
+def display_name(names: list[str | None], firm: bool = False) -> str | None:
+    """The name to show for a merged record. `names` are its sources' names in
+    priority order. Prefers one without a legal suffix and not in capitals, then
+    drops what is left of a legal tail: 'Knopp Biosciences LLC' -> 'Knopp
+    Biosciences'; for a firm also the filing entity's role, 'Acrew Capital
+    Management, L.P.' -> 'Acrew Capital' (only after a legal suffix, so 'Excel
+    Venture Management' stays)."""
+    cands = [" ".join(fix_mojibake(n).split()) for n in names if n and n.strip()]
+    if not cands:
+        return None
+    best = min(range(len(cands)), key=lambda i: (bool(_LEGAL_TAIL_DISPLAY.search(cands[i])),
+                                                 _shouting(cands[i]), i))
+    n = cands[best]
+    m = _LEGAL_TAIL_DISPLAY.search(n)
+    if m and m.start() >= 2:
+        n = n[:m.start()].rstrip(" ,")
+        if firm:
+            r = _ROLE_TAIL.search(n)
+            if r and r.start() >= 2:
+                n = n[:r.start()].rstrip(" ,")
+    return n

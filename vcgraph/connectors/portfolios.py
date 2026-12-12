@@ -96,8 +96,13 @@ simplecast.com transistor.fm feedburner.com eepurl.com convertkit.com microsoft.
 w3.org schema.org openvc.app signal.nfx.com techstars.com ycombinator.com
 creativecommons.org vc-mapping.com
 """.split())
-_BAD_NAME = re.compile(r"^((visit|view|go to|open|explore|see|read|learn)( the)?( more| site| website| page| company| profile)?|"
-                       r"website|site|more|link|go|details|homepage|[\W_]*)\W*$", re.I)
+_BAD_NAME = re.compile(r"^((visit|view|go to|open|explore|see|read|learn|click|discover|check)( the| their| our| it)?"
+                       r"( more| site| website| page| company| company site| profile| here| more here| out| portfolio| community)?(['’]s)?|"
+                       r"website|site|more|link|go|details|homepage|info|more info(rmation)?|know more|read more|"
+                       r"(website|text|page|web) ?link|link complete box|anchor icon|arrow( right| left)?|arrow_forward|"
+                       r"picture|image|photo|company|portfolio( company)?|client|industry|acquired by|shut ?down|"
+                       r"visitar( web| sitio| site)?|en savoir plus|lees meer|zur webseite|mehr erfahren|saiba mais|"
+                       r"conheça a startup|ver más|scopri di più|바로가기|홈페이지|进入官网|访问官网|官网|\d{4}|[\W_]*)\W*$", re.I)
 
 # card labels that sit inside the link: a stage, a status or a sector, not a name
 _LABEL = re.compile(r"^(pre-?seed|seed|series [a-h]\+?|growth|ipo|public|active|current|exited|exit|acquired|"
@@ -109,13 +114,14 @@ _LABEL = re.compile(r"^(pre-?seed|seed|series [a-h]\+?|growth|ipo|public|active|
 _SPAM_WORDS = re.compile(r"\b(casino|viagra|cialis|levitra|essays?|dissertation|replica|followers|payday|"
                          r"porn|escort|buy (cheap|now|online)|watch online|free download|"
                          r"togel|toto|judi|gacor|dominoqq|bandarq|sbobet|situs|slot online|poker online)\b", re.I)
+_SPAM_CJK = re.compile(r"竞猜|直播|博彩|彩票|赌|棋牌|投注|开户|娱乐城|买球")
 
 
 def spam_link(name: str, d: str) -> bool:
     """True for anchor text no portfolio page would use for a company: a spam offer, or a
     lowercase search phrase of several words that shares nothing with the link's domain."""
     name = (name or "").strip()
-    if _SPAM_WORDS.search(name):
+    if _SPAM_WORDS.search(name) or _SPAM_CJK.search(name):
         return True
     words = re.findall(r"\w+", name)
     if len(words) < 2 or name != name.lower():
@@ -135,6 +141,88 @@ def good_name(name: str, d: str) -> str:
     name = (name or "").strip()
     bad = not name or _LABEL.match(name) or _BAD_NAME.match(name) or _IMAGE_NAME.search(name)
     return domain_name(d) if bad else name
+
+
+def clean_names(names: dict[str, str], firm: str) -> dict[str, str]:
+    """Anchor text that labels three or more companies on one page is a button
+    ("Visit site", "바로가기"), and the firm's own name is its logo: name those
+    companies from their domains instead."""
+    count = Counter(n.casefold() for n in names.values())
+    fk = name_key(firm)
+    return {d: domain_name(d) if count[n.casefold()] >= 3 or (fk and name_key(n) == fk) else n
+            for d, n in names.items()}
+
+
+# A page of members, clients, partners or posts lists other organizations, not investments.
+_NOT_PORTFOLIO = re.compile(r"member|client|customer|sponsor|supporter|alumni|mentor|team|people|press|"
+                            r"news|blog|jobs|careers|events?\b", re.I)
+_NOT_PORTFOLIO_SOFT = re.compile(r"partner|network|ecosystem|communit|friends|brands|products|subsidiar|"
+                                 r"businesses", re.I)
+
+
+def portfolio_path(url: str) -> bool:
+    """Whether a page's path could be a portfolio: not a members, clients or news
+    page ('/member-companies'), and not a partners page unless it names companies
+    or investments ('/partner-companies' is a portfolio, '/partnerships' isn't)."""
+    path = urllib.parse.urlsplit(url[url.lower().find("http"):] if "http" in url.lower() else url).path
+    if _NOT_PORTFOLIO.search(path):
+        return False
+    return not _NOT_PORTFOLIO_SOFT.search(path) or bool(_PORTFOLIO_PATH.search(path))
+
+
+def page_host(url: str) -> str | None:
+    """Registrable host of a page key ('wayback:2023...:https://x.com/' included)."""
+    i = url.lower().find("http")
+    return registrable(urllib.parse.urlsplit(url[i:] if i >= 0 else url).hostname)
+
+
+MIN_KNOWN = 0.05       # share of a page's companies that other sources record a round in
+EXIT_MAX_SHARE = 0.65  # a page marking more of its companies exited than this marks them all
+EXIT_MIN_MARKS = 8
+
+
+def plausible_exits(exits: dict, listed: int) -> bool:
+    """A page that marks nearly every company 'Public' or 'Acquired' has a filter
+    or section label on every card, not one exit per company."""
+    return len(exits) < EXIT_MIN_MARKS or len(exits) <= EXIT_MAX_SHARE * listed
+
+
+def venture_domains() -> set[str]:
+    """Domains of companies other sources record a funding round in: the test of
+    whether a crawled page lists startups at all, rather than members, clients,
+    a corporation's own brands or a buyout firm's holdings."""
+    out: set[str] = set()
+    for src in staged_sources():
+        if src in (SOURCE, "dns_liveness", "websites", "curated"):
+            continue
+        dom = {}
+        for c in read_staging(src, "company"):
+            d = registrable(c.get("domain") or (c.get("ids") or {}).get("domain"))
+            if d:
+                dom[c["key"]] = d
+        for i in read_staging(src, "investment"):
+            d = dom.get(i.get("company_key"))
+            if d:
+                out.add(d)
+    return out
+
+
+def duplicate_sites(hosts: dict[str, set[str]], curated: set[str]) -> set[str]:
+    """Seeds whose portfolio pages sit on a host another seed's pages also use:
+    a firm that moved to a sister firm's site, or one site shared by several
+    funds. The page belongs to a curated seed, else to the seed whose own domain
+    hosts it; with no such owner, to none of them."""
+    by_host: dict[str, set[str]] = {}
+    for sd, hs in hosts.items():
+        for h in hs:
+            by_host.setdefault(h, set()).add(sd)
+    out = set()
+    for h, sds in by_host.items():
+        if len(sds) < 2:
+            continue
+        keep = (sds & curated) or ({h} & sds)
+        out |= sds - keep
+    return out
 
 
 _lock = threading.Lock()
@@ -1087,6 +1175,14 @@ def parse(refresh: bool = False) -> dict:
         if k and c.get("domain"):
             yc_names[k] = None if k in yc_names else c["domain"]  # ambiguous names match nothing
     today = dt.date.today().isoformat()
+    venture = venture_domains()
+    hosts: dict[str, set[str]] = {}
+    for p in sites_dir.glob("*.json"):
+        res = load_json(p)
+        urls = [*res.get("pages", {}), *(res.get("portfolio_urls") or [])]
+        hosts[res.get("site_seed") or p.stem] = {h for h in map(page_host, urls) if h}
+    dupes = duplicate_sites(hosts, {d for d, s in all_seeds.items() if s.get("curated")})
+    dropped: Counter = Counter()
     with StagingWriter(SOURCE) as w:
         written: set[str] = set()
         exited: set[str] = set()
@@ -1095,11 +1191,19 @@ def parse(refresh: bool = False) -> dict:
             seed_d = res.get("site_seed") or p.stem
             if seed_d not in all_seeds and _PROPERTY.search(res.get("firm") or ""):
                 continue  # crawled before property managers were left out
+            if seed_d in dupes:
+                dropped["another firm's page"] += 1
+                continue
             seed = all_seeds.get(seed_d) or {"firm": res["firm"], "domain": seed_d}
+            curated = bool(seed.get("curated"))
+            pages = {u: pg for u, pg in res.get("pages", {}).items() if curated or portfolio_path(u)}
+            if res.get("pages") and not pages:
+                dropped["members, clients or news page"] += 1
+                continue
             live: dict[str, str] = {}
             batch: dict[str, str] = {}
             exits: dict[str, tuple[str, str, str | None]] = {}  # domain -> (status, as of, page)
-            for page in res.get("pages", {}).values():
+            for page in pages.values():
                 if _PARK_HOSTS.intersection(page):
                     continue  # the firm's domain now sells domains: a list of them, not a portfolio
                 for d, name in list(page.items()):
@@ -1136,11 +1240,17 @@ def parse(refresh: bool = False) -> dict:
             # a removal only counts when today's page is a full listing, not a stub or a
             # JS shell that shows a fraction of what the archived copies did
             biggest = max((len(c) for c in caps.values()), default=0)
-            everything = {**names, **live}
+            everything = clean_names({**names, **live}, seed["firm"])
             if len(everything) < MIN_COMPANIES:
                 continue
-            if len(everything) > MAX_UNCURATED and not seed.get("curated"):
+            if len(everything) > MAX_UNCURATED and not curated:
                 continue  # thousands of links: a directory or a domain marketplace, not a portfolio
+            if not curated and sum(d in venture for d in everything) < MIN_KNOWN * len(everything):
+                dropped["no startups other sources know"] += 1
+                continue
+            if not plausible_exits(exits, len(everything)):
+                dropped["exit labels on every company, ignored"] += 1
+                exits = {}
             fk = seed_d
             ids = {"domain": seed_d, **(seed.get("ids") or {})}
             w.write({"kind": "firm", "key": fk, "name": seed["firm"],
@@ -1176,4 +1286,5 @@ def parse(refresh: bool = False) -> dict:
                          "date": str(year) if year else None,
                          "round_type": "seed" if seed.get("stage") == "seed" else None,
                          "round_key": "listed:then" if gone else "listed:archived" if archived else "listed:now"})
+        print("  pages left out: " + (", ".join(f"{n} {why}" for why, n in dropped.items()) or "none"), flush=True)
         return w.counts

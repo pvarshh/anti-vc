@@ -37,7 +37,9 @@ def parse() -> dict[str, int]:
         firms: dict[str, str] = {}
         for e in entries:
             key = name_key(e["company"]) or e["company"]
-            w.write({"kind": "company", "key": key, "name": e["company"],
+            dom = e.get("domain")
+            w.write({"kind": "company", "key": key, "name": e["company"], "domain": dom,
+                     "ids": {"domain": dom} if dom else {},
                      "country": e.get("country"), "founded": e.get("founded"),
                      "funding_total_usd": e.get("raised_usd")})
             year = e.get("collapsed")

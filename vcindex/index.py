@@ -143,6 +143,8 @@ def load_holdings(db: sqlite3.Connection) -> dict[str, list[Holding]]:
         "SELECT DISTINCT company_id FROM outcome WHERE source = 'websites' AND status = 'operating'")}
     tracked = company_trackers(db)
     pages = page_sources(db)
+    # a buyout or growth firm's page lists mature businesses, not startup bets
+    no_listings = {fid for (fid,) in db.execute("SELECT id FROM firm WHERE type = 'private_equity'")}
     first: dict[tuple[str, str], tuple] = {}
     page_now: set[tuple[str, str]] = set()
     page_then: set[tuple[str, str]] = set()
@@ -153,7 +155,7 @@ def load_holdings(db: sqlite3.Connection) -> dict[str, list[Holding]]:
         st = stage_of(rtype, rcode)
         # a public record of the round beats an archived listing beats today's listing
         archived = rkey in ("listed:archived", "listed:then")
-        prov = 2 if src in pages and not archived else 1 if src in pages else 0
+        prov = 2 if src in pages and (not archived or fid in no_listings) else 1 if src in pages else 0
         if src in pages:
             (page_then if rkey == "listed:then" else page_now).add((fid, cid))
         key = (prov, date or "9999", stage_rank.get(st, 9))

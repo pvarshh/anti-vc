@@ -13,7 +13,9 @@ ACCELERATOR_NAMES = re.compile(
     r"entrepreneur first|founder institute|rockstart|\bsosv\b|hax\b|indiebio|"
     r"chinaccelerator|alchemist|launchpad|\blabs?\b.*(seed|start)|startup ?(school|lab)|"
     r"masschallenge|antler\b|venture ?lab|bootcamp|nxtp labs|parallel18|startup sauna|"
-    r"\bfounders? ?(fund|space)?\s*program", re.I)
+    r"\bfounders? ?(fund|space)?\s*program|healthbox|blueprint health|imagine k12|founderfuel|launchhouse|"
+    r"gamefounders|bizdom|jfdi|betaspring|jumpstart foundry|boomstartup|ark challenge|afsquare|"
+    r"startup wise guys|capital factory|brandery|surge ventures program|zeroth", re.I)
 ANGEL_GROUP_NAMES = re.compile(
     r"\bangels\b|angel (network|group|club|investors|forum|fund|syndicate|capital group)|"
     r"business angels|keiretsu forum|band of angels|\bsyndicate\b", re.I)
@@ -59,6 +61,7 @@ CORPORATE_NAMES = re.compile(
 PE_NAMES = re.compile(r"private equity|buyout|\bkkr\b|blackstone|carlyle|\btpg\b|"
                       r"apollo global|warburg pincus|bain capital|general atlantic|"
                       r"silver lake|thoma bravo|vista equity|hellman|advent international", re.I)
+VENTURE_WORDS = re.compile(r"\bventures?\b|\bvc\b|seed|startup", re.I)
 VC_WORDS = re.compile(r"\b(ventures?|capital|partners|fund|funds|investments?|vc|holdings)\b", re.I)
 ASSET_MANAGER_NAMES = re.compile(r"fidelity (investments|management)|t\. ?rowe price|wellington management|"
                                  r"blackrock|vanguard|capital research|franklin templeton|invesco|"
@@ -68,19 +71,43 @@ SOVEREIGN_NAMES = re.compile(r"temasek|\bgic\b|mubadala|public investment fund|"
                              r"khazanah|sovereign", re.I)
 
 
-def classify(name: str, hints: list[str], round_types: Counter) -> str:
-    """Return one of records.FIRM_TYPES."""
-    # A specific label from a source wins. A generic "vc" label is weak: many
-    # sources call every investor a VC, so the name rules below still run.
+# Labels a source applies too broadly to decide on their own: Crunchbase 2013
+# filed many VC firms as "companies", and Form D's fund-type box reads "private
+# equity fund" for many venture funds.
+WEAK_HINTS = {("crunchbase2013", "corporate_vc"), ("sec_form_d", "private_equity")}
+# Sources whose label is set by hand for that one firm.
+CURATED_SOURCES = ("curated", "portfolios")
+MIN_TYPED_ROUNDS = 3
+VENTURE_ROUNDS = ("venture", "seed", "pre_seed", "angel", "accelerator", "convertible_note")
+
+
+def classify(name: str, hints: list, round_types: Counter) -> str:
+    """Return one of records.FIRM_TYPES. `hints` holds (source, label) pairs in
+    source-priority order (bare labels count as from an unnamed source)."""
+    hints = [h if isinstance(h, tuple) else (None, h) for h in hints if h]
+    hints = [(s, h) for s, h in hints if h and h != "unknown"]
+    # A label set by hand wins, "vc" included.
+    for s, h in hints:
+        if s in CURATED_SOURCES:
+            return h
+    # Round mix over rounds whose type a source recorded; a listing on a firm's
+    # page has no round type and says nothing about how the firm invests.
+    typed = {t: k for t, k in round_types.items() if t and t != "unknown"}
+    n = sum(typed.values())
+    share = (lambda t: typed.get(t, 0) / n) if n >= MIN_TYPED_ROUNDS else (lambda t: 0.0)
+    venture_rounds = sum(share(t) for t in VENTURE_ROUNDS)
+    # A private-equity label loses to a venture name or a record of venture rounds
+    # (Venrock, Lakestar), unless the name is a buyout house's.
+    venture_like = not PE_NAMES.search(name) and (bool(VENTURE_WORDS.search(name)) or venture_rounds >= 0.6)
+    strong = [(s, h) for s, h in hints if (s, h) not in WEAK_HINTS
+              and not (h == "private_equity" and venture_like)]
+    says_vc = any(h == "vc" for _, h in strong)
     # A specific label from a source wins (an accelerator's own directory says
     # "accelerator"). Generic labels ("vc", "corporate_vc") are weak: many
-    # sources apply them to every investor, so the name and behaviour rules run
-    # first. Crunchbase 2013, for one, filed many VC firms as "companies".
-    for h in hints:
-        if h and h not in ("unknown", "vc", "corporate_vc"):
+    # sources apply them to every investor, so the name and behaviour rules run first.
+    for _, h in strong:
+        if h not in ("vc", "corporate_vc"):
             return h
-    n = sum(round_types.values())
-    share = (lambda t: round_types[t] / n) if n else (lambda t: 0.0)
     if share("grant") >= 0.5 or GOVERNMENT_NAMES.search(name):
         return "government"
     if UNIVERSITY_NAMES.search(name) and not re.search(r"ventures|capital|partners", name, re.I):
@@ -100,8 +127,14 @@ def classify(name: str, hints: list[str], round_types: Counter) -> str:
         return "asset_manager"
     if CORPORATE_NAMES.search(name):
         return "corporate_vc"
-    if "corporate_vc" in hints and not VC_WORDS.search(name):
-        return "corporate_vc"
     if PE_NAMES.search(name) or share("private_equity") + share("post_ipo_equity") >= 0.5:
+        return "private_equity"
+    if says_vc or VENTURE_WORDS.search(name):
+        return "vc"
+    # Only weak or generic labels left.
+    labels = {h for _, h in hints}
+    if "corporate_vc" in labels and not VC_WORDS.search(name):
+        return "corporate_vc"
+    if "private_equity" in labels and not venture_like:
         return "private_equity"
     return "vc"
